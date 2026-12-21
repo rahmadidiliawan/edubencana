@@ -272,10 +272,10 @@
                     </div>
                     <div>
                         <div class="font-sans font-extrabold text-lg flex items-center gap-2">
-                            Turnamen 13 Ronde
+                            Turnamen 14 Ronde
                             <span class="bg-edu-orange text-white text-[10px] px-2 py-0.5 rounded-full uppercase font-bold">Seru</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Mainkan semua 13 game berurutan untuk menentukan juara kesiapsiagaan!</p>
+                        <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Mainkan semua 14 game berurutan untuk menentukan juara kesiapsiagaan!</p>
                     </div>
                 </div>
                 <button type="button" onclick="startTournament()" class="btn-arcade w-full sm:w-auto px-6 bg-edu-orange hover:bg-edu-orange-hover text-white font-bold rounded-xl py-3 text-sm shadow-md shrink-0">
@@ -383,7 +383,7 @@
     <div id="modal-rules" class="fixed inset-0 bg-navy/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="edu-card max-w-lg w-full p-5 sm:p-6 animate-pop">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
-                <h2 class="font-sans font-extrabold text-xl text-navy">Aturan Bermain (13 Game)</h2>
+                <h2 class="font-sans font-extrabold text-xl text-navy">Aturan Bermain (14 Game)</h2>
                 <button type="button" onclick="closeRules()" class="text-slate-400 hover:text-navy p-1 cursor-pointer">
                     <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
@@ -440,6 +440,10 @@
                 <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
                     <div class="font-bold text-orange-600 mb-0.5">13. Bangun Tenda Pengungsian</div>
                     <p class="text-xs text-slate-600">Susun 6 tahap pemasangan tenda darurat secara berurutan (<b>Bersihkan Lahan → Terpal Alas → Rangka Utama → Atap Tenda → Pasak &amp; Tali → Kunci Pengait</b>) dan hindari tindakan berbahaya. Benar <b>+15</b>/tahap (bonus <b>+25</b> selesai pertama). Salah <b>-5</b>.</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-rose-600 mb-0.5">14. Kerentanan vs Kapasitas</div>
+                    <p class="text-xs text-slate-600">Identifikasi 8 kartu kondisi lapangan berdasarkan ancaman bencana ke kategori <b>Kerentanan</b> (memperparah risiko) atau <b>Kapasitas</b> (mengurangi risiko). Benar <b>+15</b> (bonus <b>+25</b> selesai pertama). Salah <b>-5</b>.</p>
                 </div>
             </div>
         </div>
@@ -538,6 +542,13 @@
                 desc: 'Susun urutan pasang tenda darurat!',
                 iconBg: 'bg-orange-50 text-orange-600 border-orange-200',
                 iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 19h18L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v16m-3.5 0L12 12l3.5 7"/></svg>'
+            },
+            {
+                id: 'kvk',
+                title: '14. Kerentanan vs Kapasitas',
+                desc: 'Pilah Kerentanan vs Kapasitas!',
+                iconBg: 'bg-rose-50 text-rose-600 border-rose-200',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4l3-8 3 8a3 3 0 01-6 0zm10 0l3-8 3 8a3 3 0 01-6 0zM4 7h16"/></svg>'
             }
         ];
 
@@ -631,6 +642,14 @@
                 firstBonusAwarded: false,
                 p1: { step: 0, buttons: [], done: false },
                 p2: { step: 0, buttons: [], done: false }
+            },
+            kvk: {
+                scenarios: [],
+                timer: 60,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { index: 0, correct: 0, done: false },
+                p2: { index: 0, correct: 0, done: false }
             },
             timers: []
         };
@@ -868,6 +887,7 @@
             if (state.apar && state.apar.interval) { clearInterval(state.apar.interval); state.apar.interval = null; }
             if (state.evakuasi && state.evakuasi.interval) { clearInterval(state.evakuasi.interval); state.evakuasi.interval = null; }
             if (state.tenda && state.tenda.interval) { clearInterval(state.tenda.interval); state.tenda.interval = null; }
+            if (state.kvk && state.kvk.interval) { clearInterval(state.kvk.interval); state.kvk.interval = null; }
         }
 
         function goMenu() {
@@ -908,7 +928,7 @@
             getAudioCtx();
             playTone('click');
             state.mode = 'tournament';
-            state.tourQueue = ['rambu', 'peringatan', 'logistik', 'sar', 'cpr', 'karhutla', 'mitigasi', 'istilah', 'tas', 'status', 'apar', 'evakuasi', 'tenda'];
+            state.tourQueue = ['rambu', 'peringatan', 'logistik', 'sar', 'cpr', 'karhutla', 'mitigasi', 'istilah', 'tas', 'status', 'apar', 'evakuasi', 'tenda', 'kvk'];
             state.tourTotals = { p1: 0, p2: 0 };
             launchGame(state.tourQueue.shift(), true);
         }
@@ -962,7 +982,8 @@
                 status: '10. Pemilahan Status Darurat',
                 apar: '11. APAR (PASS Method)',
                 evakuasi: '12. Rakit Jalur Evakuasi',
-                tenda: '13. Bangun Tenda Pengungsian'
+                tenda: '13. Bangun Tenda Pengungsian',
+                kvk: '14. Kerentanan vs Kapasitas'
             };
             document.getElementById('header-status').textContent = titles[gameType].split('.')[1].trim().toUpperCase();
 
@@ -1003,6 +1024,7 @@
                         else if (gameType === 'apar') startAparGame();
                         else if (gameType === 'evakuasi') startEvakuasiGame();
                         else if (gameType === 'tenda') startTendaGame();
+                        else if (gameType === 'kvk') startKvkGame();
                     }, 420));
                 }
             };
@@ -2643,6 +2665,157 @@
             }
         }
 
+        /* ---------- GAME 14: KERENTANAN VS KAPASITAS ---------- */
+        const KV_SCENARIOS = [
+            // Banjir
+            { hazard: '🌊 Banjir', cat: 'kerentanan', text: 'Saluran drainase tersumbat sampah dan tidak pernah dibersihkan.' },
+            { hazard: '🌊 Banjir', cat: 'kerentanan', text: 'Permukiman padat berdiri tepat di bantaran sungai rawan luapan.' },
+            { hazard: '🌊 Banjir', cat: 'kapasitas', text: 'Desa memiliki perahu karet, pelampung, dan tim siaga banjir terlatih.' },
+            { hazard: '🌊 Banjir', cat: 'kapasitas', text: 'Tanggul sungai dan flood barrier dirawat rutin sebelum musim hujan.' },
+            // Gempa Bumi
+            { hazard: '🌋 Gempa Bumi', cat: 'kerentanan', text: 'Bangunan rumah bata dibangun tanpa tulangan besi dan pengikat kolom.' },
+            { hazard: '🌋 Gempa Bumi', cat: 'kerentanan', text: 'Lemari kaca tinggi di ruang kelas tidak dipaku ke dinding.' },
+            { hazard: '🌋 Gempa Bumi', cat: 'kapasitas', text: 'Sekolah rutin mengadakan simulasi evakuasi gempa menuju titik kumpul.' },
+            { hazard: '🌋 Gempa Bumi', cat: 'kapasitas', text: 'Gedung dirancang dengan struktur tahan gempa dan jalur evakuasi jelas.' },
+            // Tanah Longsor
+            { hazard: '⛰️ Tanah Longsor', cat: 'kerentanan', text: 'Lereng curam gundul akibat alih fungsi lahan tanpa tanaman berakar kuat.' },
+            { hazard: '⛰️ Tanah Longsor', cat: 'kerentanan', text: 'Retakan tanah di atas permukiman dibiarkan terbuka saat hujan deras.' },
+            { hazard: '⛰️ Tanah Longsor', cat: 'kapasitas', text: 'Dinding penahan tanah (bronjong) sudah dipasang di kaki tebing rawan.' },
+            { hazard: '⛰️ Tanah Longsor', cat: 'kapasitas', text: 'Alat peringatan dini retakan tanah (EWS longsor) terpasang dan aktif.' },
+            // Karhutla
+            { hazard: '🔥 Karhutla', cat: 'kerentanan', text: 'Membuka lahan perkebunan dengan cara dibakar di musim kemarau.' },
+            { hazard: '🔥 Karhutla', cat: 'kerentanan', text: 'Lahan gambut kering tidak memiliki sekat kanal maupun embung air.' },
+            { hazard: '🔥 Karhutla', cat: 'kapasitas', text: 'Tersedia tim Masyarakat Peduli Api (MPA) dan menara pantau aktif.' },
+            { hazard: '🔥 Karhutla', cat: 'kapasitas', text: 'Sekat bakar dan sumber air darurat telah disiapkan di tepi hutan.' },
+            // Tsunami
+            { hazard: '🌊 Tsunami', cat: 'kerentanan', text: 'Tidak ada rambu jalur evakuasi menuju tempat tinggi di kawasan pantai.' },
+            { hazard: '🌊 Tsunami', cat: 'kerentanan', text: 'Warga berkumpul di bibir pantai untuk menonton air laut yang surut.' },
+            { hazard: '🌊 Tsunami', cat: 'kapasitas', text: 'Tersedia bukit dan gedung evakuasi sementara (TES) yang mudah dijangkau.' },
+            { hazard: '🌊 Tsunami', cat: 'kapasitas', text: 'Pengetahuan kearifan lokal (Smong) dan sirene tsunami rutin diuji coba.' }
+        ];
+
+        function startKvkGame() {
+            const kerentananPool = shuffle(KV_SCENARIOS.filter(s => s.cat === 'kerentanan')).slice(0, 4);
+            const kapasitasPool = shuffle(KV_SCENARIOS.filter(s => s.cat === 'kapasitas')).slice(0, 4);
+            const shared = shuffle([...kerentananPool, ...kapasitasPool]);
+
+            state.kvk = {
+                scenarios: shared,
+                timer: 60,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { index: 0, correct: 0, done: false },
+                p2: { index: 0, correct: 0, done: false }
+            };
+
+            ['p1', 'p2'].forEach(p => renderKvkPlayer(p));
+
+            state.kvk.interval = setInterval(() => {
+                state.kvk.timer--;
+                ['p1', 'p2'].forEach(p => {
+                    const el = document.getElementById(`${p}-kvk-timer`);
+                    if (el) el.textContent = state.kvk.timer;
+                });
+                if (state.kvk.timer <= 0) finishGame();
+            }, 1000);
+        }
+
+        function renderKvkPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const pk = state.kvk[p];
+            if (!arena) return;
+
+            const total = state.kvk.scenarios.length;
+            const current = state.kvk.scenarios[pk.index];
+            const pct = (pk.index / total) * 100;
+
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-rose-50 border border-rose-200 text-rose-700 font-arcade px-2 py-0.5 rounded-full">Kartu ${Math.min(pk.index + 1, total)}/${total}</span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-kvk-timer">${state.kvk.timer}</span>s</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2 shrink-0">
+                    <div class="h-full ${pk.done ? 'bg-safe-green' : 'bg-rose-500'} transition-all duration-150" style="width:${pct}%"></div>
+                </div>
+                <div id="${p}-kvk-card" class="flex-1 min-h-0 bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow-sm mb-2 relative transition-colors">
+                    ${pk.done ? `
+                        <div class="bg-safe-green text-white font-arcade font-bold px-5 py-2.5 rounded-full text-sm sm:text-base shadow-lg animate-pop">✓ SEMUA SELESAI!</div>
+                    ` : `
+                        <span class="inline-flex items-center gap-1 bg-navy text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-2.5 shadow-sm">
+                            ${current.hazard}
+                        </span>
+                        <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">Kondisi Lapangan</div>
+                        <p class="font-sans font-bold text-sm sm:text-base text-navy leading-snug max-w-sm">${current.text}</p>
+                    `}
+                    <div id="${p}-kvk-hint" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-alert-red text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full shadow-md whitespace-nowrap pointer-events-none"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 shrink-0">
+                    <button type="button" onclick="pickKvk('${p}', 'kerentanan')" ${pk.done ? 'disabled' : ''} style="background-color:#ef4444" class="btn-arcade hover:brightness-95 text-white font-bold rounded-xl py-3 px-2 flex flex-col items-center justify-center shadow-md">
+                        <span class="font-arcade text-xs sm:text-sm leading-tight pointer-events-none">🔴 KERENTANAN</span>
+                        <span class="text-[10px] text-white/90 font-semibold pointer-events-none">Memperparah risiko</span>
+                    </button>
+                    <button type="button" onclick="pickKvk('${p}', 'kapasitas')" ${pk.done ? 'disabled' : ''} style="background-color:#10b981" class="btn-arcade hover:brightness-95 text-white font-bold rounded-xl py-3 px-2 flex flex-col items-center justify-center shadow-md">
+                        <span class="font-arcade text-xs sm:text-sm leading-tight pointer-events-none">🟢 KAPASITAS</span>
+                        <span class="text-[10px] text-white/90 font-semibold pointer-events-none">Mengurangi risiko</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function showKvkHint(p, msg) {
+            const hint = document.getElementById(`${p}-kvk-hint`);
+            if (hint) {
+                hint.textContent = msg;
+                hint.classList.remove('hidden');
+                setTimeout(() => hint.classList.add('hidden'), 1300);
+            }
+        }
+
+        function pickKvk(p, choice) {
+            const pk = state.kvk[p];
+            if (state.locked[p] || pk.done) return;
+            const current = state.kvk.scenarios[pk.index];
+            if (!current) return;
+
+            if (current.cat === choice) {
+                pk.correct++;
+                pk.index++;
+                const card = document.getElementById(`${p}-kvk-card`);
+                if (card) {
+                    card.classList.add('bg-emerald-50', 'border-safe-green');
+                }
+                let pts = 15;
+                let txt = '+15';
+                if (pk.index >= state.kvk.scenarios.length) {
+                    pk.done = true;
+                    if (!state.kvk.firstBonusAwarded) {
+                        state.kvk.firstBonusAwarded = true;
+                        pts += 25;
+                        txt = '+40 ★';
+                    }
+                    playTone('chime');
+                    if (state.kvk.p1.done && state.kvk.p2.done) {
+                        state.timers.push(setTimeout(finishGame, 550));
+                    } else {
+                        state.timers.push(setTimeout(finishGame, 2500));
+                    }
+                } else {
+                    playTone('correct');
+                }
+                state.scores[p] += pts;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                showFloatingScore(p, txt, '#16A34A');
+                renderKvkPlayer(p);
+            } else {
+                const msg = current.cat === 'kerentanan'
+                    ? 'Ini justru memperbesar dampak!'
+                    : 'Ini kekuatan untuk mengurangi risiko!';
+                showKvkHint(p, msg);
+                applyPenalty(p, 5);
+            }
+        }
+
         /* ---------- FINISH GAME & RESULTS ---------- */
         function finishGame() {
             clearAllTimers();
@@ -2688,6 +2861,7 @@
                 if (state.currentGame === 'apar') return `Api Padam: ${state.apar[p].index}/${state.apar.scenarios.length}`;
                 if (state.currentGame === 'evakuasi') return state.evakuasi[p].done ? 'Jalur: Terhubung ✓' : 'Jalur: Belum selesai';
                 if (state.currentGame === 'tenda') return `Tahap Tenda: ${state.tenda[p].step}/6`;
+                if (state.currentGame === 'kvk') return `Terpilah: ${state.kvk[p].correct}/${state.kvk.scenarios.length}`;
                 return `Akurasi: ${acc}%`;
             };
 
@@ -2702,7 +2876,7 @@
                 document.getElementById('tour-total-p2').textContent = state.tourTotals.p2;
                 if (state.tourQueue.length > 0) {
                     nextBtn.classList.remove('hidden');
-                    nextBtn.textContent = `Lanjut Ronde Berikutnya (${13 - state.tourQueue.length + 1}/13) ➜`;
+                    nextBtn.textContent = `Lanjut Ronde Berikutnya (${14 - state.tourQueue.length + 1}/14) ➜`;
                 } else {
                     nextBtn.classList.add('hidden');
                 }
