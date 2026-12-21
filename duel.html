@@ -107,13 +107,6 @@
             animation: splashBurst 0.38s ease-out forwards;
             pointer-events: none;
         }
-        @keyframes flashAlert {
-            0%, 100% { background-color: rgba(220, 38, 38, 0.08); }
-            50% { background-color: rgba(220, 38, 38, 0.22); }
-        }
-        .flash-alert {
-            animation: flashAlert 0.45s ease-in-out 2;
-        }
         @keyframes floatScore {
             0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
             100% { transform: translate(-50%, -35px) scale(1.2); opacity: 0; }
@@ -268,7 +261,7 @@
                 </div>
             </div>
 
-            <!-- Dynamic 8 Mini-Games Grid -->
+            <!-- Dynamic 13 Mini-Games Grid -->
             <div id="menu-games-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-5"></div>
 
             <!-- Tournament Banner -->
@@ -279,10 +272,10 @@
                     </div>
                     <div>
                         <div class="font-sans font-extrabold text-lg flex items-center gap-2">
-                            Turnamen 8 Ronde
+                            Turnamen 13 Ronde
                             <span class="bg-edu-orange text-white text-[10px] px-2 py-0.5 rounded-full uppercase font-bold">Seru</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Mainkan semua 8 game berurutan untuk menentukan juara kesiapsiagaan!</p>
+                        <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Mainkan semua 13 game berurutan untuk menentukan juara kesiapsiagaan!</p>
                     </div>
                 </div>
                 <button type="button" onclick="startTournament()" class="btn-arcade w-full sm:w-auto px-6 bg-edu-orange hover:bg-edu-orange-hover text-white font-bold rounded-xl py-3 text-sm shadow-md shrink-0">
@@ -390,7 +383,7 @@
     <div id="modal-rules" class="fixed inset-0 bg-navy/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="edu-card max-w-lg w-full p-5 sm:p-6 animate-pop">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
-                <h2 class="font-sans font-extrabold text-xl text-navy">Aturan Bermain (8 Game)</h2>
+                <h2 class="font-sans font-extrabold text-xl text-navy">Aturan Bermain (13 Game)</h2>
                 <button type="button" onclick="closeRules()" class="text-slate-400 hover:text-navy p-1 cursor-pointer">
                     <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
@@ -428,11 +421,31 @@
                     <div class="font-bold text-indigo-600 mb-0.5">8. Cari Kata Kebencanaan</div>
                     <p class="text-xs text-slate-600">Temukan 10 kata istilah kebencanaan (mendatar &amp; menurun) di kotak huruf 10×10 dengan mengetuk <b>huruf pertama</b> lalu <b>huruf terakhir</b> kata. Kata ditemukan <b>+15</b> (bonus <b>+25</b> selesai pertama). Salah <b>-5</b>.</p>
                 </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-teal-600 mb-0.5">9. Packing Tas Siaga Bencana</div>
+                    <p class="text-xs text-slate-600">Pilih 6 barang wajib 72 jam ke dalam Tas Siaga dan hindari barang jebakan. Benar <b>+15</b> (bonus <b>+25</b> selesai pertama). Salah barang <b>-5</b>.</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-amber-600 mb-0.5">10. Pemilahan Status Darurat</div>
+                    <p class="text-xs text-slate-600">Pilah 6 kartu skenario lapangan ke status yang tepat: <b>Siaga Darurat</b>, <b>Tanggap Darurat</b>, atau <b>Transisi ke Pemulihan</b>. Benar <b>+20</b> (bonus <b>+25</b> selesai pertama). Salah <b>-5</b>.</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-red-600 mb-0.5">11. APAR (PASS Method)</div>
+                    <p class="text-xs text-slate-600">Pilih jenis APAR yang tepat untuk 3 skenario kebakaran dalam ruangan, lalu ketuk urutan <b>PASS</b> (Tarik Pin → Arahkan → Tekan Tuas → Sapukan). Benar <b>+10</b>/langkah (<b>+20</b> api padam, <b>+25</b> selesai pertama). Salah <b>-5</b>.</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-emerald-600 mb-0.5">12. Rakit Jalur Evakuasi</div>
+                    <p class="text-xs text-slate-600">Putar petak jalur aman 90° untuk menghubungkan <b>Rumah/Sekolah</b> ke <b>Titik Kumpul Aman</b> melewati rintangan reruntuhan/banjir. Terhubung <b>+100</b> (bonus <b>+25</b> selesai pertama).</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-orange-600 mb-0.5">13. Bangun Tenda Pengungsian</div>
+                    <p class="text-xs text-slate-600">Susun 6 tahap pemasangan tenda darurat secara berurutan (<b>Bersihkan Lahan → Terpal Alas → Rangka Utama → Atap Tenda → Pasak &amp; Tali → Kunci Pengait</b>) dan hindari tindakan berbahaya. Benar <b>+15</b>/tahap (bonus <b>+25</b> selesai pertama). Salah <b>-5</b>.</p>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== SCRIPT: ENGINE, AUDIO & 8 MINI-GAMES ==================== -->
+    <!-- ==================== SCRIPT: ENGINE, AUDIO & 13 MINI-GAMES ==================== -->
     <script>
         const GAME_CARDS = [
             {
@@ -490,8 +503,45 @@
                 desc: 'Adu cepat temukan 10 istilah kebencanaan di dalam kotak huruf acak.',
                 iconBg: 'bg-indigo-50 text-indigo-600 border-indigo-200',
                 iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h7m9-4l2 2 4-4"/></svg>'
+            },
+            {
+                id: 'tas',
+                title: '9. Packing Tas Siaga Bencana',
+                desc: 'Adu cepat memasukkan barang wajib 72 jam ke dalam Tas Siaga & hindari barang jebakan.',
+                iconBg: 'bg-teal-50 text-teal-600 border-teal-200',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6V5a3 3 0 016 0v1m-9 4h12l1 9a2 2 0 01-2 2H7a2 2 0 01-2-2l1-9zm3 4h6m-6 3h4"/></svg>'
+            },
+            {
+                id: 'status',
+                title: '10. Pemilahan Status Darurat',
+                desc: 'Pilah kartu skenario lapangan ke status Siaga, Tanggap, atau Transisi Darurat.',
+                iconBg: 'bg-amber-50 text-amber-600 border-amber-200',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>'
+            },
+            {
+                id: 'apar',
+                title: '11. APAR (PASS Method)',
+                desc: 'Pilih APAR & urutan PASS!',
+                iconBg: 'bg-red-50 text-red-600 border-red-200',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-3 0v3m-4 4a4 4 0 018 0v8a3 3 0 01-3 3h-2a3 3 0 01-3-3v-8zm8-2l3-2m-3 2h2"/></svg>'
+            },
+            {
+                id: 'evakuasi',
+                title: '12. Rakit Jalur Evakuasi',
+                desc: 'Putar jalur aman ke Titik Kumpul!',
+                iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>'
+            },
+            {
+                id: 'tenda',
+                title: '13. Bangun Tenda Pengungsian',
+                desc: 'Susun urutan pasang tenda darurat!',
+                iconBg: 'bg-orange-50 text-orange-600 border-orange-200',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 19h18L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v16m-3.5 0L12 12l3.5 7"/></svg>'
             }
         ];
+
+        const KARHUTLA_TARGET = 10;
 
         const state = {
             orientation: 'side',
@@ -514,7 +564,6 @@
             logInterval: null,
             selectedItem: { p1: null, p2: null },
             refugees: { p1: [], p2: [] },
-            sarScene: null,
             sarTargets: [],
             sarCrowd: [],
             sarFound: { p1: [], p2: [] },
@@ -545,6 +594,43 @@
                 firstBonusAwarded: false,
                 p1: { found: [], foundCells: {}, selected: null, done: false },
                 p2: { found: [], foundCells: {}, selected: null, done: false }
+            },
+            tas: {
+                items: [],
+                essentialsCount: 6,
+                firstBonusAwarded: false,
+                p1: { packed: [], done: false },
+                p2: { packed: [], done: false }
+            },
+            status: {
+                scenarios: [],
+                timer: 45,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { index: 0, correct: 0, done: false },
+                p2: { index: 0, correct: 0, done: false }
+            },
+            apar: {
+                scenarios: [],
+                timer: 60,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { index: 0, phase: 'type', passStep: 0, done: false, shuffledSteps: [] },
+                p2: { index: 0, phase: 'type', passStep: 0, done: false, shuffledSteps: [] }
+            },
+            evakuasi: {
+                timer: 60,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { grid: [], connected: {}, done: false },
+                p2: { grid: [], connected: {}, done: false }
+            },
+            tenda: {
+                timer: 60,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { step: 0, buttons: [], done: false },
+                p2: { step: 0, buttons: [], done: false }
             },
             timers: []
         };
@@ -603,15 +689,9 @@
                 };
 
                 switch (type) {
-                    case 'click':
-                        oscTone(600, 0.06, 'sine', 0.1);
-                        break;
-                    case 'beep':
-                        oscTone(520, 0.1, 'sine', 0.12);
-                        break;
-                    case 'go':
-                        oscTone(880, 0.25, 'triangle', 0.16);
-                        break;
+                    case 'click': oscTone(600, 0.06, 'sine', 0.1); break;
+                    case 'beep': oscTone(520, 0.1, 'sine', 0.12); break;
+                    case 'go': oscTone(880, 0.25, 'triangle', 0.16); break;
                     case 'correct':
                         oscTone(523.25, 0.12, 'triangle', 0.15, 0);
                         oscTone(659.25, 0.12, 'triangle', 0.15, 0.08);
@@ -689,15 +769,15 @@
             const grid = document.getElementById('menu-games-grid');
             if (!grid) return;
             grid.innerHTML = GAME_CARDS.map(g => `
-                <div class="edu-card p-5 flex flex-col justify-between text-center hover:-translate-y-0.5 transition-transform ${g.fullSpan ? 'sm:col-span-2' : ''}">
+                <div class="edu-card p-5 flex flex-col justify-between text-center hover:-translate-y-0.5 transition-transform">
                     <div>
                         <div class="w-11 h-11 rounded-2xl ${g.iconBg} flex items-center justify-center mx-auto mb-3 border">
                             ${g.iconSvg}
                         </div>
                         <div class="font-sans font-extrabold text-lg text-navy">${g.title}</div>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed ${g.fullSpan ? 'max-w-md mx-auto' : ''}">${g.desc}</p>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">${g.desc}</p>
                     </div>
-                    <button type="button" onclick="launchGame('${g.id}', false)" class="btn-arcade mt-4 w-full ${g.fullSpan ? 'sm:max-w-xs mx-auto' : ''} bg-edu-orange hover:bg-edu-orange-hover text-white font-bold rounded-xl py-2.5 text-sm shadow-sm">
+                    <button type="button" onclick="launchGame('${g.id}', false)" class="btn-arcade mt-4 w-full bg-edu-orange hover:bg-edu-orange-hover text-white font-bold rounded-xl py-2.5 text-sm shadow-sm">
                         Mainkan
                     </button>
                 </div>
@@ -784,6 +864,10 @@
             if (state.karhutla && state.karhutla.interval) { clearInterval(state.karhutla.interval); state.karhutla.interval = null; }
             if (state.karhutla && state.karhutla.spawnInterval) { clearInterval(state.karhutla.spawnInterval); state.karhutla.spawnInterval = null; }
             if (state.mitigasi && state.mitigasi.interval) { clearInterval(state.mitigasi.interval); state.mitigasi.interval = null; }
+            if (state.status && state.status.interval) { clearInterval(state.status.interval); state.status.interval = null; }
+            if (state.apar && state.apar.interval) { clearInterval(state.apar.interval); state.apar.interval = null; }
+            if (state.evakuasi && state.evakuasi.interval) { clearInterval(state.evakuasi.interval); state.evakuasi.interval = null; }
+            if (state.tenda && state.tenda.interval) { clearInterval(state.tenda.interval); state.tenda.interval = null; }
         }
 
         function goMenu() {
@@ -824,7 +908,7 @@
             getAudioCtx();
             playTone('click');
             state.mode = 'tournament';
-            state.tourQueue = ['rambu', 'peringatan', 'logistik', 'sar', 'cpr', 'karhutla', 'mitigasi', 'istilah'];
+            state.tourQueue = ['rambu', 'peringatan', 'logistik', 'sar', 'cpr', 'karhutla', 'mitigasi', 'istilah', 'tas', 'status', 'apar', 'evakuasi', 'tenda'];
             state.tourTotals = { p1: 0, p2: 0 };
             launchGame(state.tourQueue.shift(), true);
         }
@@ -873,7 +957,12 @@
                 cpr: '5. Bantuan CPR',
                 karhutla: '6. Padamkan Karhutla',
                 mitigasi: '7. Mitigasi Struktural',
-                istilah: '8. Cari Kata Kebencanaan'
+                istilah: '8. Cari Kata Kebencanaan',
+                tas: '9. Packing Tas Siaga Bencana',
+                status: '10. Pemilahan Status Darurat',
+                apar: '11. APAR (PASS Method)',
+                evakuasi: '12. Rakit Jalur Evakuasi',
+                tenda: '13. Bangun Tenda Pengungsian'
             };
             document.getElementById('header-status').textContent = titles[gameType].split('.')[1].trim().toUpperCase();
 
@@ -909,6 +998,11 @@
                         else if (gameType === 'karhutla') startKarhutlaGame();
                         else if (gameType === 'mitigasi') startMitigasiGame();
                         else if (gameType === 'istilah') startIstilahGame();
+                        else if (gameType === 'tas') startTasGame();
+                        else if (gameType === 'status') startStatusGame();
+                        else if (gameType === 'apar') startAparGame();
+                        else if (gameType === 'evakuasi') startEvakuasiGame();
+                        else if (gameType === 'tenda') startTendaGame();
                     }, 420));
                 }
             };
@@ -975,508 +1069,456 @@
             ['p1', 'p2'].forEach(p => {
                 const arena = document.getElementById(`${p}-arena`);
                 arena.innerHTML = `
-                    <div class="mb-1.5 shrink-0">
-                        <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
-                            <span>RONDE ${state.round}/${state.maxRounds}</span>
-                            <span class="text-navy font-extrabold">📍 ${target.sceneName}</span>
-                        </div>
-                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="h-full bg-edu-orange transition-all duration-300" style="width:${pct}%"></div>
-                        </div>
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                        <span class="bg-sky-50 border border-sky-200 text-rescue-blue px-2 py-0.5 rounded-full">Ronde ${state.round}/${state.maxRounds}</span>
+                        <span class="truncate ml-2">${target.sceneName}</span>
                     </div>
-                    <div class="flex-1 min-h-0 bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative mb-2 pointer-events-none">
-                        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" class="w-full h-full pointer-events-none">
+                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2 shrink-0">
+                        <div class="h-full bg-rescue-blue transition-all duration-200" style="width:${pct}%"></div>
+                    </div>
+                    <div class="flex-1 min-h-0 bg-white border-2 border-slate-200 rounded-2xl overflow-hidden mb-2 relative shadow-sm flex items-center justify-center">
+                        <svg viewBox="0 0 400 220" class="w-full h-full object-cover">
                             ${target.sceneBg}
-                            <g>
-                                <rect x="${target.poleX - 4}" y="${target.poleY + 18}" width="8" height="62" rx="3" fill="#475569" stroke="#1E293B" stroke-width="1.5"/>
-                                <g id="${p}-slot-empty" transform="translate(${target.poleX}, ${target.poleY})">
-                                    <rect x="-25" y="-25" width="50" height="50" rx="8" fill="rgba(255,255,255,0.88)" stroke="#F97316" stroke-width="3" stroke-dasharray="6 4"/>
-                                    <text x="0" y="7" text-anchor="middle" font-size="22" font-weight="800" fill="#EA580C" font-family="sans-serif">?</text>
-                                </g>
-                                <g id="${p}-slot-filled" transform="translate(${target.poleX}, ${target.poleY})" class="hidden"></g>
+                            <line x1="${target.poleX}" y1="${target.poleY}" x2="${target.poleX}" y2="${target.poleY + 62}" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+                            <g id="${p}-rambu-slot" transform="translate(${target.poleX}, ${target.poleY - 8})">
+                                <rect x="-24" y="-24" width="48" height="48" rx="8" fill="#ffffff" fill-opacity="0.7" stroke="#0a2e5c" stroke-width="2.5" stroke-dasharray="6 4"/>
+                                <text x="0" y="6" text-anchor="middle" font-size="22" font-weight="800" fill="#0a2e5c">?</text>
                             </g>
                         </svg>
-                        <div id="${p}-rambu-badge" class="hidden absolute top-2 left-2 bg-safe-green text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-md animate-pop">✓ RAMBU TERPASANG!</div>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 shrink-0">
-                        ${options.map(item => `
-                            <button type="button" onclick="answerRambu('${p}', '${item.id}')" class="btn-arcade bg-white hover:bg-orange-50 border-2 border-slate-200 hover:border-edu-orange rounded-xl p-1.5 flex flex-col items-center justify-center gap-0.5 shadow-sm">
-                                ${item.svg}
-                                <span class="text-[10px] font-extrabold text-navy leading-tight text-center pointer-events-none">${item.label}</span>
+                    <div class="grid grid-cols-2 gap-1.5 sm:gap-2 shrink-0">
+                        ${options.map(opt => `
+                            <button type="button" onclick="answerRambu('${p}', '${opt.id}')" class="btn-arcade bg-white hover:bg-orange-50 border-2 border-slate-200 hover:border-edu-orange rounded-xl p-2 flex items-center gap-2 text-left shadow-sm">
+                                ${opt.svg}
+                                <span class="font-bold text-[11px] sm:text-xs text-navy leading-tight pointer-events-none">${opt.label}</span>
                             </button>
                         `).join('')}
-                    </div>`;
+                    </div>
+                `;
             });
         }
 
-        function answerRambu(p, pickedId) {
+        function answerRambu(p, chosenId) {
             if (!state.roundActive || state.locked[p]) return;
-            if (pickedId === state.currentQuestion.id) {
+            if (chosenId === state.currentQuestion.id) {
                 state.roundActive = false;
-                const speedBonus = (Date.now() - state.roundStartTime) / 1000 < 3.5 ? 15 : 0;
+                const slot = document.getElementById(`${p}-rambu-slot`);
+                if (slot) slot.innerHTML = state.currentQuestion.signSvg;
+                const elapsed = Date.now() - state.roundStartTime;
+                const speedBonus = elapsed < 2500 ? 15 : 0;
                 const pts = 20 + speedBonus;
                 state.scores[p] += pts;
                 state.stats[p].correct++;
                 state.combos[p]++;
                 updateScoreUI(p);
                 playTone('correct');
-                showFloatingScore(p, speedBonus > 0 ? `+${pts} ⚡` : `+${pts}`, '#16A34A');
-                const emptySlot = document.getElementById(`${p}-slot-empty`);
-                const filledSlot = document.getElementById(`${p}-slot-filled`);
-                const badge = document.getElementById(`${p}-rambu-badge`);
-                if (emptySlot) emptySlot.classList.add('hidden');
-                if (filledSlot) { filledSlot.innerHTML = state.currentQuestion.signSvg; filledSlot.classList.remove('hidden'); filledSlot.classList.add('animate-pop'); }
-                if (badge) badge.classList.remove('hidden');
-                state.timers.push(setTimeout(startRambuRound, 950));
+                showFloatingScore(p, speedBonus ? `+${pts} ★` : `+${pts}`, '#16A34A');
+                state.timers.push(setTimeout(startRambuRound, 680));
             } else {
                 applyPenalty(p, 5);
             }
         }
 
         /* ---------- GAME 2: PERINGATAN DINI ---------- */
-        const WARNING_TOOLS = [
-            { id: 'tsunami', name: 'Sirene Tsunami', sub: 'Gelombang Tinggi', color: 'bg-rescue-blue border-sky-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M19 5a9 9 0 010 14"/></svg>`, threats: ['Tsunami (Gelombang Tinggi)', 'Air Laut Tiba-Tiba Surut Drastis'] },
-            { id: 'banjir', name: 'Kentongan Banjir', sub: 'Titir Cepat', color: 'bg-amber-600 border-amber-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="8" y="3" width="8" height="18" rx="4"/><line x1="12" y1="7" x2="12" y2="15" stroke-width="2.5"/></svg>`, threats: ['Banjir Bandang Meluap', 'Tanggul Sungai Jebol'] },
-            { id: 'kebakaran', name: 'Bel Kebakaran', sub: 'Alarm Api', color: 'bg-alert-red border-red-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2c1 3 4 5 4 9a4 4 0 11-8 0c0-2 1-4 2-5.5C10.5 7 11.5 8 12 8c0-2-1-4 0-6z"/><path d="M5 19h14" stroke-linecap="round"/></svg>`, threats: ['Kebakaran Gedung / Hutan', 'Asap Tebal & Api Membesar'] },
-            { id: 'erupsi', name: 'Sirine Gunung Api', sub: 'Awan Panas', color: 'bg-safety-orange border-orange-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20l6-11 3 4 3-4 6 11H3z"/><path d="M9 5c1-2 5-2 6 0" stroke="#FDE047" stroke-linecap="round"/></svg>`, threats: ['Erupsi Gunung Api', 'Hujan Abu & Awan Panas'] },
-            { id: 'gempa', name: 'Peringatan Gempa Susulan', sub: 'Pasca Guncangan Utama', color: 'bg-navy border-slate-400', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l3-7 4 14 3-7h6"/></svg>`, threats: ['Guncangan utama baru berhenti, dinding retak berisiko runtuh!', 'Waspada Gempa Susulan Pasca Guncangan Utama'] },
-            { id: 'angin', name: 'Peringatan Angin', sub: 'Puting Beliung', color: 'bg-teal-600 border-teal-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg>`, threats: ['Angin Kencang & Puting Beliung', 'Badai & Pohon Tumbang'] }
+        const PERINGATAN_CATS = [
+            { id: 'tsunami', label: 'Sirene Tsunami', sub: 'Pesisir / Air Surut', color: '#0284c7', icon: '🌊' },
+            { id: 'banjir', label: 'Peringatan Banjir', sub: 'TMA Sungai Siaga', color: '#0ea5e9', icon: '🌧️' },
+            { id: 'kebakaran', label: 'Alarm Kebakaran', sub: 'Asap & Api Gedung', color: '#dc2626', icon: '🔥' },
+            { id: 'gunung', label: 'Erupsi Gunung Api', sub: 'Status Awas / Abu', color: '#ea580c', icon: '🌋' },
+            { id: 'gempa_susulan', label: 'Peringatan Gempa Susulan', sub: 'Pasca Guncangan Utama', color: '#b45309', icon: '🏚️' },
+            { id: 'angin', label: 'Angin Kencang', sub: 'Puting Beliung', color: '#475569', icon: '🌪️' }
+        ];
+
+        const PERINGATAN_SCENARIOS = [
+            { cat: 'tsunami', text: 'Air laut tiba-tiba surut jauh dan terdengar suara gemuruh dari samudra!' },
+            { cat: 'banjir', text: 'Curah hujan tinggi berjam-jam, tinggi muka air sungai mencapai status Siaga 1!' },
+            { cat: 'kebakaran', text: 'Sensor asap di lantai 3 berbunyi disertai percikan api dari ruang arsip!' },
+            { cat: 'gunung', text: 'Aktivitas vulkanik meningkat tajam, kolom abu panas membumbung tinggi!' },
+            { cat: 'gempa_susulan', text: 'Guncangan utama baru berhenti, dinding retak berisiko runtuh! Waspada Gempa Susulan Pasca Guncangan Utama!' },
+            { cat: 'angin', text: 'Awan hitam berputar rendah dengan hembusan angin sangat kencang menuju permukiman!' }
         ];
 
         function startPeringatanRound() {
             state.round++;
             if (state.round > state.maxRounds) return finishGame();
             state.roundActive = true;
-            const target = WARNING_TOOLS[Math.floor(Math.random() * WARNING_TOOLS.length)];
-            const threatText = target.threats[Math.floor(Math.random() * target.threats.length)];
-            state.currentQuestion = { id: target.id };
+            state.roundStartTime = Date.now();
+            const scenario = PERINGATAN_SCENARIOS[(state.round - 1) % PERINGATAN_SCENARIOS.length];
+            state.currentQuestion = { cat: scenario.cat };
             const pct = (state.round / state.maxRounds) * 100;
 
             ['p1', 'p2'].forEach(p => {
                 const arena = document.getElementById(`${p}-arena`);
-                const shuffled = shuffle(WARNING_TOOLS);
                 arena.innerHTML = `
-                    <div class="mb-2 shrink-0">
-                        <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
-                            <span>RONDE ${state.round}/${state.maxRounds}</span>
-                            <span class="text-alert-red">BUNYIKAN ALAT TEPAT!</span>
-                        </div>
-                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2">
-                            <div class="h-full bg-alert-red transition-all duration-300" style="width:${pct}%"></div>
-                        </div>
-                        <div class="flash-alert border-2 border-alert-red rounded-xl p-2 text-center shadow-sm bg-red-50">
-                            <div class="text-[10px] font-bold uppercase tracking-widest text-alert-red">⚠ ANCAMAN BENCANA</div>
-                            <div class="font-arcade font-bold text-sm sm:text-base text-navy mt-0.5">${threatText}</div>
-                        </div>
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                        <span class="bg-red-50 border border-red-200 text-alert-red px-2 py-0.5 rounded-full">Situasi ${state.round}/${state.maxRounds}</span>
+                        <span class="text-slate-400">Bunyikan peringatan yang tepat!</span>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 flex-1 min-h-0">
-                        ${shuffled.map(tool => `
-                            <button type="button" onclick="answerPeringatan('${p}', '${tool.id}')" class="btn-arcade ${tool.color} border-2 rounded-2xl p-1.5 flex flex-col items-center justify-center gap-0.5 shadow-md">
-                                ${tool.svg}
-                                <span class="font-arcade font-bold text-[11px] sm:text-xs text-white text-center leading-tight pointer-events-none">${tool.name}</span>
-                                <span class="text-[9px] text-white/90 font-medium pointer-events-none">${tool.sub}</span>
+                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2 shrink-0">
+                        <div class="h-full bg-alert-red transition-all duration-200" style="width:${pct}%"></div>
+                    </div>
+                    <div class="flex-1 min-h-0 bg-white border-2 border-red-200 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center text-center shadow-sm mb-2">
+                        <div class="text-xs font-extrabold uppercase tracking-widest text-alert-red mb-1">LAPORAN DARURAT</div>
+                        <p class="font-sans font-bold text-sm sm:text-base text-navy leading-snug max-w-sm">${scenario.text}</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 shrink-0">
+                        ${PERINGATAN_CATS.map(c => `
+                            <button type="button" onclick="answerPeringatan('${p}', '${c.id}')" style="background-color:${c.color}" class="btn-arcade hover:brightness-95 text-white rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-sm">
+                                <span class="text-lg leading-none mb-0.5 pointer-events-none">${c.icon}</span>
+                                <span class="font-bold text-[10px] sm:text-[11px] leading-tight pointer-events-none">${c.label}</span>
+                                <span class="text-[9px] text-white/85 pointer-events-none">${c.sub}</span>
                             </button>
                         `).join('')}
-                    </div>`;
+                    </div>
+                `;
             });
         }
 
-        function answerPeringatan(p, pickedId) {
+        function answerPeringatan(p, chosenCat) {
             if (!state.roundActive || state.locked[p]) return;
-            if (pickedId === state.currentQuestion.id) {
+            if (chosenCat === state.currentQuestion.cat) {
                 state.roundActive = false;
-                state.combos[p]++;
-                const pts = 100 + (Math.min(state.combos[p], 3) - 1) * 25;
+                playTone('siren');
+                const pts = 30;
                 state.scores[p] += pts;
                 state.stats[p].correct++;
+                state.combos[p]++;
                 updateScoreUI(p);
-                playTone('siren');
-                showFloatingScore(p, `+${pts}`, '#EA580C');
-                state.timers.push(setTimeout(startPeringatanRound, 900));
+                showFloatingScore(p, `+${pts}`, '#16A34A');
+                state.timers.push(setTimeout(startPeringatanRound, 750));
             } else {
                 applyPenalty(p, 30);
             }
         }
 
         /* ---------- GAME 3: DAPUR & LOGISTIK ---------- */
-        const RELIEF_ITEMS = [
-            { id: 'air', name: 'Air Bersih', bg: 'bg-sky-50 border-sky-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>` },
-            { id: 'makan', name: 'Makanan', bg: 'bg-amber-50 border-amber-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#FEF3C7" stroke="#D97706" stroke-width="2"><path d="M4 11h16v2a8 8 0 01-16 0v-2z"/></svg>` },
-            { id: 'selimut', name: 'Selimut', bg: 'bg-indigo-50 border-indigo-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 11h16M4 15h16"/></svg>` },
-            { id: 'obat', name: 'Obat / P3K', bg: 'bg-red-50 border-red-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 9v6M9 12h6" stroke-width="2.5" stroke-linecap="round"/></svg>` },
-            { id: 'tenda', name: 'Tenda', bg: 'bg-emerald-50 border-emerald-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#D1FAE5" stroke="#059669" stroke-width="2"><path d="M3 19L12 5l9 14H3z"/></svg>` }
+        const LOGISTIK_ITEMS = [
+            { id: 'air', label: 'Air Bersih', icon: '💧' },
+            { id: 'makanan', label: 'Makanan', icon: '🍱' },
+            { id: 'selimut', label: 'Selimut', icon: ' blankets' === '' ? '' : '🛏️' },
+            { id: 'obat', label: 'Obat/P3K', icon: '💊' },
+            { id: 'tenda', label: 'Tenda', icon: '⛺' }
         ];
 
-        function createRefugee() {
-            const need = RELIEF_ITEMS[Math.floor(Math.random() * RELIEF_ITEMS.length)];
-            const labels = ['Pos A', 'Pos B', 'Pos C', 'Tenda 1', 'Lansia', 'Balita'];
-            return { needId: need.id, needName: need.name, needSvg: need.svg, pos: labels[Math.floor(Math.random() * labels.length)], patience: 100 };
-        }
-
         function startLogistikGame() {
-            state.logTimer = 60;
+            state.logTimer = 45;
             state.selectedItem = { p1: null, p2: null };
-            state.refugees = {
-                p1: [createRefugee(), createRefugee(), createRefugee()],
-                p2: [createRefugee(), createRefugee(), createRefugee()]
-            };
-            ['p1', 'p2'].forEach(p => {
-                document.getElementById(`${p}-arena`).innerHTML = `
-                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1.5 shrink-0">
-                        <span class="text-navy">KETUK BANTUAN ➜ KETUK POS</span>
-                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-log-timer">${state.logTimer}</span>s</span>
-                    </div>
-                    <div id="${p}-refugees" class="grid grid-cols-3 gap-2 flex-1 min-h-0 mb-2"></div>
-                    <div class="bg-white border border-slate-200 rounded-2xl p-2 shadow-sm shrink-0">
-                        <div class="grid grid-cols-5 gap-1">
-                            ${RELIEF_ITEMS.map(item => `
-                                <button type="button" id="${p}-tray-${item.id}" onclick="selectLogistikItem('${p}', '${item.id}')" class="btn-arcade ${item.bg} border-2 rounded-xl p-1 flex flex-col items-center justify-center gap-0.5">
-                                    ${item.svg}
-                                    <span class="text-[9px] font-bold text-navy leading-tight text-center pointer-events-none">${item.name}</span>
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>`;
-                renderRefugeeSlots(p);
-            });
+            const createRefugees = () => [0, 1, 2].map(() => ({
+                need: LOGISTIK_ITEMS[Math.floor(Math.random() * LOGISTIK_ITEMS.length)].id,
+                patience: 100
+            }));
+            state.refugees = { p1: createRefugees(), p2: createRefugees() };
+            ['p1', 'p2'].forEach(p => renderLogistikPlayer(p));
+
             state.logInterval = setInterval(() => {
                 state.logTimer--;
                 ['p1', 'p2'].forEach(p => {
-                    const tEl = document.getElementById(`${p}-log-timer`);
-                    if (tEl) tEl.textContent = state.logTimer;
-                    state.refugees[p].forEach((ref, idx) => {
-                        ref.patience = Math.max(0, ref.patience - 5.5);
-                        const bar = document.getElementById(`${p}-pat-${idx}`);
-                        if (bar) {
-                            bar.style.width = `${ref.patience}%`;
-                            bar.className = `h-full transition-all duration-300 ${ref.patience > 50 ? 'bg-safe-green' : ref.patience > 25 ? 'bg-edu-orange' : 'bg-alert-red'}`;
-                        }
-                        if (ref.patience <= 0) {
-                            state.refugees[p][idx] = createRefugee();
-                            state.scores[p] = Math.max(0, state.scores[p] - 10);
-                            updateScoreUI(p);
-                            renderRefugeeSlots(p);
-                        }
-                    });
+                    const el = document.getElementById(`${p}-log-timer`);
+                    if (el) el.textContent = state.logTimer;
                 });
                 if (state.logTimer <= 0) finishGame();
             }, 1000);
         }
 
-        function renderRefugeeSlots(p) {
-            const container = document.getElementById(`${p}-refugees`);
-            if (!container) return;
-            container.innerHTML = state.refugees[p].map((ref, idx) => `
-                <button type="button" onclick="deliverLogistikItem('${p}', ${idx})" class="btn-arcade bg-white hover:bg-orange-50 border-2 border-slate-200 rounded-2xl p-2 flex flex-col items-center justify-between shadow-sm">
-                    <span class="text-[10px] font-bold text-slate-500 pointer-events-none">${ref.pos}</span>
-                    <div class="my-1 pointer-events-none">${ref.needSvg}</div>
-                    <span class="text-[11px] font-extrabold text-navy leading-tight pointer-events-none">${ref.needName}</span>
-                    <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1.5 pointer-events-none">
-                        <div id="${p}-pat-${idx}" class="h-full bg-safe-green transition-all duration-300" style="width:${ref.patience}%"></div>
-                    </div>
-                </button>`).join('');
+        function renderLogistikPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const sel = state.selectedItem[p];
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1.5 shrink-0">
+                    <span class="bg-emerald-50 border border-emerald-200 text-safe-green px-2 py-0.5 rounded-full">Pilih Bantuan → Ketuk Pos</span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-log-timer">${state.logTimer}</span>s</span>
+                </div>
+                <div class="flex-1 min-h-0 grid grid-cols-3 gap-2 mb-2">
+                    ${state.refugees[p].map((ref, idx) => {
+                        const item = LOGISTIK_ITEMS.find(i => i.id === ref.need);
+                        return `
+                            <button type="button" onclick="serveRefugee('${p}', ${idx})" class="btn-arcade bg-white hover:bg-emerald-50 border-2 border-slate-200 hover:border-safe-green rounded-2xl p-2 flex flex-col items-center justify-center shadow-sm">
+                                <span class="text-[10px] font-bold text-slate-400 mb-1 pointer-events-none">Pos #${idx + 1}</span>
+                                <span class="text-3xl sm:text-4xl pointer-events-none">${item.icon}</span>
+                                <span class="text-[10px] sm:text-xs font-extrabold text-navy mt-1 pointer-events-none">${item.label}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+                <div class="grid grid-cols-5 gap-1.5 shrink-0">
+                    ${LOGISTIK_ITEMS.map(item => `
+                        <button type="button" onclick="selectLogistikItem('${p}', '${item.id}')" class="btn-arcade ${sel === item.id ? 'selected-item' : 'bg-white border-slate-200'} border-2 rounded-xl py-2 px-1 flex flex-col items-center justify-center shadow-sm">
+                            <span class="text-xl sm:text-2xl leading-none pointer-events-none">${item.icon}</span>
+                            <span class="text-[9px] font-bold text-navy mt-1 truncate max-w-full pointer-events-none">${item.label}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
         }
 
         function selectLogistikItem(p, itemId) {
-            playTone('click');
+            if (state.locked[p]) return;
             state.selectedItem[p] = itemId;
-            RELIEF_ITEMS.forEach(item => {
-                const btn = document.getElementById(`${p}-tray-${item.id}`);
-                if (btn) btn.classList.toggle('selected-item', item.id === itemId);
-            });
+            playTone('click');
+            renderLogistikPlayer(p);
         }
 
-        function deliverLogistikItem(p, idx) {
-            const picked = state.selectedItem[p];
-            if (!picked || state.locked[p]) return;
-            if (state.refugees[p][idx].needId === picked) {
-                state.scores[p] += 50;
+        function serveRefugee(p, idx) {
+            if (state.locked[p]) return;
+            const chosen = state.selectedItem[p];
+            if (!chosen) return;
+            const ref = state.refugees[p][idx];
+            if (ref && ref.need === chosen) {
+                state.scores[p] += 15;
                 state.stats[p].correct++;
+                state.combos[p]++;
                 updateScoreUI(p);
                 playTone('correct');
-                showFloatingScore(p, '+50', '#16A34A');
-                state.refugees[p][idx] = createRefugee();
+                showFloatingScore(p, '+15', '#16A34A');
+                ref.need = LOGISTIK_ITEMS[Math.floor(Math.random() * LOGISTIK_ITEMS.length)].id;
                 state.selectedItem[p] = null;
-                RELIEF_ITEMS.forEach(item => {
-                    const btn = document.getElementById(`${p}-tray-${item.id}`);
-                    if (btn) btn.classList.remove('selected-item');
-                });
-                renderRefugeeSlots(p);
-            } else {
-                applyPenalty(p, 15);
-            }
-        }
-
-        /* ---------- GAME 4: CARI ORANG HILANG (SAR VISUAL) ---------- */
-        const SAR_SCENES = [
-            { id: 'posko', name: 'Posko Pengungsian', bg: `<rect width="400" height="260" fill="#86EFAC"/><rect width="400" height="72" fill="#7DD3FC"/><g transform="translate(28,55)"><polygon points="0,42 36,0 72,42" fill="#F97316" stroke="#9A3412" stroke-width="2"/></g><g transform="translate(288,58)"><polygon points="0,44 38,0 76,44" fill="#0284C7" stroke="#075985" stroke-width="2"/></g>` },
-            { id: 'banjir', name: 'Kawasan Pasca Banjir', bg: `<rect width="400" height="260" fill="#CBD5E1"/><rect width="400" height="68" fill="#94A3B8"/><rect y="128" width="400" height="52" fill="#38BDF8" opacity="0.65"/>` },
-            { id: 'lapangan', name: 'Area Evakuasi Lapangan', bg: `<rect width="400" height="260" fill="#A7F3D0"/><rect width="400" height="64" fill="#BAE6FD"/><circle cx="200" cy="145" r="46" fill="#64748B" stroke="#F8FAFC" stroke-width="4" stroke-dasharray="10 6"/><text x="200" y="159" text-anchor="middle" font-size="38" font-weight="900" fill="#FACC15" font-family="sans-serif">H</text>` }
-        ];
-        const SAR_TEMPLATES = [
-            { id: 'budi', name: 'Budi', desc: 'Kaos Merah, Topi', shirt: '#DC2626', hat: '#FACC15', skin: '#FDE68A' },
-            { id: 'sari', name: 'Sari', desc: 'Hijab Biru', shirt: '#0EA5E9', hijab: '#0284C7', skin: '#FCD34D' },
-            { id: 'darno', name: 'Pak Darno', desc: 'Kemeja Hijau', shirt: '#16A34A', hair: '#94A3B8', skin: '#FDE68A' },
-            { id: 'dina', name: 'Dina', desc: 'Jaket Oranye', shirt: '#F97316', hair: '#1E293B', skin: '#FEF08A' },
-            { id: 'raka', name: 'Raka', desc: 'Helm Putih', shirt: '#475569', helmet: '#F8FAFC', skin: '#FDE68A' },
-            { id: 'lala', name: 'Lala', desc: 'Baju Ungu', shirt: '#9333EA', hair: '#1E293B', skin: '#FEF3C7' }
-        ];
-
-        function buildPersonSVG(ch) {
-            let headTop = ch.hijab
-                ? `<circle cx="0" cy="-10" r="9.5" fill="${ch.hijab}"/><circle cx="0" cy="-9" r="6.2" fill="${ch.skin}"/>`
-                : ch.helmet
-                ? `<circle cx="0" cy="-9" r="7" fill="${ch.skin}"/><path d="M-8,-11 Q0,-22 8,-11 Z" fill="${ch.helmet}" stroke="#475569" stroke-width="1.2"/>`
-                : ch.hat
-                ? `<circle cx="0" cy="-9" r="7" fill="${ch.skin}"/><path d="M-8,-12 Q0,-21 8,-12 Z" fill="${ch.hat}" stroke="#854D0E" stroke-width="1"/>`
-                : `<circle cx="0" cy="-9" r="7" fill="${ch.skin}"/><path d="M-7,-10 Q0,-19 7,-10" fill="${ch.hair || '#1E293B'}"/>`;
-            return `<g><rect x="-6" y="16" width="4.5" height="9" rx="2" fill="#1E293B"/><rect x="1.5" y="16" width="4.5" height="9" rx="2" fill="#1E293B"/><rect x="-9" y="-1" width="18" height="19" rx="5" fill="${ch.shirt}" stroke="#0F172A" stroke-width="1.2"/>${headTop}<circle cx="-2.4" cy="-9.2" r="1" fill="#0F172A"/><circle cx="2.4" cy="-9.2" r="1" fill="#0F172A"/></g>`;
-        }
-
-        function startSarGame() {
-            state.sarTimer = 75;
-            state.sarFound = { p1: [], p2: [] };
-            state.sarFirstBonusAwarded = false;
-            state.sarScene = SAR_SCENES[Math.floor(Math.random() * SAR_SCENES.length)];
-            state.sarTargets = shuffle(SAR_TEMPLATES).slice(0, 4);
-            const placed = [];
-            const getPos = () => {
-                for (let t = 0; t < 40; t++) {
-                    const x = 32 + Math.random() * 336, y = 92 + Math.random() * 145;
-                    if (placed.every(pt => Math.hypot(pt.x - x, pt.y - y) > 30)) { placed.push({ x, y }); return { x, y }; }
-                }
-                const pt = { x: 40 + Math.random() * 320, y: 95 + Math.random() * 135 }; placed.push(pt); return pt;
-            };
-            const crowd = [];
-            const decoyShirts = ['#64748B', '#EC4899', '#14B8A6', '#6366F1', '#84CC16'];
-            for (let i = 0; i < 12; i++) {
-                const pos = getPos();
-                crowd.push({ id: `d_${i}`, isTarget: false, x: pos.x, y: pos.y, shirt: decoyShirts[i % decoyShirts.length], hair: '#1E293B', skin: '#FDE68A' });
-            }
-            state.sarTargets.forEach(t => { const pos = getPos(); crowd.push({ ...t, isTarget: true, x: pos.x, y: pos.y }); });
-            crowd.sort((a, b) => a.y - b.y);
-            state.sarCrowd = crowd;
-
-            ['p1', 'p2'].forEach(p => {
-                document.getElementById(`${p}-arena`).innerHTML = `
-                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
-                        <span class="truncate text-navy">📍 ${state.sarScene.name}</span>
-                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm shrink-0">⏱ <span id="${p}-sar-timer">${state.sarTimer}</span>s</span>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 mb-1.5 shrink-0">
-                        ${state.sarTargets.map(t => `<div id="${p}-sar-list-${t.id}" class="flex items-center gap-1.5 rounded-lg border px-1.5 py-1 bg-white border-slate-200 shadow-sm"><svg class="w-6 h-7 shrink-0 overflow-visible pointer-events-none" viewBox="-16 -24 32 52">${buildPersonSVG(t)}</svg><div class="min-w-0 leading-tight"><div class="text-[10px] font-extrabold text-navy truncate">${t.name}</div><div class="text-[8px] text-slate-500 truncate">${t.desc}</div></div></div>`).join('')}
-                    </div>
-                    <div class="flex-1 min-h-0 bg-white rounded-xl border-2 border-slate-200 shadow-inner overflow-hidden flex items-center justify-center relative">
-                        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" class="w-full h-full touch-manipulation">
-                            <g class="pointer-events-none">${state.sarScene.bg}</g>
-                            ${state.sarCrowd.map(ch => `<g transform="translate(${ch.x}, ${ch.y})" onclick="tapSarPerson('${p}', '${ch.id}', ${ch.isTarget})" style="cursor:pointer;"><circle cx="0" cy="4" r="20" fill="rgba(0,0,0,0.001)"/>${buildPersonSVG(ch)}<g id="${p}-sar-check-${ch.id}" class="hidden pointer-events-none"><circle cx="0" cy="0" r="16" fill="rgba(22,163,74,0.35)" stroke="#16A34A" stroke-width="3"/><path d="M-7,0 L-2,5 L7,-6" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`).join('')}
-                        </svg>
-                    </div>`;
-            });
-            state.sarInterval = setInterval(() => {
-                state.sarTimer--;
-                ['p1', 'p2'].forEach(p => { const el = document.getElementById(`${p}-sar-timer`); if (el) el.textContent = state.sarTimer; });
-                if (state.sarTimer <= 0) finishGame();
-            }, 1000);
-        }
-
-        function tapSarPerson(p, id, isTarget) {
-            if (state.locked[p] || state.sarFound[p].includes(id)) return;
-            if (isTarget) {
-                state.sarFound[p].push(id);
-                state.stats[p].correct++;
-                let pts = 25, txt = '+25';
-                const chk = document.getElementById(`${p}-sar-check-${id}`); if (chk) chk.classList.remove('hidden');
-                const card = document.getElementById(`${p}-sar-list-${id}`); if (card) card.className = 'flex items-center gap-1.5 rounded-lg border px-1.5 py-1 bg-emerald-50 border-safe-green opacity-70 line-through';
-                if (state.sarFound[p].length === state.sarTargets.length && !state.sarFirstBonusAwarded) {
-                    state.sarFirstBonusAwarded = true; pts += 20; txt = '+45 ★';
-                }
-                state.scores[p] += pts; updateScoreUI(p); playTone('chime'); showFloatingScore(p, txt, '#16A34A');
-                if (state.sarFound.p1.length === state.sarTargets.length && state.sarFound.p2.length === state.sarTargets.length) state.timers.push(setTimeout(finishGame, 700));
+                renderLogistikPlayer(p);
             } else {
                 applyPenalty(p, 5);
             }
         }
 
-        /* ---------- GAME 5: BANTUAN CPR (ALIGNED HEAD, ZERO PHASE 1 HINTS, TIGHT r=20 HITBOX) ---------- */
-        function getEcgPath(progress, done) {
-            if (done || progress >= 100) return 'M0,25 L20,25 L25,20 L30,25 L40,25 L44,30 L49,5 L54,44 L59,25 L70,25 L77,17 L84,25 L110,25 L115,20 L120,25 L130,25 L134,30 L139,5 L144,44 L149,25 L160,25 L167,17 L174,25 L200,25';
-            if (progress < 15) return 'M0,25 L200,25';
-            if (progress < 50) return 'M0,25 L28,25 L34,19 L40,31 L46,25 L88,25 L94,20 L100,29 L106,25 L148,25 L155,18 L162,32 L168,25 L200,25';
-            return 'M0,25 L25,25 L31,12 L37,37 L43,25 L72,25 L78,16 L84,25 L115,25 L121,10 L127,39 L133,25 L162,25 L168,17 L174,25 L200,25';
+        /* ---------- GAME 4: CARI ORANG HILANG (SAR VISUAL) ---------- */
+        const SAR_POOL = [
+            { id: 't1', label: 'Topi Merah', emoji: '🧢', color: '#dc2626' },
+            { id: 't2', label: 'Tas Kuning', emoji: '🎒', color: '#ca8a04' },
+            { id: 't3', label: 'Kacamata', emoji: '👓', color: '#0284c7' },
+            { id: 't4', label: 'Senter', emoji: '🔦', color: '#ea580c' },
+            { id: 'd1', label: 'Warga A', emoji: '🧑', color: '#64748b' },
+            { id: 'd2', label: 'Warga B', emoji: '👩', color: '#475569' },
+            { id: 'd3', label: 'Warga C', emoji: '👨', color: '#334155' },
+            { id: 'd4', label: 'Warga D', emoji: '🧔', color: '#64748b' },
+            { id: 'd5', label: 'Warga E', emoji: '👱', color: '#475569' },
+            { id: 'd6', label: 'Warga F', emoji: '👵', color: '#64748b' },
+            { id: 'd7', label: 'Warga G', emoji: '👴', color: '#475569' },
+            { id: 'd8', label: 'Warga H', emoji: '👧', color: '#334155' },
+            { id: 'd9', label: 'Warga I', emoji: '👦', color: '#64748b' },
+            { id: 'd10', label: 'Warga J', emoji: '🧕', color: '#475569' },
+            { id: 'd11', label: 'Warga K', emoji: '🧑‍🦱', color: '#334155' },
+            { id: 'd12', label: 'Warga L', emoji: '🧑‍🦰', color: '#64748b' }
+        ];
+
+        function startSarGame() {
+            state.sarTargets = SAR_POOL.slice(0, 4);
+            state.sarCrowd = shuffle(SAR_POOL);
+            state.sarFound = { p1: [], p2: [] };
+            state.sarFirstBonusAwarded = false;
+            state.sarTimer = 45;
+
+            ['p1', 'p2'].forEach(p => renderSarPlayer(p));
+
+            state.sarInterval = setInterval(() => {
+                state.sarTimer--;
+                ['p1', 'p2'].forEach(p => {
+                    const el = document.getElementById(`${p}-sar-timer`);
+                    if (el) el.textContent = state.sarTimer;
+                });
+                if (state.sarTimer <= 0) finishGame();
+            }, 1000);
         }
 
+        function renderSarPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const found = state.sarFound[p];
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-purple-50 border border-purple-200 text-purple-700 font-arcade px-2 py-0.5 rounded-full">Ditemukan: ${found.length}/4</span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-sar-timer">${state.sarTimer}</span>s</span>
+                </div>
+                <div class="flex gap-1.5 mb-2 shrink-0 flex-wrap justify-center">
+                    ${state.sarTargets.map(t => {
+                        const isF = found.includes(t.id);
+                        return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isF ? 'bg-safe-green text-white border-green-700 line-through' : 'bg-white text-navy border-slate-200'}">${t.emoji} ${t.label}</span>`;
+                    }).join('')}
+                </div>
+                <div class="flex-1 min-h-0 grid grid-cols-4 gap-1.5 bg-white border-2 border-slate-200 rounded-2xl p-2 shadow-sm">
+                    ${state.sarCrowd.map(item => {
+                        const isF = found.includes(item.id);
+                        return `
+                            <button type="button" onclick="tapSarItem('${p}', '${item.id}')" ${isF ? 'disabled' : ''} class="btn-arcade rounded-xl border-2 flex items-center justify-center text-2xl sm:text-3xl ${isF ? 'bg-emerald-50 border-safe-green opacity-60' : 'bg-edu-bg hover:bg-purple-50 border-slate-200'}">
+                                <span class="pointer-events-none">${item.emoji}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function tapSarItem(p, itemId) {
+            if (state.locked[p]) return;
+            const found = state.sarFound[p];
+            if (found.includes(itemId)) return;
+            const isTarget = state.sarTargets.some(t => t.id === itemId);
+            if (isTarget) {
+                found.push(itemId);
+                let pts = 25;
+                let txt = '+25';
+                if (found.length >= 4 && !state.sarFirstBonusAwarded) {
+                    state.sarFirstBonusAwarded = true;
+                    pts += 20;
+                    txt = '+45 ★';
+                }
+                state.scores[p] += pts;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                playTone(found.length >= 4 ? 'chime' : 'correct');
+                showFloatingScore(p, txt, '#16A34A');
+                renderSarPlayer(p);
+                if (state.sarFound.p1.length >= 4 && state.sarFound.p2.length >= 4) {
+                    state.timers.push(setTimeout(finishGame, 500));
+                } else if (found.length >= 4) {
+                    state.timers.push(setTimeout(finishGame, 2500));
+                }
+            } else {
+                applyPenalty(p, 5);
+            }
+        }
+
+        /* ---------- GAME 5: BANTUAN CPR (HEAD ALIGNED, NO PHASE 1 HINTS, TIGHT HITBOX) ---------- */
         function startCprGame() {
-            state.cprTimer = 60;
-            state.cprFirstBonusAwarded = false;
             state.cpr = {
                 p1: { phase: 1, progress: 0, taps: 0, lastTap: 0, done: false },
                 p2: { phase: 1, progress: 0, taps: 0, lastTap: 0, done: false }
             };
-            ['p1', 'p2'].forEach(p => {
-                document.getElementById(`${p}-arena`).innerHTML = `
-                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
-                        <span id="${p}-cpr-instruction" class="text-rose-600 font-extrabold truncate">FASE 1: Ketuk tepat di dada bawah sebelah kiri!</span>
-                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm shrink-0">⏱ <span id="${p}-cpr-timer">${state.cprTimer}</span>s</span>
-                    </div>
-                    <div class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 mb-1.5 flex items-center gap-2.5 shrink-0 shadow-inner">
-                        <div class="flex-1 min-w-0">
-                            <div class="flex justify-between text-[9px] font-bold uppercase tracking-wider text-slate-300 mb-0.5"><span>EKG / Denyut Nadi</span><span id="${p}-cpr-pct" class="text-rose-400">0%</span></div>
-                            <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden"><div id="${p}-cpr-bar" class="h-full bg-rose-500 transition-all duration-150" style="width:0%"></div></div>
-                        </div>
-                        <svg viewBox="0 0 200 50" class="w-24 sm:w-28 h-8 shrink-0 bg-slate-950/70 rounded-lg border border-slate-700/80 pointer-events-none"><path id="${p}-cpr-ecg" d="${getEcgPath(0, false)}" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <div class="flex-1 min-h-0 bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative">
-                        <svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" class="w-full h-full touch-manipulation">
-                            <rect x="8" y="14" width="344" height="152" rx="20" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="3" onclick="tapCprWrong('${p}')" style="cursor:pointer;"/>
-                            <rect x="18" y="24" width="324" height="132" rx="14" fill="#f8fafc" onclick="tapCprWrong('${p}')" style="cursor:pointer;"/>
-                            <g transform="translate(76, 90) rotate(-90)" onclick="tapCprWrong('${p}')" style="cursor:pointer;">
-                                <circle cx="0" cy="0" r="30" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
-                                <path d="M-28 -4 C-28 -32, 26 -34, 22 -16 C6 -24, -12 -20, -24 0 Z" fill="#1e293b"/>
-                                <path d="M-11 -4 q4 -3 8 0 M3 -4 q4 -3 8 0" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
-                                <path d="M-4 12 q5 4 10 0" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
-                            </g>
-                            <rect onclick="tapCprWrong('${p}')" x="104" y="74" width="20" height="32" rx="6" fill="#fcd34d" stroke="#d97706" stroke-width="1.5" style="cursor:pointer;"/>
-                            <g onclick="tapCprWrong('${p}')" style="cursor:pointer;">
-                                <rect x="128" y="34" width="122" height="18" rx="9" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
-                                <rect x="128" y="128" width="122" height="18" rx="9" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
-                            </g>
-                            <rect x="122" y="52" width="102" height="76" rx="16" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5" onclick="tapCprWrong('${p}')" style="cursor:pointer;"/>
-                            <rect onclick="tapCprWrong('${p}')" x="220" y="55" width="80" height="70" rx="14" fill="#0284c7" stroke="#0369a1" stroke-width="2" style="cursor:pointer;"/>
-                            <line x1="220" y1="57" x2="220" y2="123" stroke="#bae6fd" stroke-width="2" stroke-dasharray="5 5" class="pointer-events-none"/>
-                            <g onclick="tapCprWrong('${p}')" style="cursor:pointer;">
-                                <rect x="296" y="60" width="42" height="26" rx="8" fill="#1e293b"/>
-                                <rect x="296" y="94" width="42" height="26" rx="8" fill="#1e293b"/>
-                            </g>
-                            <g id="${p}-cpr-target" transform="translate(168, 86)" onclick="event.stopPropagation(); tapCprChest('${p}')" style="cursor:pointer; transition: transform 0.08s ease;">
-                                <circle cx="0" cy="0" r="20" fill="rgba(255,255,255,0.001)"/>
-                                <circle id="${p}-cpr-ring" cx="0" cy="0" r="18" fill="rgba(22,163,74,0.35)" stroke="#ffffff" stroke-width="2.5" class="hidden pointer-events-none"/>
-                            </g>
-                        </svg>
-                        <div id="${p}-cpr-done-badge" class="hidden absolute inset-0 bg-emerald-950/20 flex items-center justify-center pointer-events-none"><div class="bg-safe-green text-white font-arcade font-bold px-5 py-2 rounded-full text-sm sm:text-base shadow-xl animate-pop">♥ DENYUT NORMAL!</div></div>
-                        <div id="${p}-cpr-hint" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-alert-red text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full shadow-md pointer-events-none whitespace-nowrap">Salah! Coba dada bawah sebelah kiri.</div>
-                    </div>`;
-            });
+            state.cprFirstBonusAwarded = false;
+            state.cprTimer = 45;
+
+            ['p1', 'p2'].forEach(p => renderCprPlayer(p));
+
             state.cprInterval = setInterval(() => {
                 state.cprTimer--;
-                ['p1', 'p2'].forEach(p => { const el = document.getElementById(`${p}-cpr-timer`); if (el) el.textContent = state.cprTimer; });
+                ['p1', 'p2'].forEach(p => {
+                    const el = document.getElementById(`${p}-cpr-timer`);
+                    if (el) el.textContent = state.cprTimer;
+                });
                 if (state.cprTimer <= 0) finishGame();
             }, 1000);
         }
 
-        function tapCprWrong(p) {
+        function renderCprPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
             const c = state.cpr[p];
-            if (state.locked[p] || c.done || c.phase === 2) return;
-            const hint = document.getElementById(`${p}-cpr-hint`);
-            if (hint) { hint.classList.remove('hidden'); setTimeout(() => hint.classList.add('hidden'), 1100); }
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-rose-50 border border-rose-200 text-rose-700 font-arcade px-2 py-0.5 rounded-full">
+                        ${c.done ? '✓ NORMAL!' : (c.phase === 1 ? 'FASE 1: Cari Posisi' : `FASE 2: Kompresi ${Math.round(c.progress)}%`)}
+                    </span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-cpr-timer">${state.cprTimer}</span>s</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2 shrink-0">
+                    <div class="h-full ${c.done ? 'bg-safe-green' : 'bg-rose-500'} transition-all duration-150" style="width:${c.progress}%"></div>
+                </div>
+                <div class="flex-1 min-h-0 bg-white border-2 border-slate-200 rounded-2xl p-2 flex flex-col items-center justify-center relative shadow-sm overflow-hidden">
+                    <svg viewBox="0 0 360 180" class="w-full h-full max-h-[240px] cursor-pointer" onclick="handleCprMiss('${p}', event)">
+                        <!-- Matras -->
+                        <rect x="8" y="16" width="344" height="148" rx="18" fill="#E2E8F0"/>
+                        <rect x="18" y="26" width="324" height="128" rx="12" fill="#F8FAFC"/>
+                        <!-- Kepala Sejajar (Aligned Head) -->
+                        <g transform="translate(74, 90)">
+                            <circle cx="0" cy="0" r="30" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+                            <path d="M-24 -12 Q-10 -28 16 -22" stroke="#1E293B" stroke-width="8" stroke-linecap="round" fill="none"/>
+                            <path d="M-10 -6 q4 -4 8 0" stroke="#78350F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M4 -6 q4 -4 8 0" stroke="#78350F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M-8 10 q8 6 16 0" stroke="#78350F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <!-- Leher -->
+                        <rect x="102" y="76" width="22" height="28" rx="6" fill="#FCD34D" stroke="#D97706" stroke-width="2.5"/>
+                        <!-- Lengan Kiri & Kanan (klik di sini -> Salah!) -->
+                        <rect x="128" y="34" width="128" height="20" rx="10" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+                        <rect x="128" y="126" width="128" height="20" rx="10" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+                        <!-- Dada / Baju Pasien -->
+                        <rect x="124" y="54" width="102" height="72" rx="18" fill="#0EA5E9" stroke="#0369A1" stroke-width="3"/>
+                        <!-- Perut & Kaki -->
+                        <rect x="226" y="58" width="76" height="64" rx="14" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+                        <line x1="226" y1="60" x2="226" y2="120" stroke="#E0F2FE" stroke-width="3" stroke-dasharray="6 5"/>
+                        <rect x="298" y="60" width="38" height="26" rx="8" fill="#1E293B"/>
+                        <rect x="298" y="94" width="38" height="26" rx="8" fill="#1E293B"/>
+                        <!-- Target Hitbox Ketat di translate(168, 86), r="20" -->
+                        <g transform="translate(168, 86)" onclick="handleCprHit('${p}', event)">
+                            ${c.phase === 2 && !c.done ? `
+                                <circle cx="0" cy="0" r="24" fill="#16A34A" fill-opacity="0.28" class="cpr-pulse-ring" pointer-events="none"/>
+                                <circle cx="0" cy="0" r="18" fill="#16A34A" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="3" pointer-events="none"/>
+                            ` : ''}
+                            <!-- Area klik transparan (tanpa petunjuk visual di Fase 1) -->
+                            <circle cx="0" cy="0" r="20" fill="rgba(0,0,0,0.001)" style="cursor:pointer"/>
+                        </g>
+                    </svg>
+                    <div class="text-[10px] sm:text-xs font-bold text-slate-500 mt-1">
+                        ${c.done ? 'Pasien berhasil distabilkan!' : (c.phase === 1 ? 'Ketuk titik kompresi yang tepat di dada pasien!' : 'Tekan lingkaran hijau berirama!')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleCprMiss(p, event) {
+            if (state.locked[p] || state.cpr[p].done) return;
             applyPenalty(p, 5);
         }
 
-        function tapCprChest(p) {
+        function handleCprHit(p, event) {
+            if (event && event.stopPropagation) event.stopPropagation();
             const c = state.cpr[p];
             if (state.locked[p] || c.done) return;
-            const target = document.getElementById(`${p}-cpr-target`);
-            const ring = document.getElementById(`${p}-cpr-ring`);
-            const inst = document.getElementById(`${p}-cpr-instruction`);
-            const bar = document.getElementById(`${p}-cpr-bar`);
-            const pctEl = document.getElementById(`${p}-cpr-pct`);
-            const ecg = document.getElementById(`${p}-cpr-ecg`);
 
             if (c.phase === 1) {
-                c.phase = 2; c.lastTap = Date.now();
-                state.scores[p] += 15; state.stats[p].correct++; updateScoreUI(p);
-                playTone('correct'); showFloatingScore(p, '+15 POSISI!', '#16A34A');
-                if (inst) { inst.textContent = 'FASE 2: Ketuk cepat & stabil (100-120 BPM)!'; inst.className = 'text-safe-green font-extrabold truncate'; }
-                if (ring) { ring.classList.remove('hidden'); ring.classList.add('cpr-pulse-ring'); }
-                return;
-            }
-            const now = Date.now(), delta = now - c.lastTap; c.lastTap = now;
-            const goodRhythm = delta >= 420 && delta <= 740;
-            c.progress = Math.min(100, c.progress + (goodRhythm ? 6.5 : 5));
-            playTone('thump');
-            if (target) { target.style.transform = 'translate(168px, 86px) scale(0.84)'; setTimeout(() => target.style.transform = 'translate(168px, 86px) scale(1)', 85); }
-            const pct = Math.round(c.progress);
-            if (bar) bar.style.width = `${pct}%`;
-            if (pctEl) pctEl.textContent = `${pct}%`;
-            if (ecg) ecg.setAttribute('d', getEcgPath(pct, false));
-            if (goodRhythm) showFloatingScore(p, '+TEPAT!', '#0284C7');
-            if (c.progress >= 100) {
-                c.done = true;
-                let pts = 30, txt = '+30 ♥';
-                if (!state.cprFirstBonusAwarded) { state.cprFirstBonusAwarded = true; pts += 20; txt = '+50 ★'; }
-                state.scores[p] += pts; state.stats[p].correct++; updateScoreUI(p);
-                playTone('chime'); showFloatingScore(p, txt, '#16A34A');
-                if (bar) bar.className = 'h-full bg-safe-green transition-all duration-150';
-                if (pctEl) pctEl.className = 'text-safe-green';
-                if (ecg) { ecg.setAttribute('d', getEcgPath(100, true)); ecg.setAttribute('stroke', '#22c55e'); }
-                const badge = document.getElementById(`${p}-cpr-done-badge`); if (badge) badge.classList.remove('hidden');
-                if (state.cpr.p1.done && state.cpr.p2.done) state.timers.push(setTimeout(finishGame, 750));
-                else state.timers.push(setTimeout(finishGame, 3000));
+                c.phase = 2;
+                c.progress = 10;
+                state.scores[p] += 20;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                playTone('correct');
+                showFloatingScore(p, '+20', '#16A34A');
+                renderCprPlayer(p);
+            } else {
+                const now = Date.now();
+                const delta = now - c.lastTap;
+                c.lastTap = now;
+                c.taps++;
+                const step = (delta >= 250 && delta <= 800) ? 12 : 8;
+                c.progress = Math.min(100, c.progress + step);
+                state.scores[p] += 10;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                playTone('thump');
+                showFloatingScore(p, '+10', '#16A34A');
+
+                if (c.progress >= 100) {
+                    c.done = true;
+                    if (!state.cprFirstBonusAwarded) {
+                        state.cprFirstBonusAwarded = true;
+                        state.scores[p] += 25;
+                        updateScoreUI(p);
+                        showFloatingScore(p, '+25 ★', '#16A34A');
+                    }
+                    playTone('chime');
+                    if (state.cpr.p1.done && state.cpr.p2.done) {
+                        state.timers.push(setTimeout(finishGame, 600));
+                    } else {
+                        state.timers.push(setTimeout(finishGame, 2500));
+                    }
+                }
+                renderCprPlayer(p);
             }
         }
 
         /* ---------- GAME 6: PADAMKAN KARHUTLA ---------- */
-        const KARHUTLA_TARGET = 10;
-        const KARHUTLA_SPOTS = [{ x: 75, y: 125 }, { x: 200, y: 112 }, { x: 325, y: 125 }, { x: 105, y: 178 }, { x: 210, y: 172 }, { x: 305, y: 180 }];
-
-        function buildKarhutlaTreeSVG(intensity) {
-            const base = `<rect x="-5" y="4" width="10" height="22" rx="2" fill="#78350F"/><polygon points="0,-28 -22,8 22,8" fill="${intensity > 0 ? '#65A30D' : '#15803D'}" stroke="#14532D" stroke-width="1.5"/><polygon points="0,-38 -17,-8 17,-8" fill="${intensity > 0 ? '#84CC16' : '#16A34A'}" stroke="#14532D" stroke-width="1.5"/>`;
-            if (intensity === 1) return `${base}<g class="flame-flicker"><path d="M0,-24 C10,-12 12,-2 0,6 C-12,-2 -10,-12 0,-24 Z" fill="#F97316" stroke="#DC2626" stroke-width="1.5"/><path d="M0,-14 C5,-7 6,0 0,4 C-6,0 -5,-7 0,-14 Z" fill="#FDE047"/></g>`;
-            if (intensity === 2) return `${base}<g class="flame-flicker"><path d="M0,-38 C16,-20 20,-2 0,10 C-20,-2 -16,-20 0,-38 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1.5"/><path d="M0,-26 C10,-12 12,-1 0,7 C-12,-1 -10,-12 0,-26 Z" fill="#F97316"/><path d="M0,-14 C5,-6 6,0 0,5 C-6,0 -5,-6 0,-14 Z" fill="#FEF08A"/></g>`;
-            return base;
-        }
+        const KARHUTLA_POS = [
+            { x: 65, y: 120 }, { x: 140, y: 100 }, { x: 215, y: 125 },
+            { x: 285, y: 98 }, { x: 105, y: 158 }, { x: 255, y: 156 }
+        ];
 
         function startKarhutlaGame() {
-            state.karhutla = { timer: 30, interval: null, spawnInterval: null, firstBonusAwarded: false, p1: { extinguished: 0, done: false, hotspots: [0,0,0,0,0,0] }, p2: { extinguished: 0, done: false, hotspots: [0,0,0,0,0,0] } };
-            shuffle([0,1,2,3,4,5]).slice(0, 3).forEach((s, i) => { const v = i === 0 ? 2 : 1; state.karhutla.p1.hotspots[s] = v; state.karhutla.p2.hotspots[s] = v; });
-            ['p1', 'p2'].forEach(p => {
-                document.getElementById(`${p}-arena`).innerHTML = `
-                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
-                        <span class="text-safety-orange-dark font-extrabold truncate">SEMPROT TITIK API! (Kecil 1x, Besar 2x)</span>
-                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm shrink-0">⏱ <span id="${p}-kar-timer">${state.karhutla.timer}</span>s</span>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 mb-1.5 flex items-center gap-2.5 shrink-0 shadow-sm">
-                        <div class="flex-1 min-w-0">
-                            <div class="flex justify-between text-[9px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">
-                                <span>Api Padam</span>
-                                <span id="${p}-kar-count" class="text-safety-orange-dark font-extrabold">0/${KARHUTLA_TARGET}</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                                <div id="${p}-kar-bar" class="h-full bg-rescue-blue transition-all duration-200" style="width:0%"></div>
-                            </div>
-                        </div>
-                        <span class="text-lg pointer-events-none">🚒</span>
-                    </div>
-                    <div class="flex-1 min-h-0 bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative">
-                        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" class="w-full h-full touch-manipulation">
-                            <rect width="400" height="220" fill="#FED7AA" class="pointer-events-none"/>
-                            <path d="M0 95 Q100 68 200 92 T400 84 V220 H0 Z" fill="#FDBA74" class="pointer-events-none"/>
-                            <path d="M0 128 Q110 108 220 132 T400 124 V220 H0 Z" fill="#86EFAC" class="pointer-events-none"/>
-                            <path d="M0 165 Q140 150 280 172 T400 162 V220 H0 Z" fill="#4ADE80" class="pointer-events-none"/>
-                            ${KARHUTLA_SPOTS.map((sp, idx) => `
-                                <g transform="translate(${sp.x}, ${sp.y})" onclick="sprayKarhutlaTree('${p}', ${idx})" style="cursor:pointer;">
-                                    <circle cx="0" cy="-6" r="32" fill="rgba(0,0,0,0.001)"/>
-                                    <g id="${p}-kar-tree-${idx}">${buildKarhutlaTreeSVG(state.karhutla[p].hotspots[idx])}</g>
-                                    <g id="${p}-kar-splash-${idx}" class="hidden pointer-events-none">
-                                        <circle cx="0" cy="-12" r="22" fill="rgba(56,189,248,0.55)" stroke="#0284C7" stroke-width="3"/>
-                                        <circle cx="-12" cy="-22" r="5" fill="#E0F2FE"/>
-                                        <circle cx="14" cy="-20" r="4.5" fill="#E0F2FE"/>
-                                        <circle cx="0" cy="-30" r="5" fill="#38BDF8"/>
-                                    </g>
-                                </g>
-                            `).join('')}
-                        </svg>
-                        <div id="${p}-kar-done-badge" class="hidden absolute inset-0 bg-emerald-950/20 flex items-center justify-center pointer-events-none">
-                            <div class="bg-safe-green text-white font-arcade font-bold px-5 py-2 rounded-full text-sm sm:text-base shadow-xl animate-pop">✓ KARHUTLA PADAM!</div>
-                        </div>
-                        <div id="${p}-kar-hint" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-alert-red text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md pointer-events-none whitespace-nowrap">Bukan titik api!</div>
-                    </div>`;
-            });
+            state.karhutla = {
+                timer: 30, interval: null, spawnInterval: null, firstBonusAwarded: false,
+                p1: { extinguished: 0, done: false, hotspots: [1, 0, 2, 0, 0, 1] },
+                p2: { extinguished: 0, done: false, hotspots: [1, 0, 2, 0, 0, 1] }
+            };
+            ['p1', 'p2'].forEach(p => renderKarhutlaPlayer(p));
 
             state.karhutla.interval = setInterval(() => {
                 state.karhutla.timer--;
                 ['p1', 'p2'].forEach(p => {
-                    const el = document.getElementById(`${p}-kar-timer`);
+                    const el = document.getElementById(`${p}-kh-timer`);
                     if (el) el.textContent = state.karhutla.timer;
                 });
                 if (state.karhutla.timer <= 0) finishGame();
@@ -1484,222 +1526,106 @@
 
             state.karhutla.spawnInterval = setInterval(() => {
                 ['p1', 'p2'].forEach(p => {
-                    const pk = state.karhutla[p];
-                    if (pk.done) return;
-                    const empty = pk.hotspots.map((v, i) => v === 0 ? i : -1).filter(i => i >= 0);
-                    if (empty.length > 0 && pk.hotspots.filter(v => v > 0).length < 4) {
-                        const pick = empty[Math.floor(Math.random() * empty.length)];
-                        pk.hotspots[pick] = Math.random() < 0.35 ? 2 : 1;
-                        const g = document.getElementById(`${p}-kar-tree-${pick}`);
-                        if (g) g.innerHTML = buildKarhutlaTreeSVG(pk.hotspots[pick]);
+                    const k = state.karhutla[p];
+                    if (k.done) return;
+                    const empties = k.hotspots.map((v, i) => v === 0 ? i : -1).filter(i => i >= 0);
+                    if (empties.length > 0 && k.hotspots.filter(v => v > 0).length < 4) {
+                        const idx = empties[Math.floor(Math.random() * empties.length)];
+                        k.hotspots[idx] = Math.random() < 0.4 ? 2 : 1;
+                        renderKarhutlaPlayer(p);
                     }
                 });
-            }, 1600);
+            }, 1300);
+        }
+
+        function renderKarhutlaPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const k = state.karhutla[p];
+            const pct = Math.min(100, (k.extinguished / KARHUTLA_TARGET) * 100);
+
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-orange-50 border border-orange-200 text-safety-orange-dark font-arcade px-2 py-0.5 rounded-full">PADAM: ${k.extinguished}/${KARHUTLA_TARGET}</span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-kh-timer">${state.karhutla.timer}</span>s</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2 shrink-0">
+                    <div class="h-full bg-safety-orange transition-all duration-150" style="width:${pct}%"></div>
+                </div>
+                <div class="flex-1 min-h-0 bg-white border-2 border-orange-200 rounded-2xl overflow-hidden shadow-sm relative">
+                    <svg viewBox="0 0 360 200" class="w-full h-full">
+                        <rect width="360" height="200" fill="#FED7AA"/>
+                        <path d="M0 120 Q90 80 180 115 T360 100 V200 H0 Z" fill="#84CC16"/>
+                        <path d="M0 155 Q120 135 240 155 T360 148 V200 H0 Z" fill="#A16207"/>
+                        ${KARHUTLA_POS.map((pos, idx) => {
+                            const lvl = k.hotspots[idx];
+                            return `
+                                <g transform="translate(${pos.x}, ${pos.y})" onclick="sprayKarhutlaTree('${p}', ${idx})" style="cursor:pointer">
+                                    <rect x="-5" y="6" width="10" height="22" fill="#78350F"/>
+                                    <polygon points="0,-28 -22,10 22,10" fill="${lvl > 0 ? '#713F12' : '#15803D'}"/>
+                                    ${lvl > 0 ? `
+                                        <g class="flame-flicker">
+                                            <path d="M0 ${lvl === 2 ? '-34' : '-20'} C10 -14 14 -2 0 4 C-14 -2 -10 -14 0 ${lvl === 2 ? '-34' : '-20'}Z" fill="#EF4444"/>
+                                            <path d="M0 ${lvl === 2 ? '-22' : '-12'} C6 -10 8 -2 0 2 C-8 -2 -6 -10 0 ${lvl === 2 ? '-22' : '-12'}Z" fill="#FDE047"/>
+                                        </g>
+                                    ` : ''}
+                                </g>
+                            `;
+                        }).join('')}
+                    </svg>
+                    ${k.done ? `<div class="absolute inset-0 bg-safe-green/20 flex items-center justify-center"><span class="bg-safe-green text-white font-arcade font-bold px-4 py-2 rounded-full shadow-lg">✓ KARHUTLA PADAM!</span></div>` : ''}
+                </div>
+            `;
         }
 
         function sprayKarhutlaTree(p, idx) {
-            const pk = state.karhutla[p];
-            if (state.locked[p] || pk.done) return;
-            const splash = document.getElementById(`${p}-kar-splash-${idx}`);
-            if (splash) {
-                splash.classList.remove('hidden');
-                splash.classList.remove('water-splash');
-                void splash.offsetWidth;
-                splash.classList.add('water-splash');
-                setTimeout(() => splash.classList.add('hidden'), 380);
-            }
-
-            if (pk.hotspots[idx] > 0) {
+            const k = state.karhutla[p];
+            if (state.locked[p] || k.done) return;
+            if (k.hotspots[idx] > 0) {
+                k.hotspots[idx]--;
                 playTone('water_hiss');
-                pk.hotspots[idx]--;
-                const g = document.getElementById(`${p}-kar-tree-${idx}`);
-                if (g) g.innerHTML = buildKarhutlaTreeSVG(pk.hotspots[idx]);
-
-                if (pk.hotspots[idx] === 0) {
-                    pk.extinguished++;
+                if (k.hotspots[idx] === 0) {
+                    k.extinguished++;
+                    state.scores[p] += 15;
                     state.stats[p].correct++;
-                    let pts = 15, txt = '+15';
-                    const cEl = document.getElementById(`${p}-kar-count`);
-                    const bEl = document.getElementById(`${p}-kar-bar`);
-                    if (cEl) cEl.textContent = `${pk.extinguished}/${KARHUTLA_TARGET}`;
-                    if (bEl) bEl.style.width = `${Math.min(100, (pk.extinguished / KARHUTLA_TARGET) * 100)}%`;
-
-                    if (pk.extinguished >= KARHUTLA_TARGET) {
-                        pk.done = true;
+                    showFloatingScore(p, '+15', '#0284C7');
+                    if (k.extinguished >= KARHUTLA_TARGET) {
+                        k.done = true;
                         if (!state.karhutla.firstBonusAwarded) {
                             state.karhutla.firstBonusAwarded = true;
-                            pts += 25;
-                            txt = '+40 ★';
+                            state.scores[p] += 25;
+                            showFloatingScore(p, '+25 ★', '#16A34A');
                         }
-                        const badge = document.getElementById(`${p}-kar-done-badge`);
-                        if (badge) badge.classList.remove('hidden');
                         playTone('chime');
-                        if (state.karhutla.p1.done && state.karhutla.p2.done) state.timers.push(setTimeout(finishGame, 750));
-                        else state.timers.push(setTimeout(finishGame, 2500));
+                        if (state.karhutla.p1.done && state.karhutla.p2.done) {
+                            state.timers.push(setTimeout(finishGame, 500));
+                        } else {
+                            state.timers.push(setTimeout(finishGame, 2500));
+                        }
                     }
-                    state.scores[p] += pts;
-                    updateScoreUI(p);
-                    showFloatingScore(p, txt, '#0284C7');
+                } else {
+                    state.scores[p] += 5;
                 }
+                updateScoreUI(p);
+                renderKarhutlaPlayer(p);
             } else {
-                const hint = document.getElementById(`${p}-kar-hint`);
-                if (hint) {
-                    hint.classList.remove('hidden');
-                    setTimeout(() => hint.classList.add('hidden'), 900);
-                }
                 applyPenalty(p, 5);
             }
         }
 
-        /* ---------- GAME 7: MITIGASI STRUKTURAL (SABO DAM, FLOOD BARRIER, BRONJONG) ---------- */
+        /* ---------- GAME 7: MITIGASI STRUKTURAL ---------- */
         const MITIGASI_TOOLS = [
-            {
-                id: 'sabo',
-                name: 'Sabo Dam',
-                sub: 'Celah Lereng',
-                sound: 'dam_drop',
-                hint: 'Sabo Dam untuk celah lereng alur sungai!',
-                bg: 'bg-slate-100 border-slate-300',
-                svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 19l4-10h10l4 10H3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 19v-5m4 5v-5m4 5v-5"/></svg>`
-            },
-            {
-                id: 'floodbarrier',
-                name: 'Flood Barrier',
-                sub: 'Pinggir Sungai',
-                sound: 'barrier_click',
-                hint: 'Flood Barrier untuk pinggir sungai meluap!',
-                bg: 'bg-cyan-50 border-cyan-300',
-                svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17h16M4 13h16M6 9l2 4m4-4l2 4m4-4l2 4"/></svg>`
-            },
-            {
-                id: 'bronjong',
-                name: 'Bronjong',
-                sub: 'Kaki Tebing',
-                sound: 'rock_clack',
-                hint: 'Bronjong untuk kaki tebing tanah retak!',
-                bg: 'bg-stone-100 border-stone-300',
-                svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="#57534E" stroke-width="2"><rect x="3" y="13" width="8" height="6" rx="1"/><rect x="13" y="13" width="8" height="6" rx="1"/><rect x="8" y="6" width="8" height="6" rx="1"/></svg>`
-            }
+            { id: 'sabo', label: 'Sabo Dam', sub: 'Celah Lereng', color: '#0284c7', sound: 'dam_drop' },
+            { id: 'floodbarrier', label: 'Flood Barrier', sub: 'Tepi Sungai', color: '#ea580c', sound: 'barrier_click' },
+            { id: 'bronjong', label: 'Bronjong', sub: 'Kaki Tebing', color: '#475569', sound: 'rock_clack' }
         ];
 
         function startMitigasiGame() {
             state.mitigasi = {
-                timer: 45,
-                interval: null,
-                firstBonusAwarded: false,
-                p1: { selectedTool: null, placed: { sabo: false, floodbarrier: false, bronjong: false }, done: false },
-                p2: { selectedTool: null, placed: { sabo: false, floodbarrier: false, bronjong: false }, done: false }
+                timer: 45, interval: null, firstBonusAwarded: false,
+                p1: { selectedTool: 'sabo', placed: { sabo: false, floodbarrier: false, bronjong: false }, done: false },
+                p2: { selectedTool: 'sabo', placed: { sabo: false, floodbarrier: false, bronjong: false }, done: false }
             };
-
-            ['p1', 'p2'].forEach(p => {
-                document.getElementById(`${p}-arena`).innerHTML = `
-                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
-                        <span class="text-navy font-extrabold truncate">PILIH ALAT ➜ PASANG DI ZONA TEPAT!</span>
-                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm shrink-0">⏱ <span id="${p}-mit-timer">${state.mitigasi.timer}</span>s</span>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 mb-1.5 flex items-center gap-2.5 shrink-0 shadow-sm">
-                        <div class="flex-1 min-w-0">
-                            <div class="flex justify-between text-[9px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">
-                                <span>Struktur Terpasang</span>
-                                <span id="${p}-mit-count" class="text-navy font-extrabold">0/3</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                                <div id="${p}-mit-bar" class="h-full bg-safe-green transition-all duration-200" style="width:0%"></div>
-                            </div>
-                        </div>
-                        <span class="text-lg pointer-events-none">🛠️</span>
-                    </div>
-                    <div class="flex-1 min-h-0 bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative mb-2">
-                        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" class="w-full h-full touch-manipulation">
-                            <!-- Sky & background (wrong click area) -->
-                            <rect width="400" height="220" fill="#BAE6FD" onclick="tapMitigasiWrong('${p}', 'Pilih zona bergaris putus-putus!')" style="cursor:pointer;"/>
-                            <circle cx="348" cy="40" r="20" fill="#FDE047" class="pointer-events-none"/>
-
-                            <!-- Mountain / slope on left (Sabo Dam & Bronjong backdrop) -->
-                            <polygon points="0,220 0,38 148,70 198,142 152,220" fill="#15803D" onclick="tapMitigasiWrong('${p}', 'Pilih zona bergaris putus-putus!')" style="cursor:pointer;"/>
-                            <!-- Steep gully / river chute in upper-left slope (Sabo Dam zone) -->
-                            <polygon points="48,48 92,56 126,136 74,142" fill="#78350F" class="pointer-events-none"/>
-                            <polygon points="58,50 84,56 112,136 86,140" fill="#0284C7" opacity="0.85" class="pointer-events-none"/>
-
-                            <!-- Cracked cliff face at bottom-left slope toe (Bronjong zone) -->
-                            <polygon points="0,132 104,132 146,204 0,204" fill="#92400E" class="pointer-events-none"/>
-                            <path id="${p}-mit-cracks" d="M36,148 L50,170 L40,192 M72,146 L86,168 L76,190" fill="none" stroke="#FACC15" stroke-width="3" stroke-linecap="round" class="pointer-events-none"/>
-
-                            <!-- Green village ground on right -->
-                            <path d="M148,220 L198,142 L262,130 L400,130 L400,220 Z" fill="#86EFAC" onclick="tapMitigasiWrong('${p}', 'Pilih zona bergaris putus-putus!')" style="cursor:pointer;"/>
-
-                            <!-- Overflowing river running right-center -->
-                            <path d="M225,130 L292,130 Q312,175 292,220 L214,220 Q236,175 225,130 Z" fill="#0284C7" onclick="tapMitigasiWrong('${p}', 'Pilih zona bergaris putus-putus!')" style="cursor:pointer;"/>
-                            <path d="M292,130 Q312,175 292,220" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-dasharray="7 5" class="pointer-events-none"/>
-
-                            <!-- Small village house near riverbank -->
-                            <g transform="translate(332, 146)" class="pointer-events-none">
-                                <rect x="4" y="18" width="38" height="28" fill="#FEF3C7" stroke="#92400E" stroke-width="1.8"/>
-                                <polygon points="0,20 23,2 46,20" fill="#DC2626"/>
-                            </g>
-
-                            <!-- Ground road strip -->
-                            <rect y="204" width="400" height="16" fill="#64748B" class="pointer-events-none"/>
-
-                            <!-- ZONE 1: SABO DAM (celah lereng / alur sungai curam) -->
-                            <g transform="translate(92, 98)" onclick="event.stopPropagation(); tapMitigasiSlot('${p}', 'sabo')" style="cursor:pointer;">
-                                <g id="${p}-mit-empty-sabo">
-                                    <rect x="-28" y="-14" width="56" height="28" rx="6" fill="rgba(255,255,255,0.88)" stroke="#F97316" stroke-width="2.5" stroke-dasharray="5 4"/>
-                                    <text x="0" y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#0A2E5C" font-family="sans-serif">Celah Lereng</text>
-                                </g>
-                                <g id="${p}-mit-filled-sabo" class="hidden pointer-events-none">
-                                    <rect x="-30" y="-13" width="60" height="26" rx="4" fill="#64748B" stroke="#1E293B" stroke-width="2.2"/>
-                                    <rect x="-12" y="-6" width="24" height="12" rx="2" fill="#38BDF8" stroke="#1E293B" stroke-width="1.5"/>
-                                    <text x="0" y="-18" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803D" font-family="sans-serif">✓ SABO DAM</text>
-                                </g>
-                            </g>
-
-                            <!-- ZONE 2: FLOOD BARRIER (pinggir sungai meluap) -->
-                            <g transform="translate(298, 174)" onclick="event.stopPropagation(); tapMitigasiSlot('${p}', 'floodbarrier')" style="cursor:pointer;">
-                                <g id="${p}-mit-empty-floodbarrier">
-                                    <rect x="-26" y="-22" width="52" height="44" rx="6" fill="rgba(255,255,255,0.88)" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="5 4"/>
-                                    <text x="0" y="-2" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0A2E5C" font-family="sans-serif">Tepi</text>
-                                    <text x="0" y="10" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0A2E5C" font-family="sans-serif">Sungai</text>
-                                </g>
-                                <g id="${p}-mit-filled-floodbarrier" class="hidden pointer-events-none">
-                                    <rect x="-10" y="-24" width="20" height="48" rx="4" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
-                                    <line x1="-10" y1="-8" x2="10" y2="-8" stroke="#FFFFFF" stroke-width="1.8"/>
-                                    <line x1="-10" y1="8" x2="10" y2="8" stroke="#FFFFFF" stroke-width="1.8"/>
-                                    <text x="0" y="-29" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803D" font-family="sans-serif">✓ BARRIER</text>
-                                </g>
-                            </g>
-
-                            <!-- ZONE 3: BRONJONG (kaki tebing lereng retak) -->
-                            <g transform="translate(108, 184)" onclick="event.stopPropagation(); tapMitigasiSlot('${p}', 'bronjong')" style="cursor:pointer;">
-                                <g id="${p}-mit-empty-bronjong">
-                                    <rect x="-32" y="-16" width="64" height="32" rx="6" fill="rgba(255,255,255,0.88)" stroke="#78350F" stroke-width="2.5" stroke-dasharray="5 4"/>
-                                    <text x="0" y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#0A2E5C" font-family="sans-serif">Kaki Tebing</text>
-                                </g>
-                                <g id="${p}-mit-filled-bronjong" class="hidden pointer-events-none">
-                                    <rect x="-32" y="-14" width="64" height="28" rx="4" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
-                                    <circle cx="-18" cy="-4" r="5" fill="#64748B"/><circle cx="-4" cy="-5" r="5.5" fill="#475569"/>
-                                    <circle cx="10" cy="-3" r="5" fill="#64748B"/><circle cx="22" cy="-4" r="4.5" fill="#475569"/>
-                                    <circle cx="-12" cy="6" r="5" fill="#475569"/><circle cx="4" cy="6" r="5.5" fill="#64748B"/><circle cx="18" cy="6" r="5" fill="#475569"/>
-                                    <path d="M-32,0 H32 M-10,-14 V14 M10,-14 V14" stroke="#E2E8F0" stroke-width="1.2" opacity="0.85"/>
-                                    <text x="0" y="-19" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803D" font-family="sans-serif">✓ BRONJONG</text>
-                                </g>
-                            </g>
-                        </svg>
-                        <div id="${p}-mit-hint" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-alert-red text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md pointer-events-none whitespace-nowrap"></div>
-                        <div id="${p}-mit-done-badge" class="hidden absolute inset-0 bg-emerald-950/20 flex items-center justify-center pointer-events-none">
-                            <div class="bg-safe-green text-white font-arcade font-bold px-5 py-2 rounded-full text-sm shadow-xl animate-pop">✓ MITIGASI LENGKAP!</div>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5 shrink-0">
-                        ${MITIGASI_TOOLS.map(t => `
-                            <button type="button" id="${p}-mit-tool-${t.id}" onclick="selectMitigasiTool('${p}', '${t.id}')" class="btn-arcade ${t.bg} border-2 rounded-xl p-1.5 flex flex-col items-center justify-center gap-0.5 shadow-sm">
-                                ${t.svg}
-                                <span class="text-[10px] sm:text-xs font-extrabold text-navy leading-tight text-center pointer-events-none">${t.name}</span>
-                                <span class="text-[8px] font-semibold text-slate-500 pointer-events-none">${t.sub}</span>
-                            </button>
-                        `).join('')}
-                    </div>`;
-            });
+            ['p1', 'p2'].forEach(p => renderMitigasiPlayer(p));
 
             state.mitigasi.interval = setInterval(() => {
                 state.mitigasi.timer--;
@@ -1711,194 +1637,149 @@
             }, 1000);
         }
 
+        function renderMitigasiPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const m = state.mitigasi[p];
+            const placedCount = Object.values(m.placed).filter(Boolean).length;
+
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-cyan-50 border border-cyan-200 text-cyan-700 font-arcade px-2 py-0.5 rounded-full">TERPASANG: ${placedCount}/3</span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-mit-timer">${state.mitigasi.timer}</span>s</span>
+                </div>
+                <div class="flex-1 min-h-0 bg-white border-2 border-slate-200 rounded-2xl overflow-hidden mb-2 relative shadow-sm">
+                    <svg viewBox="0 0 360 190" class="w-full h-full">
+                        <rect width="360" height="190" fill="#BAE6FD"/>
+                        <!-- Gunung & Celah Lereng -->
+                        <polygon points="0,120 75,30 140,120" fill="#15803D"/>
+                        <polygon points="100,120 175,36 245,120" fill="#166534"/>
+                        <!-- Sungai -->
+                        <path d="M120 75 Q145 110 135 190 H210 Q200 120 155 75 Z" fill="#0284C7"/>
+                        <!-- Tebing Retak -->
+                        <polygon points="240,120 310,45 360,60 360,150 240,150" fill="#78350F"/>
+                        <path d="M295 72 L305 94 L298 112" stroke="#FDE047" stroke-width="2.5" fill="none"/>
+                        <!-- Tanah / Bantaran -->
+                        <rect y="145" width="360" height="45" fill="#86EFAC"/>
+                        <!-- Zona 1: Sabo Dam -->
+                        <g transform="translate(132, 86)" onclick="tapMitigasiSlot('${p}', 'sabo')" style="cursor:pointer">
+                            ${m.placed.sabo
+                                ? `<rect x="-26" y="-12" width="52" height="24" rx="4" fill="#64748B" stroke="#0F172A" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-size="9" font-weight="800" fill="white">SABO DAM ✓</text>`
+                                : `<rect x="-26" y="-14" width="52" height="28" rx="6" fill="white" fill-opacity="0.82" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="5 3"/><text x="0" y="4" text-anchor="middle" font-size="8" font-weight="800" fill="#0284C7">CELAH?</text>`}
+                        </g>
+                        <!-- Zona 2: Flood Barrier -->
+                        <g transform="translate(172, 152)" onclick="tapMitigasiSlot('${p}', 'floodbarrier')" style="cursor:pointer">
+                            ${m.placed.floodbarrier
+                                ? `<rect x="-32" y="-10" width="64" height="20" rx="4" fill="#EA580C" stroke="#FFFFFF" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-size="8" font-weight="800" fill="white">BARRIER ✓</text>`
+                                : `<rect x="-32" y="-12" width="64" height="24" rx="6" fill="white" fill-opacity="0.82" stroke="#EA580C" stroke-width="2.5" stroke-dasharray="5 3"/><text x="0" y="4" text-anchor="middle" font-size="8" font-weight="800" fill="#EA580C">SUNGAI?</text>`}
+                        </g>
+                        <!-- Zona 3: Bronjong -->
+                        <g transform="translate(292, 132)" onclick="tapMitigasiSlot('${p}', 'bronjong')" style="cursor:pointer">
+                            ${m.placed.bronjong
+                                ? `<rect x="-30" y="-12" width="60" height="24" rx="4" fill="#475569" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 2"/><text x="0" y="4" text-anchor="middle" font-size="8" font-weight="800" fill="white">BRONJONG ✓</text>`
+                                : `<rect x="-30" y="-14" width="60" height="28" rx="6" fill="white" fill-opacity="0.82" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 3"/><text x="0" y="4" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">TEBING?</text>`}
+                        </g>
+                    </svg>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 shrink-0">
+                    ${MITIGASI_TOOLS.map(t => `
+                        <button type="button" onclick="selectMitigasiTool('${p}', '${t.id}')" style="background-color:${m.selectedTool === t.id ? t.color : '#ffffff'};color:${m.selectedTool === t.id ? '#ffffff' : '#0a2e5c'};border-color:${t.color}" class="btn-arcade border-2 rounded-xl py-2 px-1 flex flex-col items-center justify-center shadow-sm">
+                            <span class="font-bold text-[11px] leading-tight pointer-events-none">${t.label}</span>
+                            <span class="text-[9px] opacity-85 pointer-events-none">${t.sub}</span>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
         function selectMitigasiTool(p, toolId) {
-            const pm = state.mitigasi[p];
-            if (state.locked[p] || pm.done) return;
+            if (state.locked[p]) return;
+            state.mitigasi[p].selectedTool = toolId;
             playTone('click');
-            pm.selectedTool = toolId;
-            MITIGASI_TOOLS.forEach(t => {
-                const btn = document.getElementById(`${p}-mit-tool-${t.id}`);
-                if (btn) btn.classList.toggle('selected-item', t.id === toolId);
-            });
-        }
-
-        function showMitigasiHint(p, text) {
-            const hint = document.getElementById(`${p}-mit-hint`);
-            if (hint) {
-                hint.textContent = text;
-                hint.classList.remove('hidden');
-                setTimeout(() => hint.classList.add('hidden'), 1200);
-            }
-        }
-
-        function tapMitigasiWrong(p, msg) {
-            const pm = state.mitigasi[p];
-            if (state.locked[p] || pm.done) return;
-            showMitigasiHint(p, msg);
-            applyPenalty(p, 5);
+            renderMitigasiPlayer(p);
         }
 
         function tapMitigasiSlot(p, zoneId) {
-            const pm = state.mitigasi[p];
-            if (state.locked[p] || pm.done || pm.placed[zoneId]) return;
-
-            if (!pm.selectedTool) {
-                showMitigasiHint(p, 'Pilih alat mitigasi di bawah terlebih dahulu!');
-                return;
-            }
-
-            const tool = MITIGASI_TOOLS.find(t => t.id === pm.selectedTool);
-            if (pm.selectedTool === zoneId) {
-                pm.placed[zoneId] = true;
-                pm.selectedTool = null;
-                MITIGASI_TOOLS.forEach(t => {
-                    const btn = document.getElementById(`${p}-mit-tool-${t.id}`);
-                    if (btn) btn.classList.remove('selected-item');
-                });
-
-                const emptyEl = document.getElementById(`${p}-mit-empty-${zoneId}`);
-                const filledEl = document.getElementById(`${p}-mit-filled-${zoneId}`);
-                if (emptyEl) emptyEl.classList.add('hidden');
-                if (filledEl) {
-                    filledEl.classList.remove('hidden');
-                    filledEl.classList.add('animate-pop');
-                }
-                if (zoneId === 'bronjong') {
-                    const cracks = document.getElementById(`${p}-mit-cracks`);
-                    if (cracks) cracks.classList.add('opacity-20');
-                }
-
+            const m = state.mitigasi[p];
+            if (state.locked[p] || m.done || m.placed[zoneId]) return;
+            if (m.selectedTool === zoneId) {
+                m.placed[zoneId] = true;
+                const tool = MITIGASI_TOOLS.find(t => t.id === zoneId);
                 playTone(tool ? tool.sound : 'correct');
-                state.stats[p].correct++;
-
-                const placedCount = Object.values(pm.placed).filter(Boolean).length;
-                const countEl = document.getElementById(`${p}-mit-count`);
-                const barEl = document.getElementById(`${p}-mit-bar`);
-                if (countEl) countEl.textContent = `${placedCount}/3`;
-                if (barEl) barEl.style.width = `${(placedCount / 3) * 100}%`;
-
                 let pts = 20;
                 let txt = '+20';
-                if (placedCount === 3) {
-                    pm.done = true;
+                const count = Object.values(m.placed).filter(Boolean).length;
+                if (count >= 3) {
+                    m.done = true;
                     if (!state.mitigasi.firstBonusAwarded) {
                         state.mitigasi.firstBonusAwarded = true;
                         pts += 25;
                         txt = '+45 ★';
                     }
-                    const badge = document.getElementById(`${p}-mit-done-badge`);
-                    if (badge) badge.classList.remove('hidden');
                     playTone('chime');
                     if (state.mitigasi.p1.done && state.mitigasi.p2.done) {
-                        state.timers.push(setTimeout(finishGame, 750));
+                        state.timers.push(setTimeout(finishGame, 500));
                     } else {
                         state.timers.push(setTimeout(finishGame, 2500));
                     }
                 }
-
                 state.scores[p] += pts;
+                state.stats[p].correct++;
                 updateScoreUI(p);
                 showFloatingScore(p, txt, '#16A34A');
+                renderMitigasiPlayer(p);
             } else {
-                showMitigasiHint(p, tool ? `Salah! ${tool.hint}` : 'Alat tidak sesuai dengan lokasi!');
                 applyPenalty(p, 5);
             }
         }
 
-        /* ---------- GAME 8: CARI KATA KEBENCANAAN (10x10 WORD SEARCH) ---------- */
-        const ISTILAH_BANK = [
-            'SIAGA', 'GEMPA', 'BANJIR', 'TSUNAMI', 'LONGSOR',
-            'EVAKUASI', 'MITIGASI', 'BRONJONG', 'KARHUTLA', 'TANGGAP',
-            'LOGISTIK', 'POSKO', 'BADAI', 'LAHAR', 'API',
-            'DAM', 'SIRENE', 'DARURAT', 'TENDA', 'ANGIN', 'RETAK', 'SABO'
+        /* ---------- GAME 8: CARI KATA KEBENCANAAN (10x10) ---------- */
+        const ISTILAH_POOL = [
+            'EVAKUASI', 'MITIGASI', 'BRONJONG', 'KARHUTLA', 'TSUNAMI',
+            'LONGSOR', 'BANJIR', 'GEMPA', 'SIAGA', 'TENDA',
+            'ANGIN', 'RETAK', 'TANGGAP', 'APAR'
         ];
 
-        function generateWordSearchGrid(words, size = 10) {
+        function startIstilahGame() {
+            const size = 10;
             const grid = Array.from({ length: size }, () => Array(size).fill(''));
-            const placedWords = [];
-            const sortedWords = [...words].sort((a, b) => b.length - a.length);
+            const chosen = shuffle(ISTILAH_POOL).slice(0, 10);
+            const placed = [];
 
-            for (const word of sortedWords) {
-                let placed = false;
-                for (let attempt = 0; attempt < 200; attempt++) {
-                    const horizontal = Math.random() < 0.5;
-                    const row = Math.floor(Math.random() * (horizontal ? size : size - word.length + 1));
-                    const col = Math.floor(Math.random() * (horizontal ? size - word.length + 1 : size));
-
-                    let canPlace = true;
+            chosen.forEach(word => {
+                let ok = false;
+                for (let tries = 0; tries < 80 && !ok; tries++) {
+                    const horiz = Math.random() < 0.5;
+                    const r = Math.floor(Math.random() * (horiz ? size : size - word.length + 1));
+                    const c = Math.floor(Math.random() * (horiz ? size - word.length + 1 : size));
+                    let fits = true;
                     for (let i = 0; i < word.length; i++) {
-                        const r = horizontal ? row : row + i;
-                        const c = horizontal ? col + i : col;
-                        if (grid[r][c] !== '' && grid[r][c] !== word[i]) {
-                            canPlace = false;
-                            break;
+                        const rr = horiz ? r : r + i;
+                        const cc = horiz ? c + i : c;
+                        if (grid[rr][cc] !== '' && grid[rr][cc] !== word[i]) {
+                            fits = false; break;
                         }
                     }
-
-                    if (canPlace) {
+                    if (fits) {
                         for (let i = 0; i < word.length; i++) {
-                            const r = horizontal ? row : row + i;
-                            const c = horizontal ? col + i : col;
-                            grid[r][c] = word[i];
+                            const rr = horiz ? r : r + i;
+                            const cc = horiz ? c + i : c;
+                            grid[rr][cc] = word[i];
                         }
-                        placedWords.push(word);
-                        placed = true;
-                        break;
+                        placed.push(word);
+                        ok = true;
                     }
                 }
-                if (!placed) {
-                    // Fallback deterministic scan
-                    outer: for (let dir = 0; dir < 2; dir++) {
-                        const horizontal = dir === 0;
-                        for (let row = 0; row < (horizontal ? size : size - word.length + 1); row++) {
-                            for (let col = 0; col < (horizontal ? size - word.length + 1 : size); col++) {
-                                let ok = true;
-                                for (let i = 0; i < word.length; i++) {
-                                    const r = horizontal ? row : row + i;
-                                    const c = horizontal ? col + i : col;
-                                    if (grid[r][c] !== '' && grid[r][c] !== word[i]) { ok = false; break; }
-                                }
-                                if (ok) {
-                                    for (let i = 0; i < word.length; i++) {
-                                        const r = horizontal ? row : row + i;
-                                        const c = horizontal ? col + i : col;
-                                        grid[r][c] = word[i];
-                                    }
-                                    placedWords.push(word);
-                                    break outer;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            });
 
-            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
             for (let r = 0; r < size; r++) {
                 for (let c = 0; c < size; c++) {
-                    if (grid[r][c] === '') {
-                        grid[r][c] = alphabet[Math.floor(Math.random() * alphabet.length)];
-                    }
+                    if (grid[r][c] === '') grid[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
                 }
-            }
-
-            return { grid, words: placedWords };
-        }
-
-        function startIstilahGame() {
-            const candidatePool = shuffle(ISTILAH_BANK);
-            let result = { grid: [], words: [] };
-            for (let tries = 0; tries < 5; tries++) {
-                const picked = shuffle(candidatePool).slice(0, 10);
-                result = generateWordSearchGrid(picked, 10);
-                if (result.words.length === 10) break;
             }
 
             state.istilah = {
-                size: 10,
-                grid: result.grid,
-                words: result.words,
-                firstBonusAwarded: false,
+                size, grid, words: placed, firstBonusAwarded: false,
                 p1: { found: [], foundCells: {}, selected: null, done: false },
                 p2: { found: [], foundCells: {}, selected: null, done: false }
             };
@@ -1907,132 +1788,857 @@
 
         function renderIstilahPlayer(p) {
             const arena = document.getElementById(`${p}-arena`);
-            const pi = state.istilah[p];
-            if (!arena) return;
-
-            const pct = (pi.found.length / Math.max(1, state.istilah.words.length)) * 100;
-
-            const badgesHtml = state.istilah.words.map(w => {
-                const isFound = pi.found.includes(w);
-                return `<span class="px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold border transition-colors ${isFound ? 'bg-emerald-100 border-safe-green text-safe-green line-through opacity-75' : 'bg-white border-slate-200 text-navy'}">${w}</span>`;
-            }).join('');
-
-            let cellsHtml = '';
-            for (let r = 0; r < state.istilah.size; r++) {
-                for (let c = 0; c < state.istilah.size; c++) {
-                    const key = `${r},${c}`;
-                    const isFound = !!pi.foundCells[key];
-                    const isSel = pi.selected && pi.selected.r === r && pi.selected.c === c;
-                    let cls = 'bg-white border-slate-200 text-navy hover:bg-orange-50';
-                    if (isSel) {
-                        cls = 'bg-edu-orange border-safety-orange-dark text-white ring-2 ring-edu-orange/50 scale-105 z-10';
-                    } else if (isFound) {
-                        cls = 'bg-emerald-100 border-safe-green text-safe-green';
-                    }
-                    cellsHtml += `<button type="button" onclick="tapIstilahCell('${p}', ${r}, ${c})" class="aspect-square w-full flex items-center justify-center rounded border text-[11px] sm:text-sm font-arcade font-bold leading-none transition-all cursor-pointer select-none ${cls}">${state.istilah.grid[r][c]}</button>`;
-                }
-            }
+            const st = state.istilah[p];
+            const size = state.istilah.size;
 
             arena.innerHTML = `
-                <div class="mb-1 shrink-0">
-                    <div class="flex justify-between text-[10px] sm:text-[11px] font-bold text-slate-600 mb-0.5">
-                        <span>DITEMUKAN: <span class="text-indigo-600 font-extrabold">${pi.found.length}/${state.istilah.words.length}</span></span>
-                        <span class="text-slate-500">Ketuk Huruf Awal ➜ Akhir</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                        <div class="h-full bg-indigo-500 transition-all duration-300" style="width:${pct}%"></div>
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-indigo-50 border border-indigo-200 text-indigo-700 font-arcade px-2 py-0.5 rounded-full">KATA: ${st.found.length}/${state.istilah.words.length}</span>
+                    <span class="text-[10px] text-slate-500">Ketuk huruf awal → huruf akhir</span>
+                </div>
+                <div class="flex flex-wrap gap-1 mb-1.5 shrink-0">
+                    ${state.istilah.words.map(w => `
+                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${st.found.includes(w) ? 'bg-safe-green text-white line-through' : 'bg-white border border-slate-200 text-navy'}">${w}</span>
+                    `).join('')}
+                </div>
+                <div class="flex-1 min-h-0 flex items-center justify-center">
+                    <div class="grid gap-0.5 bg-slate-200 p-1 rounded-xl w-full max-w-[320px] aspect-square" style="grid-template-columns:repeat(${size}, minmax(0, 1fr))">
+                        ${state.istilah.grid.map((row, r) => row.map((ch, c) => {
+                            const key = `${r}-${c}`;
+                            const isSel = st.selected && st.selected.r === r && st.selected.c === c;
+                            const isFound = !!st.foundCells[key];
+                            return `<button type="button" onclick="tapIstilahCell('${p}', ${r}, ${c})" class="font-arcade font-bold text-[10px] sm:text-xs rounded flex items-center justify-center transition-colors ${isSel ? 'bg-edu-orange text-white' : (isFound ? 'bg-safe-green text-white' : 'bg-white text-navy hover:bg-indigo-50')}">${ch}</button>`;
+                        }).join('')).join('')}
                     </div>
                 </div>
-                <div class="flex flex-wrap gap-1 justify-center bg-slate-50 border border-slate-200 rounded-xl p-1.5 mb-1.5 shrink-0">
-                    ${badgesHtml}
-                </div>
-                <div class="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
-                    <div class="w-full h-full max-w-[340px] max-h-[340px] aspect-square grid grid-cols-10 gap-[2px] bg-slate-200/80 p-1 rounded-xl border-2 border-slate-200 shadow-inner">
-                        ${cellsHtml}
-                    </div>
-                </div>`;
+            `;
         }
 
         function tapIstilahCell(p, r, c) {
-            const pi = state.istilah[p];
-            if (state.locked[p] || pi.done) return;
-
-            if (!pi.selected) {
-                pi.selected = { r, c };
+            const st = state.istilah[p];
+            if (state.locked[p] || st.done) return;
+            if (!st.selected) {
+                st.selected = { r, c };
                 playTone('click');
                 renderIstilahPlayer(p);
                 return;
             }
-
-            // Deselect if tapping the exact same cell
-            if (pi.selected.r === r && pi.selected.c === c) {
-                pi.selected = null;
-                playTone('click');
+            if (st.selected.r === r && st.selected.c === c) {
+                st.selected = null;
                 renderIstilahPlayer(p);
                 return;
             }
-
-            const sr = pi.selected.r;
-            const sc = pi.selected.c;
-            const isHoriz = (sr === r);
-            const isVert = (sc === c);
-
-            if (!isHoriz && !isVert) {
-                pi.selected = null;
-                renderIstilahPlayer(p);
+            const sr = st.selected.r, sc = st.selected.c;
+            st.selected = null;
+            if (sr !== r && sc !== c) {
                 applyPenalty(p, 5);
+                renderIstilahPlayer(p);
                 return;
             }
-
-            const cells = [];
-            let wordFwd = '';
-            if (isHoriz) {
-                const step = c >= sc ? 1 : -1;
-                for (let col = sc; col !== c + step; col += step) {
-                    cells.push({ r, c: col });
-                    wordFwd += state.istilah.grid[r][col];
-                }
-            } else {
-                const step = r >= sr ? 1 : -1;
-                for (let row = sr; row !== r + step; row += step) {
-                    cells.push({ r: row, c });
-                    wordFwd += state.istilah.grid[row][c];
-                }
+            const dr = Math.sign(r - sr), dc = Math.sign(c - sc);
+            const len = Math.max(Math.abs(r - sr), Math.abs(c - sc)) + 1;
+            let word = '';
+            const coords = [];
+            for (let i = 0; i < len; i++) {
+                const rr = sr + dr * i, cc = sc + dc * i;
+                word += state.istilah.grid[rr][cc];
+                coords.push(`${rr}-${cc}`);
             }
-            const wordRev = wordFwd.split('').reverse().join('');
-
-            const matchedWord = state.istilah.words.find(
-                w => !pi.found.includes(w) && (w === wordFwd || w === wordRev)
-            );
-
-            if (matchedWord) {
-                pi.found.push(matchedWord);
-                cells.forEach(pt => { pi.foundCells[`${pt.r},${pt.c}`] = true; });
-                pi.selected = null;
-                state.stats[p].correct++;
-
+            const rev = word.split('').reverse().join('');
+            const match = state.istilah.words.find(w => (w === word || w === rev) && !st.found.includes(w));
+            if (match) {
+                st.found.push(match);
+                coords.forEach(k => st.foundCells[k] = true);
                 let pts = 15;
                 let txt = '+15';
-                if (pi.found.length >= state.istilah.words.length) {
-                    pi.done = true;
+                if (st.found.length >= state.istilah.words.length) {
+                    st.done = true;
                     if (!state.istilah.firstBonusAwarded) {
                         state.istilah.firstBonusAwarded = true;
                         pts += 25;
                         txt = '+40 ★';
                     }
                     playTone('chime');
-                    state.timers.push(setTimeout(finishGame, 650));
+                    if (state.istilah.p1.done && state.istilah.p2.done) {
+                        state.timers.push(setTimeout(finishGame, 500));
+                    } else {
+                        state.timers.push(setTimeout(finishGame, 2500));
+                    }
                 } else {
                     playTone('correct');
                 }
-
                 state.scores[p] += pts;
+                state.stats[p].correct++;
                 updateScoreUI(p);
                 showFloatingScore(p, txt, '#16A34A');
-                renderIstilahPlayer(p);
             } else {
-                pi.selected = null;
-                renderIstilahPlayer(p);
+                applyPenalty(p, 5);
+            }
+            renderIstilahPlayer(p);
+        }
+
+        /* ---------- GAME 9: PACKING TAS SIAGA BENCANA ---------- */
+        const TAS_ESSENTIALS = [
+            { id: 'air', label: 'Air Minum', emoji: '💧', essential: true },
+            { id: 'p3k', label: 'Kotak P3K', emoji: '🧰', essential: true },
+            { id: 'senter', label: 'Senter', emoji: '🔦', essential: true },
+            { id: 'peluit', label: 'Peluit', emoji: '📯', essential: true },
+            { id: 'dokumen', label: 'Dokumen', emoji: '📄', essential: true },
+            { id: 'makanan', label: 'Makanan Awet', emoji: '🥫', essential: true }
+        ];
+        const TAS_DECOYS = [
+            { id: 'kipas', label: 'Kipas Angin', emoji: '🌀', essential: false },
+            { id: 'mainan', label: 'Mainan Berat', emoji: '🧸', essential: false },
+            { id: 'sepatu', label: 'Hak Tinggi', emoji: '👠', essential: false },
+            { id: 'buku', label: 'Buku Tebal', emoji: '📚', essential: false },
+            { id: 'tv', label: 'Televisi', emoji: '📺', essential: false },
+            { id: 'pot', label: 'Pot Bunga', emoji: '🪴', essential: false }
+        ];
+
+        function startTasGame() {
+            state.tas = {
+                items: shuffle([...TAS_ESSENTIALS, ...TAS_DECOYS]),
+                essentialsCount: 6,
+                firstBonusAwarded: false,
+                p1: { packed: [], done: false },
+                p2: { packed: [], done: false }
+            };
+            ['p1', 'p2'].forEach(p => renderTasPlayer(p));
+        }
+
+        function renderTasPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const t = state.tas[p];
+            const pct = (t.packed.length / state.tas.essentialsCount) * 100;
+
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-teal-50 border border-teal-200 text-teal-700 font-arcade px-2 py-0.5 rounded-full">🎒 TAS SIAGA: ${t.packed.length}/6</span>
+                    <span class="text-[10px] text-slate-500">Pilih 6 barang wajib!</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-2 shrink-0">
+                    <div class="h-full bg-teal-600 transition-all duration-150" style="width:${pct}%"></div>
+                </div>
+                <div class="flex-1 min-h-0 grid grid-cols-3 sm:grid-cols-4 gap-1.5">
+                    ${state.tas.items.map(item => {
+                        const isPacked = t.packed.includes(item.id);
+                        return `
+                            <button type="button" onclick="tapTasItem('${p}', '${item.id}')" ${isPacked ? 'disabled' : ''} class="btn-arcade rounded-xl border-2 p-1.5 flex flex-col items-center justify-center shadow-sm ${isPacked ? 'bg-teal-50 border-teal-500 opacity-60' : 'bg-white hover:bg-teal-50 border-slate-200'}">
+                                <span class="text-2xl sm:text-3xl leading-none pointer-events-none">${item.emoji}</span>
+                                <span class="text-[9px] sm:text-[10px] font-bold text-navy mt-1 leading-tight pointer-events-none">${item.label}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function tapTasItem(p, itemId) {
+            const t = state.tas[p];
+            if (state.locked[p] || t.done || t.packed.includes(itemId)) return;
+            const item = state.tas.items.find(i => i.id === itemId);
+            if (!item) return;
+
+            if (item.essential) {
+                t.packed.push(itemId);
+                let pts = 15;
+                let txt = '+15';
+                if (t.packed.length >= state.tas.essentialsCount) {
+                    t.done = true;
+                    if (!state.tas.firstBonusAwarded) {
+                        state.tas.firstBonusAwarded = true;
+                        pts += 25;
+                        txt = '+40 ★';
+                    }
+                    playTone('chime');
+                    if (state.tas.p1.done && state.tas.p2.done) {
+                        state.timers.push(setTimeout(finishGame, 500));
+                    } else {
+                        state.timers.push(setTimeout(finishGame, 2500));
+                    }
+                } else {
+                    playTone('correct');
+                }
+                state.scores[p] += pts;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                showFloatingScore(p, txt, '#16A34A');
+                renderTasPlayer(p);
+            } else {
+                applyPenalty(p, 5);
+            }
+        }
+
+        /* ---------- GAME 10: PEMILAHAN STATUS DARURAT ---------- */
+        const STATUS_SCENARIOS = [
+            { cat: 'siaga', text: 'Potensi banjir meningkat, warga mulai diimbau waspada dan menyiapkan tas siaga.' },
+            { cat: 'siaga', text: 'Curah hujan ekstrem diprediksi turun malam ini di wilayah rawan longsor.' },
+            { cat: 'tanggap', text: 'Tim SAR sedang mengevakuasi korban terdampak banjir dan mendirikan tenda darurat.' },
+            { cat: 'tanggap', text: 'Distribusi air bersih, obat-obatan, dan makanan siap saji untuk pengungsi aktif dilakukan.' },
+            { cat: 'transisi', text: 'Bencana mulai mereda, jembatan darurat diperbaiki untuk memulihkan akses jalan warga.' },
+            { cat: 'transisi', text: 'Layanan listrik dan sekolah sementara mulai dipulihkan pasca tanggap darurat.' }
+        ];
+
+        function startStatusGame() {
+            state.status = {
+                scenarios: shuffle(STATUS_SCENARIOS),
+                timer: 45,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { index: 0, correct: 0, done: false },
+                p2: { index: 0, correct: 0, done: false }
+            };
+            ['p1', 'p2'].forEach(p => renderStatusPlayer(p));
+
+            state.status.interval = setInterval(() => {
+                state.status.timer--;
+                ['p1', 'p2'].forEach(p => {
+                    const el = document.getElementById(`${p}-st-timer`);
+                    if (el) el.textContent = state.status.timer;
+                });
+                if (state.status.timer <= 0) finishGame();
+            }, 1000);
+        }
+
+        function renderStatusPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const st = state.status[p];
+            const total = state.status.scenarios.length;
+            const current = state.status.scenarios[st.index];
+            const pct = (st.index / total) * 100;
+
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-amber-50 border border-amber-200 text-amber-700 font-arcade px-2 py-0.5 rounded-full">TERPILAH: ${st.correct}/${total}</span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-st-timer">${state.status.timer}</span>s</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2 shrink-0">
+                    <div class="h-full bg-amber-500 transition-all duration-150" style="width:${pct}%"></div>
+                </div>
+                <div class="flex-1 min-h-0 bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow-sm mb-2">
+                    ${st.done
+                        ? `<div class="bg-safe-green text-white font-arcade font-bold px-5 py-2.5 rounded-full text-sm shadow-lg">✓ SEMUA TERPILAH!</div>`
+                        : `<div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-600 mb-1">Skenario #${st.index + 1}</div>
+                           <p class="font-sans font-bold text-sm sm:text-base text-navy leading-snug max-w-sm">${current.text}</p>`}
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 shrink-0">
+                    <button type="button" onclick="pickStatus('${p}', 'siaga')" ${st.done ? 'disabled' : ''} style="background-color:#f59e0b" class="btn-arcade text-white font-bold rounded-xl py-2.5 px-1 text-[10px] sm:text-xs shadow-sm">Siaga Darurat</button>
+                    <button type="button" onclick="pickStatus('${p}', 'tanggap')" ${st.done ? 'disabled' : ''} style="background-color:#ef4444" class="btn-arcade text-white font-bold rounded-xl py-2.5 px-1 text-[10px] sm:text-xs shadow-sm">Tanggap Darurat</button>
+                    <button type="button" onclick="pickStatus('${p}', 'transisi')" ${st.done ? 'disabled' : ''} style="background-color:#10b981" class="btn-arcade text-white font-bold rounded-xl py-2.5 px-1 text-[10px] sm:text-xs shadow-sm">Transisi ke Pemulihan</button>
+                </div>
+            `;
+        }
+
+        function pickStatus(p, cat) {
+            const st = state.status[p];
+            if (state.locked[p] || st.done) return;
+            const current = state.status.scenarios[st.index];
+            if (current && current.cat === cat) {
+                st.correct++;
+                st.index++;
+                let pts = 20;
+                let txt = '+20';
+                if (st.index >= state.status.scenarios.length) {
+                    st.done = true;
+                    if (!state.status.firstBonusAwarded) {
+                        state.status.firstBonusAwarded = true;
+                        pts += 25;
+                        txt = '+45 ★';
+                    }
+                    playTone('chime');
+                    if (state.status.p1.done && state.status.p2.done) {
+                        state.timers.push(setTimeout(finishGame, 500));
+                    } else {
+                        state.timers.push(setTimeout(finishGame, 2500));
+                    }
+                } else {
+                    playTone('correct');
+                }
+                state.scores[p] += pts;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                showFloatingScore(p, txt, '#16A34A');
+                renderStatusPlayer(p);
+            } else {
+                applyPenalty(p, 5);
+            }
+        }
+
+        /* ---------- GAME 11: APAR (PASS METHOD) ---------- */
+        const APAR_SCENARIOS = [
+            {
+                title: 'Kebakaran Panel Listrik',
+                desc: 'Percikan api dari korsleting panel listrik di ruang kantor.',
+                icon: '⚡',
+                correctType: 'co2',
+                hint: 'Gunakan CO₂ untuk kebakaran listrik (aman, tanpa residu).'
+            },
+            {
+                title: 'Kebakaran Kompor / Minyak',
+                desc: 'Api berkobar di wajan minyak goreng panas di dapur.',
+                icon: '🍳',
+                correctType: 'foam',
+                hint: 'Gunakan Foam / Wet Chemical untuk minyak & lemak.'
+            },
+            {
+                title: 'Kebakaran Kertas / Kayu',
+                desc: 'Tumpukan kardus dan kertas arsip terbakar di gudang.',
+                icon: '📦',
+                correctType: 'air',
+                hint: 'Gunakan APAR Air untuk benda padat (kertas/kayu).'
+            }
+        ];
+
+        const APAR_TYPES = [
+            { id: 'co2', label: 'CO₂', sub: 'Listrik', color: '#334155', border: '#1e293b' },
+            { id: 'foam', label: 'Foam / Wet Chem', sub: 'Minyak', color: '#0284c7', border: '#0369a1' },
+            { id: 'air', label: 'Air (Water)', sub: 'Kertas/Kayu', color: '#16a34a', border: '#15803d' }
+        ];
+
+        const PASS_STEPS = [
+            { id: 0, label: '1. Tarik Pin', sub: 'Pull' },
+            { id: 1, label: '2. Arahkan ke Pangkal Api', sub: 'Aim' },
+            { id: 2, label: '3. Tekan Tuas', sub: 'Squeeze' },
+            { id: 3, label: '4. Sapukan Kiri-Kanan', sub: 'Sweep' }
+        ];
+
+        function startAparGame() {
+            const shared = shuffle(APAR_SCENARIOS);
+            state.apar = {
+                scenarios: shared,
+                timer: 60,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { index: 0, phase: 'type', passStep: 0, done: false, shuffledSteps: shuffle(PASS_STEPS) },
+                p2: { index: 0, phase: 'type', passStep: 0, done: false, shuffledSteps: shuffle(PASS_STEPS) }
+            };
+
+            ['p1', 'p2'].forEach(p => renderAparPlayer(p));
+
+            state.apar.interval = setInterval(() => {
+                state.apar.timer--;
+                ['p1', 'p2'].forEach(p => {
+                    const el = document.getElementById(`${p}-apar-timer`);
+                    if (el) el.textContent = state.apar.timer;
+                });
+                if (state.apar.timer <= 0) finishGame();
+            }, 1000);
+        }
+
+        function renderAparPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const pa = state.apar[p];
+            if (!arena) return;
+
+            const total = state.apar.scenarios.length;
+            const current = state.apar.scenarios[pa.index];
+            const pct = (pa.index / total) * 100;
+
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-red-50 border border-red-200 text-red-700 font-arcade font-bold px-2 py-0.5 rounded-full">API PADAM: ${pa.index}/${total}</span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm shrink-0">⏱ <span id="${p}-apar-timer">${state.apar.timer}</span>s</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2 shrink-0">
+                    <div class="h-full bg-red-500 transition-all duration-200" style="width:${pct}%"></div>
+                </div>
+                <div id="${p}-apar-card" class="flex-1 min-h-0 bg-white border-2 border-slate-200 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center text-center shadow-sm mb-2 relative transition-colors">
+                    ${pa.done ? `
+                        <div class="bg-safe-green text-white font-arcade font-bold px-5 py-2.5 rounded-full text-sm sm:text-base shadow-lg animate-pop">✓ SEMUA API PADAM!</div>
+                    ` : `
+                        <div class="text-4xl sm:text-5xl mb-1 flame-flicker">${current.icon}🔥</div>
+                        <div class="text-[10px] font-extrabold uppercase tracking-widest text-red-500 mb-0.5">Skenario #${pa.index + 1}</div>
+                        <div class="font-sans font-extrabold text-sm sm:text-base text-navy">${current.title}</div>
+                        <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-snug max-w-xs">${current.desc}</p>
+                        <div class="mt-2 inline-flex items-center gap-1.5 bg-edu-bg border border-slate-200 rounded-full px-3 py-1 text-[10px] sm:text-xs font-bold text-navy">
+                            ${pa.phase === 'type'
+                                ? 'Langkah 1: Pilih jenis APAR yang tepat!'
+                                : `Langkah 2: Urutan PASS (${pa.passStep}/4)`}
+                        </div>
+                    `}
+                    <div id="${p}-apar-hint" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-alert-red text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full shadow-md whitespace-nowrap pointer-events-none"></div>
+                </div>
+                ${pa.done ? '' : (pa.phase === 'type' ? `
+                    <div class="grid grid-cols-3 gap-1.5 sm:gap-2 shrink-0">
+                        ${APAR_TYPES.map(t => `
+                            <button type="button" onclick="pickAparType('${p}', '${t.id}')" style="background-color:${t.color};border-color:${t.border}" class="btn-arcade hover:brightness-95 text-white border-2 rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center shadow-md">
+                                <span class="font-arcade font-bold text-[11px] sm:text-xs leading-tight pointer-events-none">${t.label}</span>
+                                <span class="text-[9px] text-white/90 font-semibold pointer-events-none">${t.sub}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                ` : `
+                    <div class="grid grid-cols-2 gap-1.5 shrink-0">
+                        ${pa.shuffledSteps.map(step => {
+                            const doneStep = step.id < pa.passStep;
+                            return `
+                                <button type="button" onclick="pickAparPass('${p}', ${step.id})" ${doneStep ? 'disabled' : ''} class="btn-arcade ${doneStep ? 'bg-safe-green text-white border-green-700 opacity-85' : 'bg-white hover:bg-orange-50 text-navy border-slate-200 hover:border-edu-orange'} border-2 rounded-xl py-2 px-2 flex flex-col items-center justify-center shadow-sm">
+                                    <span class="font-arcade font-bold text-[11px] sm:text-xs leading-tight pointer-events-none">${doneStep ? '✓ ' : ''}${step.label}</span>
+                                    <span class="text-[9px] ${doneStep ? 'text-green-100' : 'text-slate-400'} font-semibold pointer-events-none">${step.sub}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                `)}`;
+        }
+
+        function showAparHint(p, msg) {
+            const hint = document.getElementById(`${p}-apar-hint`);
+            if (hint) {
+                hint.textContent = msg;
+                hint.classList.remove('hidden');
+                setTimeout(() => hint.classList.add('hidden'), 1200);
+            }
+        }
+
+        function pickAparType(p, typeId) {
+            const pa = state.apar[p];
+            if (state.locked[p] || pa.done || pa.phase !== 'type') return;
+            const current = state.apar.scenarios[pa.index];
+            if (!current) return;
+
+            if (typeId === current.correctType) {
+                pa.phase = 'pass';
+                pa.passStep = 0;
+                pa.shuffledSteps = shuffle(PASS_STEPS);
+                state.scores[p] += 10;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                playTone('water_hiss');
+                showFloatingScore(p, '+10', '#16A34A');
+                renderAparPlayer(p);
+            } else {
+                showAparHint(p, current.hint);
+                applyPenalty(p, 5);
+            }
+        }
+
+        function pickAparPass(p, stepId) {
+            const pa = state.apar[p];
+            if (state.locked[p] || pa.done || pa.phase !== 'pass') return;
+            if (stepId === pa.passStep) {
+                pa.passStep++;
+                playTone('water_hiss');
+                let pts = 10;
+                let txt = '+10';
+                if (pa.passStep >= 4) {
+                    pts += 20;
+                    txt = '+30 🔥✓';
+                    pa.index++;
+                    if (pa.index >= state.apar.scenarios.length) {
+                        pa.done = true;
+                        if (!state.apar.firstBonusAwarded) {
+                            state.apar.firstBonusAwarded = true;
+                            pts += 25;
+                            txt = '+55 ★';
+                        }
+                        playTone('chime');
+                        if (state.apar.p1.done && state.apar.p2.done) {
+                            state.timers.push(setTimeout(finishGame, 550));
+                        } else {
+                            state.timers.push(setTimeout(finishGame, 2500));
+                        }
+                    } else {
+                        pa.phase = 'type';
+                        pa.passStep = 0;
+                        playTone('correct');
+                    }
+                }
+                state.scores[p] += pts;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                showFloatingScore(p, txt, '#16A34A');
+                renderAparPlayer(p);
+            } else {
+                showAparHint(p, 'Urutan PASS: Tarik Pin → Arahkan → Tekan Tuas → Sapukan!');
+                applyPenalty(p, 5);
+            }
+        }
+
+        /* ---------- GAME 12: RAKIT JALUR EVAKUASI (4x4 PIPE PUZZLE) ---------- */
+        const EVAK_PUZZLES = [
+            // Base connections: [N, E, S, W] => rotated clockwise by `rot` (0..3)
+            [
+                [{ t: 'start', c: [0,1,0,0] }, { t: 'straight', c: [0,1,0,1] }, { t: 'corner', c: [0,0,1,1] }, { t: 'obstacle', o: 'rubble' }],
+                [{ t: 'corner', c: [1,1,0,0] }, { t: 'obstacle', o: 'flood' }, { t: 'straight', c: [1,0,1,0] }, { t: 'corner', c: [0,0,1,1] }],
+                [{ t: 'straight', c: [1,0,1,0] }, { t: 'corner', c: [0,1,1,0] }, { t: 'corner', c: [1,1,0,0] }, { t: 'straight', c: [1,0,1,0] }],
+                [{ t: 'obstacle', o: 'rubble' }, { t: 'corner', c: [1,1,0,0] }, { t: 'straight', c: [0,1,0,1] }, { t: 'goal', c: [0,0,0,1] }]
+            ],
+            [
+                [{ t: 'start', c: [0,0,1,0] }, { t: 'corner', c: [0,1,1,0] }, { t: 'straight', c: [0,1,0,1] }, { t: 'obstacle', o: 'flood' }],
+                [{ t: 'straight', c: [1,0,1,0] }, { t: 'obstacle', o: 'rubble' }, { t: 'corner', c: [0,1,1,0] }, { t: 'corner', c: [0,0,1,1] }],
+                [{ t: 'corner', c: [1,1,0,0] }, { t: 'straight', c: [0,1,0,1] }, { t: 'corner', c: [1,0,0,1] }, { t: 'straight', c: [1,0,1,0] }],
+                [{ t: 'obstacle', o: 'flood' }, { t: 'corner', c: [0,1,0,1] }, { t: 'straight', c: [0,1,0,1] }, { t: 'goal', c: [1,0,0,0] }]
+            ],
+            [
+                [{ t: 'start', c: [0,1,0,0] }, { t: 'corner', c: [0,0,1,1] }, { t: 'obstacle', o: 'rubble' }, { t: 'corner', c: [0,0,1,1] }],
+                [{ t: 'corner', c: [0,1,1,0] }, { t: 'corner', c: [1,1,0,0] }, { t: 'straight', c: [0,1,0,1] }, { t: 'corner', c: [1,0,1,0] }],
+                [{ t: 'straight', c: [1,0,1,0] }, { t: 'obstacle', o: 'flood' }, { t: 'corner', c: [0,1,1,0] }, { t: 'corner', c: [1,0,0,1] }],
+                [{ t: 'corner', c: [1,1,0,0] }, { t: 'straight', c: [0,1,0,1] }, { t: 'corner', c: [1,1,0,0] }, { t: 'goal', c: [0,0,0,1] }]
+            ]
+        ];
+
+        function rotateDirs(c, rot) {
+            const out = [...c];
+            for (let i = 0; i < rot; i++) {
+                out.unshift(out.pop());
+            }
+            return out;
+        }
+
+        function checkEvakuasiPath(grid) {
+            const visited = {};
+            const queue = [{ r: 0, c: 0 }];
+            visited['0-0'] = true;
+            const dirs = [
+                { dr: -1, dc: 0, me: 0, opp: 2 },
+                { dr: 0, dc: 1, me: 1, opp: 3 },
+                { dr: 1, dc: 0, me: 2, opp: 0 },
+                { dr: 0, dc: -1, me: 3, opp: 1 }
+            ];
+            while (queue.length > 0) {
+                const { r, c } = queue.shift();
+                const cell = grid[r][c];
+                if (cell.t === 'obstacle') continue;
+                const myDirs = rotateDirs(cell.c, cell.rot);
+                for (const d of dirs) {
+                    const nr = r + d.dr, nc = c + d.dc;
+                    if (nr < 0 || nr >= 4 || nc < 0 || nc >= 4) continue;
+                    const key = `${nr}-${nc}`;
+                    if (visited[key]) continue;
+                    const neighbor = grid[nr][nc];
+                    if (neighbor.t === 'obstacle') continue;
+                    const nbDirs = rotateDirs(neighbor.c, neighbor.rot);
+                    if (myDirs[d.me] && nbDirs[d.opp]) {
+                        visited[key] = true;
+                        queue.push({ r: nr, c: nc });
+                    }
+                }
+            }
+            return { visited, solved: !!visited['3-3'] };
+        }
+
+        function startEvakuasiGame() {
+            const base = EVAK_PUZZLES[Math.floor(Math.random() * EVAK_PUZZLES.length)];
+            const makeScrambled = () => base.map(row => row.map(cell => ({
+                ...cell,
+                c: cell.c ? [...cell.c] : null,
+                rot: (cell.t === 'straight' || cell.t === 'corner') ? Math.floor(Math.random() * 4) : 0
+            })));
+            const scrambled = makeScrambled();
+            // Ensure initial puzzle isn't already solved
+            if (checkEvakuasiPath(scrambled).solved) {
+                for (let r = 0; r < 4; r++) {
+                    for (let c = 0; c < 4; c++) {
+                        if (scrambled[r][c].t === 'straight' || scrambled[r][c].t === 'corner') {
+                            scrambled[r][c].rot = (scrambled[r][c].rot + 1) % 4;
+                            break;
+                        }
+                    }
+                }
+            }
+            const cloneGrid = g => g.map(row => row.map(cell => ({ ...cell, c: cell.c ? [...cell.c] : null })));
+            const g1 = cloneGrid(scrambled);
+            const g2 = cloneGrid(scrambled);
+            state.evakuasi = {
+                timer: 60,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { grid: g1, connected: checkEvakuasiPath(g1).visited, done: false },
+                p2: { grid: g2, connected: checkEvakuasiPath(g2).visited, done: false }
+            };
+            ['p1', 'p2'].forEach(p => renderEvakuasiPlayer(p));
+
+            state.evakuasi.interval = setInterval(() => {
+                state.evakuasi.timer--;
+                ['p1', 'p2'].forEach(p => {
+                    const el = document.getElementById(`${p}-evak-timer`);
+                    if (el) el.textContent = state.evakuasi.timer;
+                });
+                if (state.evakuasi.timer <= 0) finishGame();
+            }, 1000);
+        }
+
+        function renderEvakuasiTileSvg(cell, isConnected) {
+            if (cell.t === 'obstacle') {
+                return cell.o === 'flood'
+                    ? `<svg viewBox="0 0 60 60" class="w-full h-full pointer-events-none"><rect width="60" height="60" fill="#bae6fd"/><path d="M8 24q7-6 14 0t14 0 14 0M8 38q7-6 14 0t14 0 14 0" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/></svg>`
+                    : `<svg viewBox="0 0 60 60" class="w-full h-full pointer-events-none"><rect width="60" height="60" fill="#e2e8f0"/><polygon points="10,46 24,18 40,46" fill="#78716c"/><polygon points="28,46 40,26 52,46" fill="#57534e"/><circle cx="18" cy="24" r="4" fill="#a8a29e"/></svg>`;
+            }
+            const stroke = isConnected ? '#16a34a' : '#0a2e5c';
+            const glow = isConnected ? '#86efac' : '#cbd5e1';
+            const dirs = rotateDirs(cell.c, cell.rot);
+            const pathSegs = [];
+            if (dirs[0]) pathSegs.push('M30 30 V0');
+            if (dirs[1]) pathSegs.push('M30 30 H60');
+            if (dirs[2]) pathSegs.push('M30 30 V60');
+            if (dirs[3]) pathSegs.push('M30 30 H0');
+
+            let badge = '';
+            if (cell.t === 'start') {
+                badge = `<circle cx="30" cy="30" r="16" fill="#0a2e5c"/><text x="30" y="34" text-anchor="middle" font-size="14" fill="white">🏠</text>`;
+            } else if (cell.t === 'goal') {
+                badge = `<circle cx="30" cy="30" r="16" fill="#16a34a"/><text x="30" y="34" text-anchor="middle" font-size="14" fill="white">🚩</text>`;
+            } else {
+                badge = `<circle cx="30" cy="30" r="7" fill="${stroke}"/>`;
+            }
+
+            return `
+                <svg viewBox="0 0 60 60" class="w-full h-full pointer-events-none">
+                    <path d="${pathSegs.join(' ')}" stroke="${glow}" stroke-width="18" stroke-linecap="round" fill="none"/>
+                    <path d="${pathSegs.join(' ')}" stroke="${stroke}" stroke-width="10" stroke-linecap="round" fill="none"/>
+                    ${badge}
+                </svg>
+            `;
+        }
+
+        function renderEvakuasiPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const ev = state.evakuasi[p];
+            if (!arena) return;
+
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-emerald-50 border border-emerald-200 text-emerald-700 font-arcade px-2 py-0.5 rounded-full">
+                        ${ev.done ? '✓ TERHUBUNG!' : 'Putar jalur ke 🚩'}
+                    </span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-evak-timer">${state.evakuasi.timer}</span>s</span>
+                </div>
+                <div class="flex-1 min-h-0 flex items-center justify-center">
+                    <div class="grid grid-cols-4 gap-1.5 bg-slate-200 p-2 rounded-2xl w-full max-w-[300px] aspect-square shadow-inner">
+                        ${ev.grid.map((row, r) => row.map((cell, c) => {
+                            const isConn = !!ev.connected[`${r}-${c}`];
+                            const rotatable = cell.t === 'straight' || cell.t === 'corner';
+                            return `
+                                <button type="button" onclick="rotateEvakuasiTile('${p}', ${r}, ${c})" ${(!rotatable || ev.done) ? 'disabled' : ''} class="rounded-xl overflow-hidden border-2 transition-transform active:scale-95 ${isConn && cell.t !== 'obstacle' ? 'border-safe-green bg-emerald-50' : 'border-white bg-white'} ${rotatable && !ev.done ? 'cursor-pointer hover:border-edu-orange' : ''}">
+                                    ${renderEvakuasiTileSvg(cell, isConn)}
+                                </button>
+                            `;
+                        }).join('')).join('')}
+                    </div>
+                </div>
+                <div class="text-center text-[10px] font-bold text-slate-500 mt-1 shrink-0">
+                    ${ev.done ? 'Jalur evakuasi aman berhasil dirakit!' : 'Ketuk petak jalan untuk memutar 90° searah jarum jam.'}
+                </div>
+            `;
+        }
+
+        function rotateEvakuasiTile(p, r, c) {
+            const ev = state.evakuasi[p];
+            if (state.locked[p] || ev.done) return;
+            const cell = ev.grid[r][c];
+            if (cell.t !== 'straight' && cell.t !== 'corner') return;
+            cell.rot = (cell.rot + 1) % 4;
+            playTone('click');
+            const res = checkEvakuasiPath(ev.grid);
+            ev.connected = res.visited;
+
+            if (res.solved) {
+                ev.done = true;
+                let pts = 100;
+                let txt = '+100';
+                if (!state.evakuasi.firstBonusAwarded) {
+                    state.evakuasi.firstBonusAwarded = true;
+                    pts += 25;
+                    txt = '+125 ★';
+                }
+                state.scores[p] += pts;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                playTone('chime');
+                showFloatingScore(p, txt, '#16A34A');
+                if (state.evakuasi.p1.done && state.evakuasi.p2.done) {
+                    state.timers.push(setTimeout(finishGame, 650));
+                } else {
+                    state.timers.push(setTimeout(finishGame, 2500));
+                }
+            }
+            renderEvakuasiPlayer(p);
+        }
+
+        /* ---------- GAME 13: BANGUN TENDA PENGUNGSIAN ---------- */
+        const TENDA_STEPS = [
+            { isCorrect: true, order: 0, label: '1. Bersihkan Lahan', sub: 'Singkirkan batu & sampah' },
+            { isCorrect: true, order: 1, label: '2. Pasang Terpal Alas', sub: 'Hampar alas tahan air' },
+            { isCorrect: true, order: 2, label: '3. Rakit Rangka Utama', sub: 'Susun tiang lengkung' },
+            { isCorrect: true, order: 3, label: '4. Pasang Atap Tenda', sub: 'Tarik kanopi darurat' },
+            { isCorrect: true, order: 4, label: '5. Tancapkan Pasak & Tali', sub: 'Kencangkan kedua sisi' },
+            { isCorrect: true, order: 5, label: '6. Kunci Pengait & Cek', sub: 'Pastikan kokoh & aman' }
+        ];
+
+        const TENDA_DECOYS = [
+            { isCorrect: false, order: -1, label: 'Dirikan di Aliran Sungai', sub: 'Bahaya banjir bandang!' },
+            { isCorrect: false, order: -1, label: 'Gunakan Paku Beton', sub: 'Tidak cocok untuk tanah!' }
+        ];
+
+        function startTendaGame() {
+            const sharedButtons = shuffle([...TENDA_STEPS, ...TENDA_DECOYS]);
+            state.tenda = {
+                timer: 60,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { step: 0, buttons: sharedButtons.map(b => ({ ...b })), done: false },
+                p2: { step: 0, buttons: sharedButtons.map(b => ({ ...b })), done: false }
+            };
+            ['p1', 'p2'].forEach(p => renderTendaPlayer(p));
+
+            state.tenda.interval = setInterval(() => {
+                state.tenda.timer--;
+                ['p1', 'p2'].forEach(p => {
+                    const el = document.getElementById(`${p}-tenda-timer`);
+                    if (el) el.textContent = state.tenda.timer;
+                });
+                if (state.tenda.timer <= 0) finishGame();
+            }, 1000);
+        }
+
+        function renderTendaSvg(step) {
+            return `
+                <svg viewBox="0 0 360 155" class="w-full h-full max-h-[165px] pointer-events-none">
+                    <!-- Langit & Latar -->
+                    <rect width="360" height="155" fill="#E0F2FE"/>
+                    <circle cx="310" cy="30" r="16" fill="#FDE047"/>
+                    <rect y="112" width="360" height="43" fill="#4ADE80"/>
+                    <path d="M0 112 Q90 100 180 112 T360 108 V155 H0 Z" fill="#22C55E" opacity="0.5"/>
+
+                    <!-- Layer 0 (sebelum langkah 1): Batu/serpihan di lahan -->
+                    ${step < 1 ? `
+                        <g opacity="0.95">
+                            <ellipse cx="118" cy="126" rx="11" ry="6" fill="#78716C"/>
+                            <ellipse cx="152" cy="132" rx="8" ry="5" fill="#A8A29E"/>
+                            <ellipse cx="206" cy="128" rx="12" ry="6" fill="#57534E"/>
+                            <ellipse cx="238" cy="124" rx="9" ry="5" fill="#78716C"/>
+                            <path d="M174 128 l10 -6 l6 8 z" fill="#D97706"/>
+                            <text x="180" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">Lahan belum dibersihkan</text>
+                        </g>
+                    ` : ''}
+
+                    <!-- Layer 2: Terpal Alas Biru -->
+                    ${step >= 2 ? `
+                        <polygon points="88,128 272,128 258,116 102,116" fill="#0284C7" stroke="#0A2E5C" stroke-width="2"/>
+                    ` : ''}
+
+                    <!-- Layer 3: Rangka Utama (Tiang Lengkung) -->
+                    ${step >= 3 ? `
+                        <g fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round">
+                            <path d="M104 122 Q180 28 256 122"/>
+                            <path d="M132 122 Q180 42 228 122" stroke-dasharray="6 4" stroke="#64748B" stroke-width="3"/>
+                            <line x1="180" y1="48" x2="180" y2="122" stroke="#334155" stroke-width="3.5"/>
+                        </g>
+                    ` : ''}
+
+                    <!-- Layer 4: Atap / Kanopi Tenda Darurat -->
+                    ${step >= 4 ? `
+                        <g>
+                            <path d="M98 122 Q180 24 262 122 Z" fill="#F97316" stroke="#9A3412" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M180 44 L236 122 H124 Z" fill="#0A2E5C" opacity="0.9"/>
+                            <polygon points="180,58 212,122 148,122" fill="#FFFFFF" opacity="0.22"/>
+                            <line x1="180" y1="58" x2="180" y2="122" stroke="#FFFFFF" stroke-width="2"/>
+                        </g>
+                    ` : ''}
+
+                    <!-- Layer 5: Pasak & Tali Penahan -->
+                    ${step >= 5 ? `
+                        <g>
+                            <line x1="108" y1="92" x2="54" y2="132" stroke="#1E293B" stroke-width="2.2" stroke-dasharray="4 2"/>
+                            <rect x="49" y="128" width="6" height="14" rx="2" transform="rotate(-18 52 135)" fill="#DC2626"/>
+                            <line x1="252" y1="92" x2="306" y2="132" stroke="#1E293B" stroke-width="2.2" stroke-dasharray="4 2"/>
+                            <rect x="305" y="128" width="6" height="14" rx="2" transform="rotate(18 308 135)" fill="#DC2626"/>
+                        </g>
+                    ` : ''}
+
+                    <!-- Layer 6: Kunci Pengait, Label EduBencana & Centang Hijau -->
+                    ${step >= 6 ? `
+                        <g>
+                            <rect x="148" y="88" width="64" height="14" rx="4" fill="#FFFFFF" opacity="0.95"/>
+                            <text x="180" y="98" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0A2E5C">EDUBENCANA</text>
+                            <circle cx="256" cy="52" r="14" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <path d="M249 52 l5 5 l10 -10" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    ` : ''}
+                </svg>
+            `;
+        }
+
+        function renderTendaPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const pt = state.tenda[p];
+            if (!arena) return;
+
+            const pct = (pt.step / 6) * 100;
+
+            arena.innerHTML = `
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                    <span class="bg-orange-50 border border-orange-200 text-orange-700 font-arcade px-2 py-0.5 rounded-full">Tahap ${pt.step}/6</span>
+                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-tenda-timer">${state.tenda.timer}</span>s</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-1.5 shrink-0">
+                    <div class="h-full ${pt.done ? 'bg-safe-green' : 'bg-edu-orange'} transition-all duration-200" style="width:${pct}%"></div>
+                </div>
+                <div class="flex-1 min-h-0 bg-white border-2 border-slate-200 rounded-2xl overflow-hidden flex flex-col items-center justify-center shadow-sm mb-2 relative">
+                    ${renderTendaSvg(pt.step)}
+                    ${pt.done ? `<div class="absolute top-2 left-2 bg-safe-green text-white font-arcade font-bold px-3 py-1 rounded-full text-[10px] sm:text-xs shadow">✓ TENDA SIAP!</div>` : ''}
+                    <div id="${p}-tenda-hint" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-alert-red text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full shadow-md whitespace-nowrap pointer-events-none"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 shrink-0">
+                    ${pt.buttons.map((btn, idx) => {
+                        const doneStep = btn.isCorrect && btn.order < pt.step;
+                        return `
+                            <button type="button" onclick="tapTendaBtn('${p}', ${idx})" ${doneStep || pt.done ? 'disabled' : ''} class="btn-arcade ${doneStep ? 'bg-safe-green text-white border-green-700 opacity-85' : 'bg-white hover:bg-orange-50 text-navy border-slate-200 hover:border-edu-orange'} border-2 rounded-xl py-2 px-1.5 flex flex-col items-center justify-center text-center shadow-sm">
+                                <span class="font-arcade font-bold text-[10px] sm:text-[11px] leading-tight pointer-events-none">${doneStep ? '✓ ' : ''}${btn.label}</span>
+                                <span class="text-[9px] ${doneStep ? 'text-green-100' : 'text-slate-400'} font-semibold pointer-events-none">${btn.sub}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function showTendaHint(p, msg) {
+            const hint = document.getElementById(`${p}-tenda-hint`);
+            if (hint) {
+                hint.textContent = msg;
+                hint.classList.remove('hidden');
+                setTimeout(() => hint.classList.add('hidden'), 1300);
+            }
+        }
+
+        function tapTendaBtn(p, btnIdx) {
+            const pt = state.tenda[p];
+            if (state.locked[p] || pt.done) return;
+            const btn = pt.buttons[btnIdx];
+            if (!btn) return;
+
+            if (btn.isCorrect && btn.order === pt.step) {
+                pt.step++;
+                let pts = 15;
+                let txt = '+15';
+                if (pt.step >= 6) {
+                    pt.done = true;
+                    if (!state.tenda.firstBonusAwarded) {
+                        state.tenda.firstBonusAwarded = true;
+                        pts += 25;
+                        txt = '+40 ★';
+                    }
+                    playTone('chime');
+                    if (state.tenda.p1.done && state.tenda.p2.done) {
+                        state.timers.push(setTimeout(finishGame, 550));
+                    } else {
+                        state.timers.push(setTimeout(finishGame, 2500));
+                    }
+                } else {
+                    playTone(pt.step === 5 ? 'dam_drop' : 'correct');
+                }
+                state.scores[p] += pts;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                showFloatingScore(p, txt, '#16A34A');
+                renderTendaPlayer(p);
+            } else {
+                const msg = btn.isCorrect
+                    ? 'Salah urutan! Perhatikan tahap berikutnya.'
+                    : 'Bahaya! Bukan langkah yang aman.';
+                showTendaHint(p, msg);
                 applyPenalty(p, 5);
             }
         }
@@ -2077,6 +2683,11 @@
                 if (state.currentGame === 'karhutla') return `Padam: ${state.karhutla[p].extinguished}/${KARHUTLA_TARGET}`;
                 if (state.currentGame === 'mitigasi') return `Mitigasi: ${Object.values(state.mitigasi[p].placed).filter(Boolean).length}/3`;
                 if (state.currentGame === 'istilah') return `Kata: ${state.istilah[p].found.length}/${state.istilah.words.length}`;
+                if (state.currentGame === 'tas') return `Tas Siaga: ${state.tas[p].packed.length}/${state.tas.essentialsCount}`;
+                if (state.currentGame === 'status') return `Terpilah: ${state.status[p].correct}/${state.status.scenarios.length}`;
+                if (state.currentGame === 'apar') return `Api Padam: ${state.apar[p].index}/${state.apar.scenarios.length}`;
+                if (state.currentGame === 'evakuasi') return state.evakuasi[p].done ? 'Jalur: Terhubung ✓' : 'Jalur: Belum selesai';
+                if (state.currentGame === 'tenda') return `Tahap Tenda: ${state.tenda[p].step}/6`;
                 return `Akurasi: ${acc}%`;
             };
 
@@ -2091,7 +2702,7 @@
                 document.getElementById('tour-total-p2').textContent = state.tourTotals.p2;
                 if (state.tourQueue.length > 0) {
                     nextBtn.classList.remove('hidden');
-                    nextBtn.textContent = `Lanjut Ronde Berikutnya (${8 - state.tourQueue.length + 1}/8) ➜`;
+                    nextBtn.textContent = `Lanjut Ronde Berikutnya (${13 - state.tourQueue.length + 1}/13) ➜`;
                 } else {
                     nextBtn.classList.add('hidden');
                 }
