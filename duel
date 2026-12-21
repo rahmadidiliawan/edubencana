@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EDUBENCANA: Duel Siaga 2-Player • edubencana.fun</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0a2e5c',
+                        'navy-light': '#134077',
+                        'edu-bg': '#f4f6f9',
+                        'edu-orange': '#ff9800',
+                        'edu-orange-hover': '#f57c00',
+                        'safety-orange': '#f97316',
+                        'safety-orange-dark': '#ea580c',
+                        'rescue-blue': '#0284c7',
+                        'alert-red': '#dc2626',
+                        'safe-green': '#16a34a',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arcade: ['"Chakra Petch"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #0a2e5c;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .edu-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(10, 46, 92, 0.08);
+            border: 1px solid rgba(10, 46, 92, 0.06);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+        @keyframes pulseBorder {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(255, 152, 0, 0); }
+        }
+        .selected-item {
+            border-color: #ff9800 !important;
+            background-color: #fff3e0 !important;
+            transform: translateY(-4px) scale(1.05);
+            animation: pulseBorder 1s infinite;
+        }
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.25); opacity: 0.45; }
+        }
+        .cpr-pulse-ring {
+            transform-origin: center;
+            animation: pulseRing 0.55s ease-in-out infinite;
+        }
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.08, 1.14) rotate(2deg); }
+        }
+        .flame-flicker {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: flameFlicker 0.38s ease-in-out infinite;
+        }
+        @keyframes splashBurst {
+            0% { transform: scale(0.3); opacity: 1; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+        .water-splash {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: splashBurst 0.38s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes flashAlert {
+            0%, 100% { background-color: rgba(220, 38, 38, 0.08); }
+            50% { background-color: rgba(220, 38, 38, 0.22); }
+        }
+        .flash-alert {
+            animation: flashAlert 0.45s ease-in-out 2;
+        }
+        @keyframes floatScore {
+            0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -35px) scale(1.2); opacity: 0; }
+        }
+        .floating-score {
+            position: absolute;
+            pointer-events: none;
+            font-weight: 800;
+            font-family: 'Chakra Petch', sans-serif;
+            animation: floatScore 0.8s ease-out forwards;
+            z-index: 50;
+            text-shadow: 0 2px 6px rgba(10, 46, 92, 0.2);
+        }
+        .btn-arcade {
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+            min-height: 44px;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+        .btn-arcade:active:not(:disabled) {
+            transform: translateY(2px) scale(0.98);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .split-container.mode-side {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100%;
+        }
+        .split-container.mode-face {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .split-container.mode-face .player-panel {
+            height: 50%;
+        }
+        .split-container.mode-face #p1-panel {
+            transform: rotate(180deg);
+            border-top: 3px solid #cbd5e1;
+        }
+        .split-container.mode-side #p1-panel {
+            border-right: 3px solid #cbd5e1;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col bg-edu-bg text-navy">
+
+    <!-- ==================== HEADER PERSISTENT SCOREBOARD ==================== -->
+    <header id="top-bar" class="bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between shrink-0 z-40 shadow-sm">
+        <div class="flex items-center gap-2.5">
+            <button type="button" onclick="goMenu()" class="bg-edu-bg hover:bg-slate-200 text-navy px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 flex items-center gap-1 transition-colors cursor-pointer" title="Kembali ke Menu">
+                <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span class="hidden sm:inline pointer-events-none">MENU</span>
+            </button>
+            <div class="flex items-center gap-1.5 cursor-pointer" onclick="goMenu()">
+                <svg class="w-7 h-7 shrink-0 pointer-events-none" viewBox="0 0 120 120" fill="none">
+                    <path d="M22 60 C22 25, 98 25, 98 60" stroke="#0a2e5c" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="14" y="54" width="14" height="24" rx="7" fill="#0a2e5c"/>
+                    <rect x="92" y="54" width="14" height="24" rx="7" fill="#0a2e5c"/>
+                    <path d="M24 88 Q42 78 60 92 Q78 78 96 88 L90 98 Q75 90 60 102 Q45 90 30 98 Z" fill="#0a2e5c"/>
+                    <path d="M28 74 Q36 52 50 64 Q42 66 44 76 Z" fill="#0a2e5c"/>
+                    <path d="M62 76 L74 52 L88 76 Z" fill="#0a2e5c"/>
+                    <path d="M74 50 C70 40, 62 42, 64 34 C66 28, 76 28, 78 32 C84 30, 88 38, 82 44 C78 46, 76 48, 74 50 Z" fill="#f97316"/>
+                    <path d="M52 72 V48 L66 44 V66" stroke="#f97316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="48" cy="72" r="5" fill="#f97316"/>
+                    <circle cx="62" cy="66" r="5" fill="#f97316"/>
+                </svg>
+                <div class="leading-none pointer-events-none">
+                    <div class="font-arcade font-bold text-sm sm:text-base tracking-wide">
+                        <span class="text-navy">EDU</span><span class="text-safety-orange">BENCANA</span>
+                    </div>
+                    <div class="text-[9px] font-bold text-slate-400 tracking-wider hidden sm:block">edubencana.fun</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 bg-edu-bg px-3 py-1 rounded-full border border-slate-200 text-xs sm:text-sm font-arcade font-bold">
+            <span class="text-navy">P1: <span id="global-wins-p1">0</span></span>
+            <span class="text-slate-300">|</span>
+            <span class="text-slate-500 text-[10px] sm:text-[11px] uppercase tracking-wider" id="header-status">WINS</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-safety-orange-dark">P2: <span id="global-wins-p2">0</span></span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-sound" onclick="toggleSound()" class="bg-edu-bg hover:bg-slate-200 text-navy p-1.5 rounded-xl border border-slate-200 transition-colors cursor-pointer" title="Suara On/Off">
+                <svg id="icon-sound-on" class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/></svg>
+                <svg id="icon-sound-off" class="w-4 h-4 hidden text-alert-red pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+            </button>
+            <button type="button" onclick="toggleOrientation()" id="btn-orient-top" class="bg-edu-bg hover:bg-slate-200 text-navy px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 hidden sm:flex items-center gap-1 transition-colors cursor-pointer" title="Ubah Tata Letak Layar">
+                <span id="orient-label-top" class="pointer-events-none">Kiri-Kanan</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== VIEW: MAIN MENU / LOBBY ==================== -->
+    <main id="view-menu" class="flex-1 overflow-y-auto no-scrollbar p-4 sm:p-6 flex flex-col items-center bg-edu-bg">
+        <div class="max-w-3xl w-full flex flex-col items-center text-center animate-pop pb-8">
+            <div class="edu-card w-full p-5 sm:p-6 mb-5 flex flex-col items-center">
+                <div class="flex flex-col items-center mb-2">
+                    <svg class="w-28 h-24 sm:w-32 sm:h-28 pointer-events-none" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo EDUBENCANA">
+                        <path d="M40 92 C40 30, 160 30, 160 92" stroke="#0a2e5c" stroke-width="10" stroke-linecap="round"/>
+                        <rect x="28" y="82" width="22" height="36" rx="11" fill="#0a2e5c"/>
+                        <rect x="150" y="82" width="22" height="36" rx="11" fill="#0a2e5c"/>
+                        <path d="M46 116 C48 80, 74 70, 90 92 C80 90, 74 98, 78 110 C82 118, 92 120, 98 118 C82 126, 56 126, 46 116 Z" fill="#0a2e5c"/>
+                        <path d="M52 106 C58 88, 74 86, 82 96" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+                        <path d="M104 118 L128 76 L152 118 Z" fill="#0a2e5c"/>
+                        <path d="M122 88 L128 76 L134 88 Q128 84 122 88 Z" fill="#ffffff" opacity="0.9"/>
+                        <path d="M128 72 C122 58, 108 60, 112 46 C115 36, 129 36, 134 44 C142 36, 156 44, 152 56 C149 64, 138 66, 134 72 Z" fill="#f97316"/>
+                        <circle cx="148" cy="34" r="5" fill="#ff9800"/>
+                        <path d="M88 114 V72 L114 64 V104" stroke="#f97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="88" y1="84" x2="114" y2="76" stroke="#f97316" stroke-width="6"/>
+                        <circle cx="80" cy="114" r="9" fill="#f97316"/>
+                        <circle cx="106" cy="104" r="9" fill="#f97316"/>
+                        <path d="M36 130 Q68 114 100 138 Q132 114 164 130 L156 146 Q128 132 100 156 Q72 132 44 146 Z" fill="#0a2e5c"/>
+                        <path d="M44 132 Q70 120 96 140" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+                        <path d="M156 132 Q130 120 104 140" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+                    </svg>
+                    <div class="font-sans font-extrabold text-3xl sm:text-4xl tracking-tight leading-none -mt-1">
+                        <span class="text-navy">EDU</span><span class="text-safety-orange">BENCANA</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1.5 text-[11px] sm:text-xs font-extrabold tracking-[0.18em] text-navy">
+                        <span class="w-5 h-0.5 bg-navy/60 rounded"></span>
+                        <span>BELAJAR • <span class="text-safety-orange">PAHAM</span> • SIAP</span>
+                        <span class="w-5 h-0.5 bg-navy/60 rounded"></span>
+                    </div>
+                    <span class="mt-2 inline-block bg-edu-bg text-navy/80 border border-slate-200 text-[11px] font-bold px-3 py-0.5 rounded-full">
+                        edubencana.fun
+                    </span>
+                </div>
+
+                <div class="mt-3 flex items-center justify-center gap-2">
+                    <span class="text-2xl">🎮</span>
+                    <h1 class="font-sans font-extrabold text-2xl sm:text-3xl text-safety-orange-dark tracking-tight uppercase">
+                        DUEL SIAGA 2-PLAYER
+                    </h1>
+                </div>
+                <p class="text-slate-600 text-xs sm:text-sm mt-1 max-w-md font-medium">
+                    Adu cepat, paham, dan tangkas kebencanaan berdua di satu layar!
+                </p>
+
+                <div class="bg-edu-bg p-1.5 rounded-2xl border border-slate-200 flex items-center gap-1 mt-4 w-full max-w-md">
+                    <button type="button" onclick="setOrientation('side')" id="opt-side" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-navy text-white shadow cursor-pointer">
+                        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                        <span class="pointer-events-none">Kiri-Kanan (Laptop/Tablet)</span>
+                    </button>
+                    <button type="button" onclick="setOrientation('face')" id="opt-face" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-navy cursor-pointer">
+                        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span class="pointer-events-none">Atas-Bawah (HP)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic 8 Mini-Games Grid -->
+            <div id="menu-games-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-5"></div>
+
+            <!-- Tournament Banner -->
+            <div class="w-full edu-card p-5 bg-gradient-to-r from-navy to-navy-light text-white flex flex-col sm:flex-row items-center justify-between gap-4 border-none mb-5">
+                <div class="flex items-center gap-3.5 text-left">
+                    <div class="w-12 h-12 rounded-2xl bg-white/15 text-edu-orange flex items-center justify-center shrink-0">
+                        <svg class="w-7 h-7 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                    </div>
+                    <div>
+                        <div class="font-sans font-extrabold text-lg flex items-center gap-2">
+                            Turnamen 8 Ronde
+                            <span class="bg-edu-orange text-white text-[10px] px-2 py-0.5 rounded-full uppercase font-bold">Seru</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Mainkan semua 8 game berurutan untuk menentukan juara kesiapsiagaan!</p>
+                    </div>
+                </div>
+                <button type="button" onclick="startTournament()" class="btn-arcade w-full sm:w-auto px-6 bg-edu-orange hover:bg-edu-orange-hover text-white font-bold rounded-xl py-3 text-sm shadow-md shrink-0">
+                    Mulai Turnamen
+                </button>
+            </div>
+
+            <button type="button" onclick="showRules()" class="text-xs sm:text-sm font-bold text-navy/70 hover:text-navy underline underline-offset-4 flex items-center gap-1.5 py-1 cursor-pointer">
+                <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+                <span class="pointer-events-none">Aturan Main</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== VIEW: ACTIVE GAME ARENA ==================== -->
+    <section id="view-game" class="hidden flex-1 relative overflow-hidden">
+        <div id="countdown-overlay" class="hidden absolute inset-0 bg-navy/85 backdrop-blur-sm z-50 flex flex-col items-center justify-center text-white p-4 text-center">
+            <div id="countdown-game-title" class="font-sans font-extrabold text-xl sm:text-2xl text-edu-orange tracking-wide mb-2"></div>
+            <div id="countdown-number" class="font-arcade font-bold text-7xl sm:text-8xl leading-none drop-shadow-lg animate-pop">3</div>
+            <div id="countdown-sub" class="text-sm sm:text-base text-slate-200 mt-3 font-semibold">Bersiap!</div>
+        </div>
+
+        <div id="split-container" class="split-container mode-side w-full h-full">
+            <!-- PLAYER 1 PANEL -->
+            <div id="p1-panel" class="player-panel relative flex flex-col p-2.5 sm:p-3.5 bg-edu-bg overflow-hidden min-h-0">
+                <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-1.5 mb-2 shrink-0 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-navy text-white text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-lg">P1</span>
+                        <span class="font-bold text-xs sm:text-sm text-navy">Pemain 1</span>
+                        <span id="p1-combo" class="hidden bg-edu-orange text-white text-[10px] font-arcade font-bold px-1.5 py-0.5 rounded-full">x2</span>
+                    </div>
+                    <div class="font-arcade font-bold text-lg sm:text-xl text-navy leading-none" id="p1-score">0</div>
+                </div>
+                <div id="p1-arena" class="flex-1 flex flex-col min-h-0 relative"></div>
+                <div id="p1-lock" class="hidden absolute inset-0 bg-alert-red/20 border-4 border-alert-red z-30 pointer-events-none flex items-center justify-center">
+                    <span class="bg-alert-red text-white font-arcade font-bold px-4 py-1.5 rounded-full text-sm shadow-lg">TUNGGU!</span>
+                </div>
+            </div>
+
+            <!-- PLAYER 2 PANEL -->
+            <div id="p2-panel" class="player-panel relative flex flex-col p-2.5 sm:p-3.5 bg-orange-50/40 overflow-hidden min-h-0">
+                <div class="flex items-center justify-between bg-white border border-orange-200 rounded-xl px-3 py-1.5 mb-2 shrink-0 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-safety-orange-dark text-white text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-lg">P2</span>
+                        <span class="font-bold text-xs sm:text-sm text-navy">Pemain 2</span>
+                        <span id="p2-combo" class="hidden bg-navy text-white text-[10px] font-arcade font-bold px-1.5 py-0.5 rounded-full">x2</span>
+                    </div>
+                    <div class="font-arcade font-bold text-lg sm:text-xl text-safety-orange-dark leading-none" id="p2-score">0</div>
+                </div>
+                <div id="p2-arena" class="flex-1 flex flex-col min-h-0 relative"></div>
+                <div id="p2-lock" class="hidden absolute inset-0 bg-alert-red/20 border-4 border-alert-red z-30 pointer-events-none flex items-center justify-center">
+                    <span class="bg-alert-red text-white font-arcade font-bold px-4 py-1.5 rounded-full text-sm shadow-lg">TUNGGU!</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW: RESULTS ==================== -->
+    <section id="view-result" class="hidden fixed inset-0 bg-navy/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="edu-card max-w-md w-full p-6 text-center animate-pop">
+            <div class="w-16 h-16 rounded-full bg-orange-100 text-edu-orange flex items-center justify-center mx-auto mb-3 shadow-inner">
+                <svg class="w-9 h-9 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Hasil Pertandingan</div>
+            <h2 id="res-winner" class="font-arcade font-bold text-2xl sm:text-3xl text-navy mt-1 mb-4">PEMAIN 1 MENANG!</h2>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="bg-edu-bg border border-slate-200 rounded-2xl p-3">
+                    <div class="text-xs font-extrabold text-navy mb-1">PEMAIN 1</div>
+                    <div id="res-score-p1" class="font-arcade font-bold text-3xl text-navy">0</div>
+                    <div id="res-stat-p1" class="text-[11px] font-semibold text-slate-500 mt-1">Akurasi: 0%</div>
+                </div>
+                <div class="bg-orange-50 border border-orange-200 rounded-2xl p-3">
+                    <div class="text-xs font-extrabold text-safety-orange-dark mb-1">PEMAIN 2</div>
+                    <div id="res-score-p2" class="font-arcade font-bold text-3xl text-safety-orange-dark">0</div>
+                    <div id="res-stat-p2" class="text-[11px] font-semibold text-slate-500 mt-1">Akurasi: 0%</div>
+                </div>
+            </div>
+
+            <div id="res-tournament-info" class="hidden bg-edu-bg border border-slate-200 rounded-xl p-3 mb-5 text-xs text-slate-700">
+                <div class="font-bold text-navy uppercase mb-1">Klasemen Sementara Turnamen</div>
+                <div class="flex justify-center gap-6 font-arcade text-base font-bold">
+                    <span class="text-navy">P1: <span id="tour-total-p1">0</span></span>
+                    <span class="text-safety-orange-dark">P2: <span id="tour-total-p2">0</span></span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+                <button type="button" id="btn-next-tour" onclick="nextTournamentRound()" class="hidden btn-arcade w-full bg-safe-green hover:bg-green-700 text-white font-bold rounded-xl py-3 text-base shadow-md">
+                    Lanjut Ronde Berikutnya ➜
+                </button>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="replayCurrent()" class="btn-arcade bg-edu-orange hover:bg-edu-orange-hover text-white font-bold rounded-xl py-2.5 text-sm shadow-sm">
+                        Main Lagi
+                    </button>
+                    <button type="button" onclick="goMenu()" class="btn-arcade bg-navy hover:bg-navy-light text-white font-bold rounded-xl py-2.5 text-sm shadow-sm">
+                        Kembali ke Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL ATURAN ==================== -->
+    <div id="modal-rules" class="fixed inset-0 bg-navy/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="edu-card max-w-lg w-full p-5 sm:p-6 animate-pop">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                <h2 class="font-sans font-extrabold text-xl text-navy">Aturan Bermain (8 Game)</h2>
+                <button type="button" onclick="closeRules()" class="text-slate-400 hover:text-navy p-1 cursor-pointer">
+                    <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="space-y-2.5 text-sm text-slate-700 max-h-[65vh] overflow-y-auto pr-1">
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-rescue-blue mb-0.5">1. Pasang Rambu</div>
+                    <p class="text-xs text-slate-600">Lihat gambar lokasi bencana, lalu ketuk rambu yang tepat untuk memasangnya di tiang kosong. Benar <b>+20 poin</b> (bonus <b>+15</b> jika cepat). Salah <b>-5</b>.</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-alert-red mb-0.5">2. Peringatan Dini</div>
+                    <p class="text-xs text-slate-600">Bunyikan alat peringatan sesuai bencana (Tsunami, Banjir, Kebakaran, Gunung Api, <b>Gempa Susulan</b>, atau Angin Kencang). Salah <b>-30</b>.</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-safe-green mb-0.5">3. Dapur &amp; Logistik</div>
+                    <p class="text-xs text-slate-600">Ketuk bantuan di baki bawah (Air Bersih, Makanan, Selimut, Obat/P3K, Tenda) lalu ketuk pos pengungsi yang membutuhkan sebelum waktu habis!</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-purple-600 mb-0.5">4. Cari Orang Hilang</div>
+                    <p class="text-xs text-slate-600">Temukan 4 orang hilang di keramaian lokasi bencana sesuai daftar. Benar <b>+25</b> (bonus <b>+20</b> selesai pertama). Salah <b>-5</b>.</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-rose-600 mb-0.5">5. Bantuan CPR</div>
+                    <p class="text-xs text-slate-600"><b>Fase 1:</b> Tanpa petunjuk visual, ketuk tepat di <b>dada bawah sebelah kiri</b>. <b>Fase 2:</b> Ketuk berirama (~100–120 BPM) hingga EKG kembali normal 100%!</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-safety-orange-dark mb-0.5">6. Padamkan Karhutla</div>
+                    <p class="text-xs text-slate-600">Semprot air ke titik api (kecil 1x, besar 2x). Padam <b>+15</b> (bonus <b>+25</b> selesai 10 titik pertama). Salah pohon <b>-5</b>.</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-navy mb-0.5">7. Mitigasi Struktural</div>
+                    <p class="text-xs text-slate-600">Pilih alat di bawah peta lalu pasang di zona yang tepat: <b>Sabo Dam</b> di celah lereng alur sungai, <b>Flood Barrier</b> di tepi sungai meluap, dan <b>Bronjong</b> di kaki tebing retak. Benar <b>+20</b>/struktur (bonus <b>+25</b> selesai pertama). Salah <b>-5</b>.</p>
+                </div>
+                <div class="bg-edu-bg p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-indigo-600 mb-0.5">8. Cari Kata Kebencanaan</div>
+                    <p class="text-xs text-slate-600">Temukan 10 kata istilah kebencanaan (mendatar &amp; menurun) di kotak huruf 10×10 dengan mengetuk <b>huruf pertama</b> lalu <b>huruf terakhir</b> kata. Kata ditemukan <b>+15</b> (bonus <b>+25</b> selesai pertama). Salah <b>-5</b>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT: ENGINE, AUDIO & 8 MINI-GAMES ==================== -->
+    <script>
+        const GAME_CARDS = [
+            {
+                id: 'rambu',
+                title: '1. Pasang Rambu',
+                desc: 'Lihat gambar lokasi bencana, lalu adu cepat memasang rambu yang tepat pada tiang kosong!',
+                iconBg: 'bg-sky-50 text-rescue-blue border-sky-100',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>'
+            },
+            {
+                id: 'peringatan',
+                title: '2. Peringatan Dini',
+                desc: 'Bunyikan sirene, kentongan, atau bel peringatan yang sesuai kategori bencana (termasuk Gempa Susulan)!',
+                iconBg: 'bg-red-50 text-alert-red border-red-100',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>'
+            },
+            {
+                id: 'logistik',
+                title: '3. Dapur & Logistik',
+                desc: 'Layani kebutuhan pengungsi (Air Bersih, Makanan, Selimut, Obat/P3K, Tenda) secepat mungkin!',
+                iconBg: 'bg-emerald-50 text-safe-green border-emerald-100',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>'
+            },
+            {
+                id: 'sar',
+                title: '4. Cari Orang Hilang',
+                desc: 'Temukan 4 orang hilang di keramaian lokasi bencana sesuai ciri-ciri pada daftar!',
+                iconBg: 'bg-purple-50 text-purple-600 border-purple-100',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>'
+            },
+            {
+                id: 'cpr',
+                title: '5. Bantuan CPR',
+                desc: 'Cari posisi dada bawah sebelah kiri tanpa petunjuk visual, lalu kompresi berirama hingga EKG normal!',
+                iconBg: 'bg-rose-50 text-rose-600 border-rose-100',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>'
+            },
+            {
+                id: 'karhutla',
+                title: '6. Padamkan Karhutla',
+                desc: 'Adu cepat semprot air ke titik api kebakaran hutan & lahan hingga padam!',
+                iconBg: 'bg-orange-50 text-safety-orange-dark border-orange-200',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>'
+            },
+            {
+                id: 'mitigasi',
+                title: '7. Mitigasi Struktural',
+                desc: 'Pasang Sabo Dam di celah lereng, Flood Barrier di tepi sungai, dan Bronjong di kaki tebing rawan longsor.',
+                iconBg: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 19l4-10h10l4 10H3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 19v-5m4 5v-5m4 5v-5"/></svg>'
+            },
+            {
+                id: 'istilah',
+                title: '8. Cari Kata Kebencanaan',
+                desc: 'Adu cepat temukan 10 istilah kebencanaan di dalam kotak huruf acak.',
+                iconBg: 'bg-indigo-50 text-indigo-600 border-indigo-200',
+                iconSvg: '<svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h7m9-4l2 2 4-4"/></svg>'
+            }
+        ];
+
+        const state = {
+            orientation: 'side',
+            soundEnabled: true,
+            mode: null,
+            currentGame: null,
+            tourQueue: [],
+            tourTotals: { p1: 0, p2: 0 },
+            scores: { p1: 0, p2: 0 },
+            stats: { p1: { correct: 0, wrong: 0 }, p2: { correct: 0, wrong: 0 } },
+            combos: { p1: 0, p2: 0 },
+            locked: { p1: false, p2: false },
+            globalWins: { p1: 0, p2: 0 },
+            round: 0,
+            maxRounds: 6,
+            roundActive: false,
+            roundStartTime: 0,
+            currentQuestion: null,
+            logTimer: 60,
+            logInterval: null,
+            selectedItem: { p1: null, p2: null },
+            refugees: { p1: [], p2: [] },
+            sarScene: null,
+            sarTargets: [],
+            sarCrowd: [],
+            sarFound: { p1: [], p2: [] },
+            sarFirstBonusAwarded: false,
+            sarTimer: 75,
+            sarInterval: null,
+            cpr: {
+                p1: { phase: 1, progress: 0, taps: 0, lastTap: 0, done: false },
+                p2: { phase: 1, progress: 0, taps: 0, lastTap: 0, done: false }
+            },
+            cprFirstBonusAwarded: false,
+            cprTimer: 60,
+            cprInterval: null,
+            karhutla: {
+                timer: 30, interval: null, spawnInterval: null, firstBonusAwarded: false,
+                p1: { extinguished: 0, done: false, hotspots: [0,0,0,0,0,0] },
+                p2: { extinguished: 0, done: false, hotspots: [0,0,0,0,0,0] }
+            },
+            mitigasi: {
+                timer: 45, interval: null, firstBonusAwarded: false,
+                p1: { selectedTool: null, placed: { sabo: false, floodbarrier: false, bronjong: false }, done: false },
+                p2: { selectedTool: null, placed: { sabo: false, floodbarrier: false, bronjong: false }, done: false }
+            },
+            istilah: {
+                size: 10,
+                grid: [],
+                words: [],
+                firstBonusAwarded: false,
+                p1: { found: [], foundCells: {}, selected: null, done: false },
+                p2: { found: [], foundCells: {}, selected: null, done: false }
+            },
+            timers: []
+        };
+
+        try {
+            const saved = localStorage.getItem('edubencana_duel_wins');
+            if (saved) state.globalWins = JSON.parse(saved);
+        } catch (e) {}
+
+        /* ---------- WEB AUDIO API ---------- */
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            try {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const onIcon = document.getElementById('icon-sound-on');
+            const offIcon = document.getElementById('icon-sound-off');
+            if (onIcon && offIcon) {
+                onIcon.classList.toggle('hidden', !state.soundEnabled);
+                offIcon.classList.toggle('hidden', state.soundEnabled);
+            }
+        }
+
+        function playTone(type) {
+            if (!state.soundEnabled) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+
+            try {
+                const now = ctx.currentTime;
+                const oscTone = (freq, dur, wave = 'sine', vol = 0.14, delay = 0) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = wave;
+                    osc.frequency.setValueAtTime(freq, now + delay);
+                    gain.gain.setValueAtTime(vol, now + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + delay);
+                    osc.stop(now + delay + dur);
+                };
+
+                switch (type) {
+                    case 'click':
+                        oscTone(600, 0.06, 'sine', 0.1);
+                        break;
+                    case 'beep':
+                        oscTone(520, 0.1, 'sine', 0.12);
+                        break;
+                    case 'go':
+                        oscTone(880, 0.25, 'triangle', 0.16);
+                        break;
+                    case 'correct':
+                        oscTone(523.25, 0.12, 'triangle', 0.15, 0);
+                        oscTone(659.25, 0.12, 'triangle', 0.15, 0.08);
+                        oscTone(783.99, 0.22, 'triangle', 0.16, 0.16);
+                        break;
+                    case 'chime':
+                        oscTone(587.33, 0.1, 'sine', 0.14, 0);
+                        oscTone(880, 0.14, 'triangle', 0.15, 0.08);
+                        oscTone(1174.66, 0.22, 'sine', 0.14, 0.16);
+                        break;
+                    case 'thump':
+                        oscTone(125, 0.09, 'sine', 0.22, 0);
+                        oscTone(75, 0.11, 'triangle', 0.14, 0.02);
+                        break;
+                    case 'water_hiss': {
+                        const bufLen = Math.floor(ctx.sampleRate * 0.12);
+                        const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+                        const data = buf.getChannelData(0);
+                        for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+                        const src = ctx.createBufferSource();
+                        src.buffer = buf;
+                        const filter = ctx.createBiquadFilter();
+                        filter.type = 'bandpass';
+                        filter.frequency.setValueAtTime(1800, now);
+                        const gain = ctx.createGain();
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                        src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+                        src.start(now);
+                        break;
+                    }
+                    case 'dam_drop':
+                        oscTone(110, 0.18, 'triangle', 0.24, 0);
+                        oscTone(65, 0.22, 'sine', 0.22, 0.05);
+                        oscTone(440, 0.12, 'triangle', 0.12, 0.16);
+                        break;
+                    case 'barrier_click':
+                        oscTone(320, 0.07, 'square', 0.12, 0);
+                        oscTone(640, 0.11, 'triangle', 0.14, 0.05);
+                        break;
+                    case 'rock_clack':
+                        oscTone(180, 0.06, 'sawtooth', 0.1, 0);
+                        oscTone(260, 0.08, 'triangle', 0.16, 0.03);
+                        oscTone(520, 0.1, 'sine', 0.12, 0.08);
+                        break;
+                    case 'wrong':
+                        oscTone(220, 0.18, 'sawtooth', 0.12, 0);
+                        oscTone(170, 0.22, 'sawtooth', 0.12, 0.12);
+                        break;
+                    case 'siren': {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(420, now);
+                        osc.frequency.linearRampToValueAtTime(860, now + 0.35);
+                        osc.frequency.linearRampToValueAtTime(420, now + 0.7);
+                        gain.gain.setValueAtTime(0.11, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now); osc.stop(now + 0.75);
+                        break;
+                    }
+                    case 'fanfare':
+                        oscTone(523.25, 0.15, 'triangle', 0.16, 0);
+                        oscTone(659.25, 0.15, 'triangle', 0.16, 0.12);
+                        oscTone(783.99, 0.15, 'triangle', 0.16, 0.24);
+                        oscTone(1046.5, 0.4, 'triangle', 0.18, 0.36);
+                        break;
+                }
+            } catch (e) {}
+        }
+
+        /* ---------- UI & NAVIGATION HELPERS ---------- */
+        function renderMenu() {
+            const grid = document.getElementById('menu-games-grid');
+            if (!grid) return;
+            grid.innerHTML = GAME_CARDS.map(g => `
+                <div class="edu-card p-5 flex flex-col justify-between text-center hover:-translate-y-0.5 transition-transform ${g.fullSpan ? 'sm:col-span-2' : ''}">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl ${g.iconBg} flex items-center justify-center mx-auto mb-3 border">
+                            ${g.iconSvg}
+                        </div>
+                        <div class="font-sans font-extrabold text-lg text-navy">${g.title}</div>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed ${g.fullSpan ? 'max-w-md mx-auto' : ''}">${g.desc}</p>
+                    </div>
+                    <button type="button" onclick="launchGame('${g.id}', false)" class="btn-arcade mt-4 w-full ${g.fullSpan ? 'sm:max-w-xs mx-auto' : ''} bg-edu-orange hover:bg-edu-orange-hover text-white font-bold rounded-xl py-2.5 text-sm shadow-sm">
+                        Mainkan
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function setOrientation(orient) {
+            state.orientation = orient;
+            const split = document.getElementById('split-container');
+            if (split) {
+                split.className = 'split-container w-full h-full ' + (orient === 'face' ? 'mode-face' : 'mode-side');
+            }
+            const optSide = document.getElementById('opt-side');
+            const optFace = document.getElementById('opt-face');
+            if (optSide) {
+                optSide.className = orient === 'side'
+                    ? 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-navy text-white shadow cursor-pointer'
+                    : 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-navy cursor-pointer';
+            }
+            if (optFace) {
+                optFace.className = orient === 'face'
+                    ? 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-navy text-white shadow cursor-pointer'
+                    : 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-navy cursor-pointer';
+            }
+            const label = document.getElementById('orient-label-top');
+            if (label) label.textContent = orient === 'face' ? 'Atas-Bawah' : 'Kiri-Kanan';
+        }
+
+        function toggleOrientation() {
+            setOrientation(state.orientation === 'side' ? 'face' : 'side');
+        }
+
+        function showRules() {
+            playTone('click');
+            const m = document.getElementById('modal-rules');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+
+        function closeRules() {
+            const m = document.getElementById('modal-rules');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        function updateGlobalWinsUI() {
+            const p1 = document.getElementById('global-wins-p1');
+            const p2 = document.getElementById('global-wins-p2');
+            if (p1) p1.textContent = state.globalWins.p1;
+            if (p2) p2.textContent = state.globalWins.p2;
+        }
+
+        function showFloatingScore(player, text, color) {
+            const panel = document.getElementById(`${player}-panel`);
+            if (!panel) return;
+            const el = document.createElement('div');
+            el.className = 'floating-score text-2xl sm:text-3xl';
+            el.style.color = color;
+            el.style.left = '50%';
+            el.style.top = '38%';
+            el.textContent = text;
+            panel.appendChild(el);
+            setTimeout(() => el.remove(), 800);
+        }
+
+        function updateScoreUI(p) {
+            const sEl = document.getElementById(`${p}-score`);
+            if (sEl) sEl.textContent = state.scores[p];
+            const cEl = document.getElementById(`${p}-combo`);
+            if (cEl) {
+                if (state.combos[p] >= 2) {
+                    cEl.textContent = `x${Math.min(state.combos[p], 4)}`;
+                    cEl.classList.remove('hidden');
+                } else {
+                    cEl.classList.add('hidden');
+                }
+            }
+        }
+
+        function clearAllTimers() {
+            state.timers.forEach(t => clearTimeout(t));
+            state.timers = [];
+            if (state.logInterval) { clearInterval(state.logInterval); state.logInterval = null; }
+            if (state.sarInterval) { clearInterval(state.sarInterval); state.sarInterval = null; }
+            if (state.cprInterval) { clearInterval(state.cprInterval); state.cprInterval = null; }
+            if (state.karhutla && state.karhutla.interval) { clearInterval(state.karhutla.interval); state.karhutla.interval = null; }
+            if (state.karhutla && state.karhutla.spawnInterval) { clearInterval(state.karhutla.spawnInterval); state.karhutla.spawnInterval = null; }
+            if (state.mitigasi && state.mitigasi.interval) { clearInterval(state.mitigasi.interval); state.mitigasi.interval = null; }
+        }
+
+        function goMenu() {
+            clearAllTimers();
+            document.getElementById('view-game').classList.add('hidden');
+            document.getElementById('view-result').classList.add('hidden');
+            document.getElementById('view-menu').classList.remove('hidden');
+            document.getElementById('header-status').textContent = 'WINS';
+        }
+
+        function shuffle(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function applyPenalty(p, amount) {
+            state.scores[p] = Math.max(0, state.scores[p] - amount);
+            state.stats[p].wrong++;
+            state.combos[p] = 0;
+            state.locked[p] = true;
+            updateScoreUI(p);
+            playTone('wrong');
+            showFloatingScore(p, `-${amount}`, '#DC2626');
+
+            const panel = document.getElementById(`${p}-panel`);
+            const lock = document.getElementById(`${p}-lock`);
+            if (panel) panel.classList.add('animate-shake');
+            if (lock) lock.classList.remove('hidden');
+
+            state.timers.push(setTimeout(() => {
+                if (panel) panel.classList.remove('animate-shake');
+                if (lock) lock.classList.add('hidden');
+                state.locked[p] = false;
+            }, 850));
+        }
+
+        /* ---------- TOURNAMENT & LAUNCH FLOW ---------- */
+        function startTournament() {
+            getAudioCtx();
+            playTone('click');
+            state.mode = 'tournament';
+            state.tourQueue = ['rambu', 'peringatan', 'logistik', 'sar', 'cpr', 'karhutla', 'mitigasi', 'istilah'];
+            state.tourTotals = { p1: 0, p2: 0 };
+            launchGame(state.tourQueue.shift(), true);
+        }
+
+        function nextTournamentRound() {
+            if (state.tourQueue.length > 0) {
+                launchGame(state.tourQueue.shift(), true);
+            } else {
+                goMenu();
+            }
+        }
+
+        function replayCurrent() {
+            if (state.mode === 'tournament') {
+                startTournament();
+            } else if (state.currentGame) {
+                launchGame(state.currentGame, false);
+            }
+        }
+
+        function launchGame(gameType, isTournament = false) {
+            getAudioCtx();
+            clearAllTimers();
+            if (!isTournament) {
+                state.mode = 'single';
+                state.tourQueue = [];
+            }
+            state.currentGame = gameType;
+            state.scores = { p1: 0, p2: 0 };
+            state.stats = { p1: { correct: 0, wrong: 0 }, p2: { correct: 0, wrong: 0 } };
+            state.combos = { p1: 0, p2: 0 };
+            state.locked = { p1: false, p2: false };
+            state.round = 0;
+            updateScoreUI('p1');
+            updateScoreUI('p2');
+
+            document.getElementById('view-menu').classList.add('hidden');
+            document.getElementById('view-result').classList.add('hidden');
+            document.getElementById('view-game').classList.remove('hidden');
+
+            const titles = {
+                rambu: '1. Pasang Rambu',
+                peringatan: '2. Peringatan Dini',
+                logistik: '3. Dapur & Logistik',
+                sar: '4. Cari Orang Hilang',
+                cpr: '5. Bantuan CPR',
+                karhutla: '6. Padamkan Karhutla',
+                mitigasi: '7. Mitigasi Struktural',
+                istilah: '8. Cari Kata Kebencanaan'
+            };
+            document.getElementById('header-status').textContent = titles[gameType].split('.')[1].trim().toUpperCase();
+
+            const overlay = document.getElementById('countdown-overlay');
+            const titleEl = document.getElementById('countdown-game-title');
+            const numEl = document.getElementById('countdown-number');
+            const subEl = document.getElementById('countdown-sub');
+
+            titleEl.textContent = titles[gameType];
+            subEl.textContent = 'Bersiap!';
+            numEl.textContent = '3';
+            overlay.classList.remove('hidden');
+
+            let count = 3;
+            playTone('beep');
+            const step = () => {
+                count--;
+                if (count > 0) {
+                    numEl.textContent = String(count);
+                    playTone('beep');
+                    state.timers.push(setTimeout(step, 600));
+                } else {
+                    numEl.textContent = 'MULAI!';
+                    subEl.textContent = 'Adu cepat!';
+                    playTone('go');
+                    state.timers.push(setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        if (gameType === 'rambu') startRambuRound();
+                        else if (gameType === 'peringatan') startPeringatanRound();
+                        else if (gameType === 'logistik') startLogistikGame();
+                        else if (gameType === 'sar') startSarGame();
+                        else if (gameType === 'cpr') startCprGame();
+                        else if (gameType === 'karhutla') startKarhutlaGame();
+                        else if (gameType === 'mitigasi') startMitigasiGame();
+                        else if (gameType === 'istilah') startIstilahGame();
+                    }, 420));
+                }
+            };
+            state.timers.push(setTimeout(step, 600));
+        }
+
+        /* ---------- GAME 1: PASANG RAMBU ---------- */
+        const RAMBU_ITEMS = [
+            {
+                id: 'tsunami', label: 'Evakuasi Tsunami',
+                svg: `<svg class="w-9 h-9 sm:w-10 sm:h-10 pointer-events-none" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#F97316" stroke="#FFFFFF" stroke-width="3"/><path d="M8 46c6-12 16-20 26-14-5 3-6 8-3 11 3 3 10 2 18-3" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 22l12-10m0 0h-9m9 0v9" stroke="#0A2E5C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                signSvg: `<rect x="-24" y="-24" width="48" height="48" rx="7" fill="#F97316" stroke="#FFFFFF" stroke-width="3"/><path d="M-16 10c5-10 12-16 20-11-4 2-5 6-2 8 2 2 8 1 14-2" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 -8l11-9m0 0h-8m8 0v8" stroke="#0A2E5C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+                sceneName: 'Pantai / Pesisir (Air Surut)', poleX: 312, poleY: 138,
+                sceneBg: `<rect width="400" height="220" fill="#BAE6FD"/><circle cx="72" cy="48" r="24" fill="#FDE047"/><path d="M220 130 Q290 60 365 110 L400 100 V150 H220 Z" fill="#15803D"/><path d="M0 140 Q90 128 190 148 T400 142 V220 H0 Z" fill="#FDE68A"/><path d="M0 132 Q60 118 125 135 T240 145 V165 H0 Z" fill="#0284C7"/>`
+            },
+            {
+                id: 'longsor', label: 'Rawan Longsor',
+                svg: `<svg class="w-9 h-9 sm:w-10 sm:h-10 pointer-events-none" viewBox="0 0 64 64" fill="none"><polygon points="32,6 59,54 5,54" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/><path d="M16 50L34 24v26H16z" fill="#0F172A"/><circle cx="42" cy="34" r="3.5" fill="#0F172A"/></svg>`,
+                signSvg: `<polygon points="0,-26 26,22 -26,22" fill="#FACC15" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/><path d="M-14 18L2 -6v24h-16z" fill="#0F172A"/><circle cx="9" cy="4" r="3" fill="#0F172A"/>`,
+                sceneName: 'Lereng Tebing (Retak & Hujan)', poleX: 295, poleY: 140,
+                sceneBg: `<rect width="400" height="220" fill="#94A3B8"/><path d="M0 70 L165 92 L205 190 H0 Z" fill="#78350F"/><rect x="0" y="185" width="400" height="35" fill="#64748B"/><line x1="0" y1="202" x2="400" y2="202" stroke="#FDE047" stroke-width="3" stroke-dasharray="18 14"/><circle cx="176" cy="138" r="9" fill="#57534E"/><circle cx="196" cy="162" r="12" fill="#44403C"/>`
+            },
+            {
+                id: 'banjir', label: 'Rawan Banjir',
+                svg: `<svg class="w-9 h-9 sm:w-10 sm:h-10 pointer-events-none" viewBox="0 0 64 64" fill="none"><polygon points="32,6 59,54 5,54" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/><path d="M17 42q5-5 10 0t10 0 10 0" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/><path d="M17 49q5-5 10 0t10 0 10 0" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/></svg>`,
+                signSvg: `<polygon points="0,-26 26,22 -26,22" fill="#FACC15" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/><path d="M-13 8q4-4 8 0t8 0 8 0" fill="none" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round"/><path d="M-13 15q4-4 8 0t8 0 8 0" fill="none" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round"/>`,
+                sceneName: 'Tepi Sungai (Meluap)', poleX: 318, poleY: 130,
+                sceneBg: `<rect width="400" height="220" fill="#CBD5E1"/><path d="M0 112 Q100 95 200 112 T400 108 V142 H0 Z" fill="#86EFAC"/><g transform="translate(46,72)"><rect x="6" y="34" width="66" height="46" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/><polygon points="0,36 39,4 78,36" fill="#DC2626"/></g><rect y="138" width="400" height="82" fill="#92400E" opacity="0.88"/>`
+            },
+            {
+                id: 'titik_kumpul', label: 'Titik Kumpul',
+                svg: `<svg class="w-9 h-9 sm:w-10 sm:h-10 pointer-events-none" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#16A34A"/><circle cx="32" cy="32" r="8" stroke="white" stroke-width="3.5"/><path d="M12 12l10 10M52 12L42 22M12 52l10-10M52 52L42 42" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>`,
+                signSvg: `<rect x="-24" y="-24" width="48" height="48" rx="7" fill="#16A34A" stroke="#FFFFFF" stroke-width="3"/><circle cx="0" cy="0" r="6.5" stroke="white" stroke-width="3"/><path d="M-15-15l7 7M15-15l-7 7M-15 15l7-7M15 15l-7-7" stroke="white" stroke-width="3.2" stroke-linecap="round"/>`,
+                sceneName: 'Lapangan Terbuka', poleX: 200, poleY: 120,
+                sceneBg: `<rect width="400" height="220" fill="#BAE6FD"/><rect y="95" width="400" height="125" fill="#4ADE80"/><ellipse cx="200" cy="170" rx="125" ry="34" fill="#86EFAC" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="10 6"/><g transform="translate(76,120)"><polygon points="0,36 28,0 56,36" fill="#F97316" stroke="#9A3412" stroke-width="2"/></g>`
+            },
+            {
+                id: 'jalur_evakuasi', label: 'Jalur Evakuasi',
+                svg: `<svg class="w-9 h-9 sm:w-10 sm:h-10 pointer-events-none" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="10" fill="#059669"/><path d="M12 32h32M34 20l12 12-12 12" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                signSvg: `<rect x="-26" y="-18" width="52" height="36" rx="6" fill="#059669" stroke="#FFFFFF" stroke-width="3"/><path d="M-16 0h26M4 -9l9 9-9 9" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+                sceneName: 'Koridor Gedung', poleX: 256, poleY: 90,
+                sceneBg: `<rect width="400" height="220" fill="#E2E8F0"/><polygon points="0,0 400,0 320,56 80,56" fill="#CBD5E1"/><polygon points="0,220 400,220 320,168 80,168" fill="#94A3B8"/><rect x="110" y="68" width="58" height="100" fill="#16A34A" stroke="#065F46" stroke-width="3"/><circle cx="158" cy="122" r="4" fill="#FACC15"/>`
+            },
+            {
+                id: 'karhutla', label: 'Rawan Karhutla',
+                svg: `<svg class="w-9 h-9 sm:w-10 sm:h-10 pointer-events-none" viewBox="0 0 64 64" fill="none"><polygon points="32,6 59,54 5,54" fill="#FACC15" stroke="#DC2626" stroke-width="4" stroke-linejoin="round"/><path d="M32 20c4 7 11 11 11 19a11 11 0 11-22 0c0-5 3-9 6-12 0 4 2 6 4 7-1-5 0-9 1-14z" fill="#DC2626"/></svg>`,
+                signSvg: `<polygon points="0,-26 26,22 -26,22" fill="#FACC15" stroke="#DC2626" stroke-width="3.5" stroke-linejoin="round"/><path d="M0 -11c3 6 9 9 9 16a9 9 0 11-18 0c0-4 2-7 5-10 0 3 2 5 3 6-1-4 0-7 1-12z" fill="#DC2626"/>`,
+                sceneName: 'Hutan Kering (Terbakar)', poleX: 306, poleY: 138,
+                sceneBg: `<rect width="400" height="220" fill="#FED7AA"/><path d="M0 160 Q120 132 240 155 T400 148 V220 H0 Z" fill="#A16207"/><g transform="translate(132,76)"><rect x="12" y="42" width="10" height="48" fill="#451A03"/><polygon points="17,4 -12,52 46,52" fill="#78350F"/><path d="M16 14c6 12 18 18 18 32a18 18 0 11-36 0c0-8 5-14 10-20 0 6 3 9 6 11-2-8 0-15 2-23z" fill="#EA580C"/></g>`
+            }
+        ];
+
+        function startRambuRound() {
+            state.round++;
+            if (state.round > state.maxRounds) return finishGame();
+            state.roundActive = true;
+            state.roundStartTime = Date.now();
+            const target = RAMBU_ITEMS[(state.round - 1) % RAMBU_ITEMS.length];
+            const decoys = shuffle(RAMBU_ITEMS.filter(i => i.id !== target.id)).slice(0, 3);
+            const options = shuffle([target, ...decoys]);
+            state.currentQuestion = { id: target.id, signSvg: target.signSvg };
+            const pct = (state.round / state.maxRounds) * 100;
+
+            ['p1', 'p2'].forEach(p => {
+                const arena = document.getElementById(`${p}-arena`);
+                arena.innerHTML = `
+                    <div class="mb-1.5 shrink-0">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                            <span>RONDE ${state.round}/${state.maxRounds}</span>
+                            <span class="text-navy font-extrabold">📍 ${target.sceneName}</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-edu-orange transition-all duration-300" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-h-0 bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative mb-2 pointer-events-none">
+                        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" class="w-full h-full pointer-events-none">
+                            ${target.sceneBg}
+                            <g>
+                                <rect x="${target.poleX - 4}" y="${target.poleY + 18}" width="8" height="62" rx="3" fill="#475569" stroke="#1E293B" stroke-width="1.5"/>
+                                <g id="${p}-slot-empty" transform="translate(${target.poleX}, ${target.poleY})">
+                                    <rect x="-25" y="-25" width="50" height="50" rx="8" fill="rgba(255,255,255,0.88)" stroke="#F97316" stroke-width="3" stroke-dasharray="6 4"/>
+                                    <text x="0" y="7" text-anchor="middle" font-size="22" font-weight="800" fill="#EA580C" font-family="sans-serif">?</text>
+                                </g>
+                                <g id="${p}-slot-filled" transform="translate(${target.poleX}, ${target.poleY})" class="hidden"></g>
+                            </g>
+                        </svg>
+                        <div id="${p}-rambu-badge" class="hidden absolute top-2 left-2 bg-safe-green text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-md animate-pop">✓ RAMBU TERPASANG!</div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 shrink-0">
+                        ${options.map(item => `
+                            <button type="button" onclick="answerRambu('${p}', '${item.id}')" class="btn-arcade bg-white hover:bg-orange-50 border-2 border-slate-200 hover:border-edu-orange rounded-xl p-1.5 flex flex-col items-center justify-center gap-0.5 shadow-sm">
+                                ${item.svg}
+                                <span class="text-[10px] font-extrabold text-navy leading-tight text-center pointer-events-none">${item.label}</span>
+                            </button>
+                        `).join('')}
+                    </div>`;
+            });
+        }
+
+        function answerRambu(p, pickedId) {
+            if (!state.roundActive || state.locked[p]) return;
+            if (pickedId === state.currentQuestion.id) {
+                state.roundActive = false;
+                const speedBonus = (Date.now() - state.roundStartTime) / 1000 < 3.5 ? 15 : 0;
+                const pts = 20 + speedBonus;
+                state.scores[p] += pts;
+                state.stats[p].correct++;
+                state.combos[p]++;
+                updateScoreUI(p);
+                playTone('correct');
+                showFloatingScore(p, speedBonus > 0 ? `+${pts} ⚡` : `+${pts}`, '#16A34A');
+                const emptySlot = document.getElementById(`${p}-slot-empty`);
+                const filledSlot = document.getElementById(`${p}-slot-filled`);
+                const badge = document.getElementById(`${p}-rambu-badge`);
+                if (emptySlot) emptySlot.classList.add('hidden');
+                if (filledSlot) { filledSlot.innerHTML = state.currentQuestion.signSvg; filledSlot.classList.remove('hidden'); filledSlot.classList.add('animate-pop'); }
+                if (badge) badge.classList.remove('hidden');
+                state.timers.push(setTimeout(startRambuRound, 950));
+            } else {
+                applyPenalty(p, 5);
+            }
+        }
+
+        /* ---------- GAME 2: PERINGATAN DINI ---------- */
+        const WARNING_TOOLS = [
+            { id: 'tsunami', name: 'Sirene Tsunami', sub: 'Gelombang Tinggi', color: 'bg-rescue-blue border-sky-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M19 5a9 9 0 010 14"/></svg>`, threats: ['Tsunami (Gelombang Tinggi)', 'Air Laut Tiba-Tiba Surut Drastis'] },
+            { id: 'banjir', name: 'Kentongan Banjir', sub: 'Titir Cepat', color: 'bg-amber-600 border-amber-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="8" y="3" width="8" height="18" rx="4"/><line x1="12" y1="7" x2="12" y2="15" stroke-width="2.5"/></svg>`, threats: ['Banjir Bandang Meluap', 'Tanggul Sungai Jebol'] },
+            { id: 'kebakaran', name: 'Bel Kebakaran', sub: 'Alarm Api', color: 'bg-alert-red border-red-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2c1 3 4 5 4 9a4 4 0 11-8 0c0-2 1-4 2-5.5C10.5 7 11.5 8 12 8c0-2-1-4 0-6z"/><path d="M5 19h14" stroke-linecap="round"/></svg>`, threats: ['Kebakaran Gedung / Hutan', 'Asap Tebal & Api Membesar'] },
+            { id: 'erupsi', name: 'Sirine Gunung Api', sub: 'Awan Panas', color: 'bg-safety-orange border-orange-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20l6-11 3 4 3-4 6 11H3z"/><path d="M9 5c1-2 5-2 6 0" stroke="#FDE047" stroke-linecap="round"/></svg>`, threats: ['Erupsi Gunung Api', 'Hujan Abu & Awan Panas'] },
+            { id: 'gempa', name: 'Peringatan Gempa Susulan', sub: 'Pasca Guncangan Utama', color: 'bg-navy border-slate-400', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l3-7 4 14 3-7h6"/></svg>`, threats: ['Guncangan utama baru berhenti, dinding retak berisiko runtuh!', 'Waspada Gempa Susulan Pasca Guncangan Utama'] },
+            { id: 'angin', name: 'Peringatan Angin', sub: 'Puting Beliung', color: 'bg-teal-600 border-teal-300', svg: `<svg class="w-8 h-8 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path stroke-linecap="round" d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/></svg>`, threats: ['Angin Kencang & Puting Beliung', 'Badai & Pohon Tumbang'] }
+        ];
+
+        function startPeringatanRound() {
+            state.round++;
+            if (state.round > state.maxRounds) return finishGame();
+            state.roundActive = true;
+            const target = WARNING_TOOLS[Math.floor(Math.random() * WARNING_TOOLS.length)];
+            const threatText = target.threats[Math.floor(Math.random() * target.threats.length)];
+            state.currentQuestion = { id: target.id };
+            const pct = (state.round / state.maxRounds) * 100;
+
+            ['p1', 'p2'].forEach(p => {
+                const arena = document.getElementById(`${p}-arena`);
+                const shuffled = shuffle(WARNING_TOOLS);
+                arena.innerHTML = `
+                    <div class="mb-2 shrink-0">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                            <span>RONDE ${state.round}/${state.maxRounds}</span>
+                            <span class="text-alert-red">BUNYIKAN ALAT TEPAT!</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-2">
+                            <div class="h-full bg-alert-red transition-all duration-300" style="width:${pct}%"></div>
+                        </div>
+                        <div class="flash-alert border-2 border-alert-red rounded-xl p-2 text-center shadow-sm bg-red-50">
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-alert-red">⚠ ANCAMAN BENCANA</div>
+                            <div class="font-arcade font-bold text-sm sm:text-base text-navy mt-0.5">${threatText}</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 flex-1 min-h-0">
+                        ${shuffled.map(tool => `
+                            <button type="button" onclick="answerPeringatan('${p}', '${tool.id}')" class="btn-arcade ${tool.color} border-2 rounded-2xl p-1.5 flex flex-col items-center justify-center gap-0.5 shadow-md">
+                                ${tool.svg}
+                                <span class="font-arcade font-bold text-[11px] sm:text-xs text-white text-center leading-tight pointer-events-none">${tool.name}</span>
+                                <span class="text-[9px] text-white/90 font-medium pointer-events-none">${tool.sub}</span>
+                            </button>
+                        `).join('')}
+                    </div>`;
+            });
+        }
+
+        function answerPeringatan(p, pickedId) {
+            if (!state.roundActive || state.locked[p]) return;
+            if (pickedId === state.currentQuestion.id) {
+                state.roundActive = false;
+                state.combos[p]++;
+                const pts = 100 + (Math.min(state.combos[p], 3) - 1) * 25;
+                state.scores[p] += pts;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                playTone('siren');
+                showFloatingScore(p, `+${pts}`, '#EA580C');
+                state.timers.push(setTimeout(startPeringatanRound, 900));
+            } else {
+                applyPenalty(p, 30);
+            }
+        }
+
+        /* ---------- GAME 3: DAPUR & LOGISTIK ---------- */
+        const RELIEF_ITEMS = [
+            { id: 'air', name: 'Air Bersih', bg: 'bg-sky-50 border-sky-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>` },
+            { id: 'makan', name: 'Makanan', bg: 'bg-amber-50 border-amber-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#FEF3C7" stroke="#D97706" stroke-width="2"><path d="M4 11h16v2a8 8 0 01-16 0v-2z"/></svg>` },
+            { id: 'selimut', name: 'Selimut', bg: 'bg-indigo-50 border-indigo-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 11h16M4 15h16"/></svg>` },
+            { id: 'obat', name: 'Obat / P3K', bg: 'bg-red-50 border-red-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 9v6M9 12h6" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+            { id: 'tenda', name: 'Tenda', bg: 'bg-emerald-50 border-emerald-200', svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="#D1FAE5" stroke="#059669" stroke-width="2"><path d="M3 19L12 5l9 14H3z"/></svg>` }
+        ];
+
+        function createRefugee() {
+            const need = RELIEF_ITEMS[Math.floor(Math.random() * RELIEF_ITEMS.length)];
+            const labels = ['Pos A', 'Pos B', 'Pos C', 'Tenda 1', 'Lansia', 'Balita'];
+            return { needId: need.id, needName: need.name, needSvg: need.svg, pos: labels[Math.floor(Math.random() * labels.length)], patience: 100 };
+        }
+
+        function startLogistikGame() {
+            state.logTimer = 60;
+            state.selectedItem = { p1: null, p2: null };
+            state.refugees = {
+                p1: [createRefugee(), createRefugee(), createRefugee()],
+                p2: [createRefugee(), createRefugee(), createRefugee()]
+            };
+            ['p1', 'p2'].forEach(p => {
+                document.getElementById(`${p}-arena`).innerHTML = `
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1.5 shrink-0">
+                        <span class="text-navy">KETUK BANTUAN ➜ KETUK POS</span>
+                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm">⏱ <span id="${p}-log-timer">${state.logTimer}</span>s</span>
+                    </div>
+                    <div id="${p}-refugees" class="grid grid-cols-3 gap-2 flex-1 min-h-0 mb-2"></div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-2 shadow-sm shrink-0">
+                        <div class="grid grid-cols-5 gap-1">
+                            ${RELIEF_ITEMS.map(item => `
+                                <button type="button" id="${p}-tray-${item.id}" onclick="selectLogistikItem('${p}', '${item.id}')" class="btn-arcade ${item.bg} border-2 rounded-xl p-1 flex flex-col items-center justify-center gap-0.5">
+                                    ${item.svg}
+                                    <span class="text-[9px] font-bold text-navy leading-tight text-center pointer-events-none">${item.name}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>`;
+                renderRefugeeSlots(p);
+            });
+            state.logInterval = setInterval(() => {
+                state.logTimer--;
+                ['p1', 'p2'].forEach(p => {
+                    const tEl = document.getElementById(`${p}-log-timer`);
+                    if (tEl) tEl.textContent = state.logTimer;
+                    state.refugees[p].forEach((ref, idx) => {
+                        ref.patience = Math.max(0, ref.patience - 5.5);
+                        const bar = document.getElementById(`${p}-pat-${idx}`);
+                        if (bar) {
+                            bar.style.width = `${ref.patience}%`;
+                            bar.className = `h-full transition-all duration-300 ${ref.patience > 50 ? 'bg-safe-green' : ref.patience > 25 ? 'bg-edu-orange' : 'bg-alert-red'}`;
+                        }
+                        if (ref.patience <= 0) {
+                            state.refugees[p][idx] = createRefugee();
+                            state.scores[p] = Math.max(0, state.scores[p] - 10);
+                            updateScoreUI(p);
+                            renderRefugeeSlots(p);
+                        }
+                    });
+                });
+                if (state.logTimer <= 0) finishGame();
+            }, 1000);
+        }
+
+        function renderRefugeeSlots(p) {
+            const container = document.getElementById(`${p}-refugees`);
+            if (!container) return;
+            container.innerHTML = state.refugees[p].map((ref, idx) => `
+                <button type="button" onclick="deliverLogistikItem('${p}', ${idx})" class="btn-arcade bg-white hover:bg-orange-50 border-2 border-slate-200 rounded-2xl p-2 flex flex-col items-center justify-between shadow-sm">
+                    <span class="text-[10px] font-bold text-slate-500 pointer-events-none">${ref.pos}</span>
+                    <div class="my-1 pointer-events-none">${ref.needSvg}</div>
+                    <span class="text-[11px] font-extrabold text-navy leading-tight pointer-events-none">${ref.needName}</span>
+                    <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1.5 pointer-events-none">
+                        <div id="${p}-pat-${idx}" class="h-full bg-safe-green transition-all duration-300" style="width:${ref.patience}%"></div>
+                    </div>
+                </button>`).join('');
+        }
+
+        function selectLogistikItem(p, itemId) {
+            playTone('click');
+            state.selectedItem[p] = itemId;
+            RELIEF_ITEMS.forEach(item => {
+                const btn = document.getElementById(`${p}-tray-${item.id}`);
+                if (btn) btn.classList.toggle('selected-item', item.id === itemId);
+            });
+        }
+
+        function deliverLogistikItem(p, idx) {
+            const picked = state.selectedItem[p];
+            if (!picked || state.locked[p]) return;
+            if (state.refugees[p][idx].needId === picked) {
+                state.scores[p] += 50;
+                state.stats[p].correct++;
+                updateScoreUI(p);
+                playTone('correct');
+                showFloatingScore(p, '+50', '#16A34A');
+                state.refugees[p][idx] = createRefugee();
+                state.selectedItem[p] = null;
+                RELIEF_ITEMS.forEach(item => {
+                    const btn = document.getElementById(`${p}-tray-${item.id}`);
+                    if (btn) btn.classList.remove('selected-item');
+                });
+                renderRefugeeSlots(p);
+            } else {
+                applyPenalty(p, 15);
+            }
+        }
+
+        /* ---------- GAME 4: CARI ORANG HILANG (SAR VISUAL) ---------- */
+        const SAR_SCENES = [
+            { id: 'posko', name: 'Posko Pengungsian', bg: `<rect width="400" height="260" fill="#86EFAC"/><rect width="400" height="72" fill="#7DD3FC"/><g transform="translate(28,55)"><polygon points="0,42 36,0 72,42" fill="#F97316" stroke="#9A3412" stroke-width="2"/></g><g transform="translate(288,58)"><polygon points="0,44 38,0 76,44" fill="#0284C7" stroke="#075985" stroke-width="2"/></g>` },
+            { id: 'banjir', name: 'Kawasan Pasca Banjir', bg: `<rect width="400" height="260" fill="#CBD5E1"/><rect width="400" height="68" fill="#94A3B8"/><rect y="128" width="400" height="52" fill="#38BDF8" opacity="0.65"/>` },
+            { id: 'lapangan', name: 'Area Evakuasi Lapangan', bg: `<rect width="400" height="260" fill="#A7F3D0"/><rect width="400" height="64" fill="#BAE6FD"/><circle cx="200" cy="145" r="46" fill="#64748B" stroke="#F8FAFC" stroke-width="4" stroke-dasharray="10 6"/><text x="200" y="159" text-anchor="middle" font-size="38" font-weight="900" fill="#FACC15" font-family="sans-serif">H</text>` }
+        ];
+        const SAR_TEMPLATES = [
+            { id: 'budi', name: 'Budi', desc: 'Kaos Merah, Topi', shirt: '#DC2626', hat: '#FACC15', skin: '#FDE68A' },
+            { id: 'sari', name: 'Sari', desc: 'Hijab Biru', shirt: '#0EA5E9', hijab: '#0284C7', skin: '#FCD34D' },
+            { id: 'darno', name: 'Pak Darno', desc: 'Kemeja Hijau', shirt: '#16A34A', hair: '#94A3B8', skin: '#FDE68A' },
+            { id: 'dina', name: 'Dina', desc: 'Jaket Oranye', shirt: '#F97316', hair: '#1E293B', skin: '#FEF08A' },
+            { id: 'raka', name: 'Raka', desc: 'Helm Putih', shirt: '#475569', helmet: '#F8FAFC', skin: '#FDE68A' },
+            { id: 'lala', name: 'Lala', desc: 'Baju Ungu', shirt: '#9333EA', hair: '#1E293B', skin: '#FEF3C7' }
+        ];
+
+        function buildPersonSVG(ch) {
+            let headTop = ch.hijab
+                ? `<circle cx="0" cy="-10" r="9.5" fill="${ch.hijab}"/><circle cx="0" cy="-9" r="6.2" fill="${ch.skin}"/>`
+                : ch.helmet
+                ? `<circle cx="0" cy="-9" r="7" fill="${ch.skin}"/><path d="M-8,-11 Q0,-22 8,-11 Z" fill="${ch.helmet}" stroke="#475569" stroke-width="1.2"/>`
+                : ch.hat
+                ? `<circle cx="0" cy="-9" r="7" fill="${ch.skin}"/><path d="M-8,-12 Q0,-21 8,-12 Z" fill="${ch.hat}" stroke="#854D0E" stroke-width="1"/>`
+                : `<circle cx="0" cy="-9" r="7" fill="${ch.skin}"/><path d="M-7,-10 Q0,-19 7,-10" fill="${ch.hair || '#1E293B'}"/>`;
+            return `<g><rect x="-6" y="16" width="4.5" height="9" rx="2" fill="#1E293B"/><rect x="1.5" y="16" width="4.5" height="9" rx="2" fill="#1E293B"/><rect x="-9" y="-1" width="18" height="19" rx="5" fill="${ch.shirt}" stroke="#0F172A" stroke-width="1.2"/>${headTop}<circle cx="-2.4" cy="-9.2" r="1" fill="#0F172A"/><circle cx="2.4" cy="-9.2" r="1" fill="#0F172A"/></g>`;
+        }
+
+        function startSarGame() {
+            state.sarTimer = 75;
+            state.sarFound = { p1: [], p2: [] };
+            state.sarFirstBonusAwarded = false;
+            state.sarScene = SAR_SCENES[Math.floor(Math.random() * SAR_SCENES.length)];
+            state.sarTargets = shuffle(SAR_TEMPLATES).slice(0, 4);
+            const placed = [];
+            const getPos = () => {
+                for (let t = 0; t < 40; t++) {
+                    const x = 32 + Math.random() * 336, y = 92 + Math.random() * 145;
+                    if (placed.every(pt => Math.hypot(pt.x - x, pt.y - y) > 30)) { placed.push({ x, y }); return { x, y }; }
+                }
+                const pt = { x: 40 + Math.random() * 320, y: 95 + Math.random() * 135 }; placed.push(pt); return pt;
+            };
+            const crowd = [];
+            const decoyShirts = ['#64748B', '#EC4899', '#14B8A6', '#6366F1', '#84CC16'];
+            for (let i = 0; i < 12; i++) {
+                const pos = getPos();
+                crowd.push({ id: `d_${i}`, isTarget: false, x: pos.x, y: pos.y, shirt: decoyShirts[i % decoyShirts.length], hair: '#1E293B', skin: '#FDE68A' });
+            }
+            state.sarTargets.forEach(t => { const pos = getPos(); crowd.push({ ...t, isTarget: true, x: pos.x, y: pos.y }); });
+            crowd.sort((a, b) => a.y - b.y);
+            state.sarCrowd = crowd;
+
+            ['p1', 'p2'].forEach(p => {
+                document.getElementById(`${p}-arena`).innerHTML = `
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                        <span class="truncate text-navy">📍 ${state.sarScene.name}</span>
+                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm shrink-0">⏱ <span id="${p}-sar-timer">${state.sarTimer}</span>s</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 mb-1.5 shrink-0">
+                        ${state.sarTargets.map(t => `<div id="${p}-sar-list-${t.id}" class="flex items-center gap-1.5 rounded-lg border px-1.5 py-1 bg-white border-slate-200 shadow-sm"><svg class="w-6 h-7 shrink-0 overflow-visible pointer-events-none" viewBox="-16 -24 32 52">${buildPersonSVG(t)}</svg><div class="min-w-0 leading-tight"><div class="text-[10px] font-extrabold text-navy truncate">${t.name}</div><div class="text-[8px] text-slate-500 truncate">${t.desc}</div></div></div>`).join('')}
+                    </div>
+                    <div class="flex-1 min-h-0 bg-white rounded-xl border-2 border-slate-200 shadow-inner overflow-hidden flex items-center justify-center relative">
+                        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" class="w-full h-full touch-manipulation">
+                            <g class="pointer-events-none">${state.sarScene.bg}</g>
+                            ${state.sarCrowd.map(ch => `<g transform="translate(${ch.x}, ${ch.y})" onclick="tapSarPerson('${p}', '${ch.id}', ${ch.isTarget})" style="cursor:pointer;"><circle cx="0" cy="4" r="20" fill="rgba(0,0,0,0.001)"/>${buildPersonSVG(ch)}<g id="${p}-sar-check-${ch.id}" class="hidden pointer-events-none"><circle cx="0" cy="0" r="16" fill="rgba(22,163,74,0.35)" stroke="#16A34A" stroke-width="3"/><path d="M-7,0 L-2,5 L7,-6" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`).join('')}
+                        </svg>
+                    </div>`;
+            });
+            state.sarInterval = setInterval(() => {
+                state.sarTimer--;
+                ['p1', 'p2'].forEach(p => { const el = document.getElementById(`${p}-sar-timer`); if (el) el.textContent = state.sarTimer; });
+                if (state.sarTimer <= 0) finishGame();
+            }, 1000);
+        }
+
+        function tapSarPerson(p, id, isTarget) {
+            if (state.locked[p] || state.sarFound[p].includes(id)) return;
+            if (isTarget) {
+                state.sarFound[p].push(id);
+                state.stats[p].correct++;
+                let pts = 25, txt = '+25';
+                const chk = document.getElementById(`${p}-sar-check-${id}`); if (chk) chk.classList.remove('hidden');
+                const card = document.getElementById(`${p}-sar-list-${id}`); if (card) card.className = 'flex items-center gap-1.5 rounded-lg border px-1.5 py-1 bg-emerald-50 border-safe-green opacity-70 line-through';
+                if (state.sarFound[p].length === state.sarTargets.length && !state.sarFirstBonusAwarded) {
+                    state.sarFirstBonusAwarded = true; pts += 20; txt = '+45 ★';
+                }
+                state.scores[p] += pts; updateScoreUI(p); playTone('chime'); showFloatingScore(p, txt, '#16A34A');
+                if (state.sarFound.p1.length === state.sarTargets.length && state.sarFound.p2.length === state.sarTargets.length) state.timers.push(setTimeout(finishGame, 700));
+            } else {
+                applyPenalty(p, 5);
+            }
+        }
+
+        /* ---------- GAME 5: BANTUAN CPR (ALIGNED HEAD, ZERO PHASE 1 HINTS, TIGHT r=20 HITBOX) ---------- */
+        function getEcgPath(progress, done) {
+            if (done || progress >= 100) return 'M0,25 L20,25 L25,20 L30,25 L40,25 L44,30 L49,5 L54,44 L59,25 L70,25 L77,17 L84,25 L110,25 L115,20 L120,25 L130,25 L134,30 L139,5 L144,44 L149,25 L160,25 L167,17 L174,25 L200,25';
+            if (progress < 15) return 'M0,25 L200,25';
+            if (progress < 50) return 'M0,25 L28,25 L34,19 L40,31 L46,25 L88,25 L94,20 L100,29 L106,25 L148,25 L155,18 L162,32 L168,25 L200,25';
+            return 'M0,25 L25,25 L31,12 L37,37 L43,25 L72,25 L78,16 L84,25 L115,25 L121,10 L127,39 L133,25 L162,25 L168,17 L174,25 L200,25';
+        }
+
+        function startCprGame() {
+            state.cprTimer = 60;
+            state.cprFirstBonusAwarded = false;
+            state.cpr = {
+                p1: { phase: 1, progress: 0, taps: 0, lastTap: 0, done: false },
+                p2: { phase: 1, progress: 0, taps: 0, lastTap: 0, done: false }
+            };
+            ['p1', 'p2'].forEach(p => {
+                document.getElementById(`${p}-arena`).innerHTML = `
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                        <span id="${p}-cpr-instruction" class="text-rose-600 font-extrabold truncate">FASE 1: Ketuk tepat di dada bawah sebelah kiri!</span>
+                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm shrink-0">⏱ <span id="${p}-cpr-timer">${state.cprTimer}</span>s</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 mb-1.5 flex items-center gap-2.5 shrink-0 shadow-inner">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between text-[9px] font-bold uppercase tracking-wider text-slate-300 mb-0.5"><span>EKG / Denyut Nadi</span><span id="${p}-cpr-pct" class="text-rose-400">0%</span></div>
+                            <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden"><div id="${p}-cpr-bar" class="h-full bg-rose-500 transition-all duration-150" style="width:0%"></div></div>
+                        </div>
+                        <svg viewBox="0 0 200 50" class="w-24 sm:w-28 h-8 shrink-0 bg-slate-950/70 rounded-lg border border-slate-700/80 pointer-events-none"><path id="${p}-cpr-ecg" d="${getEcgPath(0, false)}" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <div class="flex-1 min-h-0 bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative">
+                        <svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" class="w-full h-full touch-manipulation">
+                            <rect x="8" y="14" width="344" height="152" rx="20" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="3" onclick="tapCprWrong('${p}')" style="cursor:pointer;"/>
+                            <rect x="18" y="24" width="324" height="132" rx="14" fill="#f8fafc" onclick="tapCprWrong('${p}')" style="cursor:pointer;"/>
+                            <g transform="translate(76, 90) rotate(-90)" onclick="tapCprWrong('${p}')" style="cursor:pointer;">
+                                <circle cx="0" cy="0" r="30" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+                                <path d="M-28 -4 C-28 -32, 26 -34, 22 -16 C6 -24, -12 -20, -24 0 Z" fill="#1e293b"/>
+                                <path d="M-11 -4 q4 -3 8 0 M3 -4 q4 -3 8 0" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M-4 12 q5 4 10 0" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                            <rect onclick="tapCprWrong('${p}')" x="104" y="74" width="20" height="32" rx="6" fill="#fcd34d" stroke="#d97706" stroke-width="1.5" style="cursor:pointer;"/>
+                            <g onclick="tapCprWrong('${p}')" style="cursor:pointer;">
+                                <rect x="128" y="34" width="122" height="18" rx="9" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+                                <rect x="128" y="128" width="122" height="18" rx="9" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+                            </g>
+                            <rect x="122" y="52" width="102" height="76" rx="16" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5" onclick="tapCprWrong('${p}')" style="cursor:pointer;"/>
+                            <rect onclick="tapCprWrong('${p}')" x="220" y="55" width="80" height="70" rx="14" fill="#0284c7" stroke="#0369a1" stroke-width="2" style="cursor:pointer;"/>
+                            <line x1="220" y1="57" x2="220" y2="123" stroke="#bae6fd" stroke-width="2" stroke-dasharray="5 5" class="pointer-events-none"/>
+                            <g onclick="tapCprWrong('${p}')" style="cursor:pointer;">
+                                <rect x="296" y="60" width="42" height="26" rx="8" fill="#1e293b"/>
+                                <rect x="296" y="94" width="42" height="26" rx="8" fill="#1e293b"/>
+                            </g>
+                            <g id="${p}-cpr-target" transform="translate(168, 86)" onclick="event.stopPropagation(); tapCprChest('${p}')" style="cursor:pointer; transition: transform 0.08s ease;">
+                                <circle cx="0" cy="0" r="20" fill="rgba(255,255,255,0.001)"/>
+                                <circle id="${p}-cpr-ring" cx="0" cy="0" r="18" fill="rgba(22,163,74,0.35)" stroke="#ffffff" stroke-width="2.5" class="hidden pointer-events-none"/>
+                            </g>
+                        </svg>
+                        <div id="${p}-cpr-done-badge" class="hidden absolute inset-0 bg-emerald-950/20 flex items-center justify-center pointer-events-none"><div class="bg-safe-green text-white font-arcade font-bold px-5 py-2 rounded-full text-sm sm:text-base shadow-xl animate-pop">♥ DENYUT NORMAL!</div></div>
+                        <div id="${p}-cpr-hint" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-alert-red text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full shadow-md pointer-events-none whitespace-nowrap">Salah! Coba dada bawah sebelah kiri.</div>
+                    </div>`;
+            });
+            state.cprInterval = setInterval(() => {
+                state.cprTimer--;
+                ['p1', 'p2'].forEach(p => { const el = document.getElementById(`${p}-cpr-timer`); if (el) el.textContent = state.cprTimer; });
+                if (state.cprTimer <= 0) finishGame();
+            }, 1000);
+        }
+
+        function tapCprWrong(p) {
+            const c = state.cpr[p];
+            if (state.locked[p] || c.done || c.phase === 2) return;
+            const hint = document.getElementById(`${p}-cpr-hint`);
+            if (hint) { hint.classList.remove('hidden'); setTimeout(() => hint.classList.add('hidden'), 1100); }
+            applyPenalty(p, 5);
+        }
+
+        function tapCprChest(p) {
+            const c = state.cpr[p];
+            if (state.locked[p] || c.done) return;
+            const target = document.getElementById(`${p}-cpr-target`);
+            const ring = document.getElementById(`${p}-cpr-ring`);
+            const inst = document.getElementById(`${p}-cpr-instruction`);
+            const bar = document.getElementById(`${p}-cpr-bar`);
+            const pctEl = document.getElementById(`${p}-cpr-pct`);
+            const ecg = document.getElementById(`${p}-cpr-ecg`);
+
+            if (c.phase === 1) {
+                c.phase = 2; c.lastTap = Date.now();
+                state.scores[p] += 15; state.stats[p].correct++; updateScoreUI(p);
+                playTone('correct'); showFloatingScore(p, '+15 POSISI!', '#16A34A');
+                if (inst) { inst.textContent = 'FASE 2: Ketuk cepat & stabil (100-120 BPM)!'; inst.className = 'text-safe-green font-extrabold truncate'; }
+                if (ring) { ring.classList.remove('hidden'); ring.classList.add('cpr-pulse-ring'); }
+                return;
+            }
+            const now = Date.now(), delta = now - c.lastTap; c.lastTap = now;
+            const goodRhythm = delta >= 420 && delta <= 740;
+            c.progress = Math.min(100, c.progress + (goodRhythm ? 6.5 : 5));
+            playTone('thump');
+            if (target) { target.style.transform = 'translate(168px, 86px) scale(0.84)'; setTimeout(() => target.style.transform = 'translate(168px, 86px) scale(1)', 85); }
+            const pct = Math.round(c.progress);
+            if (bar) bar.style.width = `${pct}%`;
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (ecg) ecg.setAttribute('d', getEcgPath(pct, false));
+            if (goodRhythm) showFloatingScore(p, '+TEPAT!', '#0284C7');
+            if (c.progress >= 100) {
+                c.done = true;
+                let pts = 30, txt = '+30 ♥';
+                if (!state.cprFirstBonusAwarded) { state.cprFirstBonusAwarded = true; pts += 20; txt = '+50 ★'; }
+                state.scores[p] += pts; state.stats[p].correct++; updateScoreUI(p);
+                playTone('chime'); showFloatingScore(p, txt, '#16A34A');
+                if (bar) bar.className = 'h-full bg-safe-green transition-all duration-150';
+                if (pctEl) pctEl.className = 'text-safe-green';
+                if (ecg) { ecg.setAttribute('d', getEcgPath(100, true)); ecg.setAttribute('stroke', '#22c55e'); }
+                const badge = document.getElementById(`${p}-cpr-done-badge`); if (badge) badge.classList.remove('hidden');
+                if (state.cpr.p1.done && state.cpr.p2.done) state.timers.push(setTimeout(finishGame, 750));
+                else state.timers.push(setTimeout(finishGame, 3000));
+            }
+        }
+
+        /* ---------- GAME 6: PADAMKAN KARHUTLA ---------- */
+        const KARHUTLA_TARGET = 10;
+        const KARHUTLA_SPOTS = [{ x: 75, y: 125 }, { x: 200, y: 112 }, { x: 325, y: 125 }, { x: 105, y: 178 }, { x: 210, y: 172 }, { x: 305, y: 180 }];
+
+        function buildKarhutlaTreeSVG(intensity) {
+            const base = `<rect x="-5" y="4" width="10" height="22" rx="2" fill="#78350F"/><polygon points="0,-28 -22,8 22,8" fill="${intensity > 0 ? '#65A30D' : '#15803D'}" stroke="#14532D" stroke-width="1.5"/><polygon points="0,-38 -17,-8 17,-8" fill="${intensity > 0 ? '#84CC16' : '#16A34A'}" stroke="#14532D" stroke-width="1.5"/>`;
+            if (intensity === 1) return `${base}<g class="flame-flicker"><path d="M0,-24 C10,-12 12,-2 0,6 C-12,-2 -10,-12 0,-24 Z" fill="#F97316" stroke="#DC2626" stroke-width="1.5"/><path d="M0,-14 C5,-7 6,0 0,4 C-6,0 -5,-7 0,-14 Z" fill="#FDE047"/></g>`;
+            if (intensity === 2) return `${base}<g class="flame-flicker"><path d="M0,-38 C16,-20 20,-2 0,10 C-20,-2 -16,-20 0,-38 Z" fill="#DC2626" stroke="#991B1B" stroke-width="1.5"/><path d="M0,-26 C10,-12 12,-1 0,7 C-12,-1 -10,-12 0,-26 Z" fill="#F97316"/><path d="M0,-14 C5,-6 6,0 0,5 C-6,0 -5,-6 0,-14 Z" fill="#FEF08A"/></g>`;
+            return base;
+        }
+
+        function startKarhutlaGame() {
+            state.karhutla = { timer: 30, interval: null, spawnInterval: null, firstBonusAwarded: false, p1: { extinguished: 0, done: false, hotspots: [0,0,0,0,0,0] }, p2: { extinguished: 0, done: false, hotspots: [0,0,0,0,0,0] } };
+            shuffle([0,1,2,3,4,5]).slice(0, 3).forEach((s, i) => { const v = i === 0 ? 2 : 1; state.karhutla.p1.hotspots[s] = v; state.karhutla.p2.hotspots[s] = v; });
+            ['p1', 'p2'].forEach(p => {
+                document.getElementById(`${p}-arena`).innerHTML = `
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                        <span class="text-safety-orange-dark font-extrabold truncate">SEMPROT TITIK API! (Kecil 1x, Besar 2x)</span>
+                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm shrink-0">⏱ <span id="${p}-kar-timer">${state.karhutla.timer}</span>s</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 mb-1.5 flex items-center gap-2.5 shrink-0 shadow-sm">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between text-[9px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">
+                                <span>Api Padam</span>
+                                <span id="${p}-kar-count" class="text-safety-orange-dark font-extrabold">0/${KARHUTLA_TARGET}</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="${p}-kar-bar" class="h-full bg-rescue-blue transition-all duration-200" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <span class="text-lg pointer-events-none">🚒</span>
+                    </div>
+                    <div class="flex-1 min-h-0 bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative">
+                        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" class="w-full h-full touch-manipulation">
+                            <rect width="400" height="220" fill="#FED7AA" class="pointer-events-none"/>
+                            <path d="M0 95 Q100 68 200 92 T400 84 V220 H0 Z" fill="#FDBA74" class="pointer-events-none"/>
+                            <path d="M0 128 Q110 108 220 132 T400 124 V220 H0 Z" fill="#86EFAC" class="pointer-events-none"/>
+                            <path d="M0 165 Q140 150 280 172 T400 162 V220 H0 Z" fill="#4ADE80" class="pointer-events-none"/>
+                            ${KARHUTLA_SPOTS.map((sp, idx) => `
+                                <g transform="translate(${sp.x}, ${sp.y})" onclick="sprayKarhutlaTree('${p}', ${idx})" style="cursor:pointer;">
+                                    <circle cx="0" cy="-6" r="32" fill="rgba(0,0,0,0.001)"/>
+                                    <g id="${p}-kar-tree-${idx}">${buildKarhutlaTreeSVG(state.karhutla[p].hotspots[idx])}</g>
+                                    <g id="${p}-kar-splash-${idx}" class="hidden pointer-events-none">
+                                        <circle cx="0" cy="-12" r="22" fill="rgba(56,189,248,0.55)" stroke="#0284C7" stroke-width="3"/>
+                                        <circle cx="-12" cy="-22" r="5" fill="#E0F2FE"/>
+                                        <circle cx="14" cy="-20" r="4.5" fill="#E0F2FE"/>
+                                        <circle cx="0" cy="-30" r="5" fill="#38BDF8"/>
+                                    </g>
+                                </g>
+                            `).join('')}
+                        </svg>
+                        <div id="${p}-kar-done-badge" class="hidden absolute inset-0 bg-emerald-950/20 flex items-center justify-center pointer-events-none">
+                            <div class="bg-safe-green text-white font-arcade font-bold px-5 py-2 rounded-full text-sm sm:text-base shadow-xl animate-pop">✓ KARHUTLA PADAM!</div>
+                        </div>
+                        <div id="${p}-kar-hint" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-alert-red text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md pointer-events-none whitespace-nowrap">Bukan titik api!</div>
+                    </div>`;
+            });
+
+            state.karhutla.interval = setInterval(() => {
+                state.karhutla.timer--;
+                ['p1', 'p2'].forEach(p => {
+                    const el = document.getElementById(`${p}-kar-timer`);
+                    if (el) el.textContent = state.karhutla.timer;
+                });
+                if (state.karhutla.timer <= 0) finishGame();
+            }, 1000);
+
+            state.karhutla.spawnInterval = setInterval(() => {
+                ['p1', 'p2'].forEach(p => {
+                    const pk = state.karhutla[p];
+                    if (pk.done) return;
+                    const empty = pk.hotspots.map((v, i) => v === 0 ? i : -1).filter(i => i >= 0);
+                    if (empty.length > 0 && pk.hotspots.filter(v => v > 0).length < 4) {
+                        const pick = empty[Math.floor(Math.random() * empty.length)];
+                        pk.hotspots[pick] = Math.random() < 0.35 ? 2 : 1;
+                        const g = document.getElementById(`${p}-kar-tree-${pick}`);
+                        if (g) g.innerHTML = buildKarhutlaTreeSVG(pk.hotspots[pick]);
+                    }
+                });
+            }, 1600);
+        }
+
+        function sprayKarhutlaTree(p, idx) {
+            const pk = state.karhutla[p];
+            if (state.locked[p] || pk.done) return;
+            const splash = document.getElementById(`${p}-kar-splash-${idx}`);
+            if (splash) {
+                splash.classList.remove('hidden');
+                splash.classList.remove('water-splash');
+                void splash.offsetWidth;
+                splash.classList.add('water-splash');
+                setTimeout(() => splash.classList.add('hidden'), 380);
+            }
+
+            if (pk.hotspots[idx] > 0) {
+                playTone('water_hiss');
+                pk.hotspots[idx]--;
+                const g = document.getElementById(`${p}-kar-tree-${idx}`);
+                if (g) g.innerHTML = buildKarhutlaTreeSVG(pk.hotspots[idx]);
+
+                if (pk.hotspots[idx] === 0) {
+                    pk.extinguished++;
+                    state.stats[p].correct++;
+                    let pts = 15, txt = '+15';
+                    const cEl = document.getElementById(`${p}-kar-count`);
+                    const bEl = document.getElementById(`${p}-kar-bar`);
+                    if (cEl) cEl.textContent = `${pk.extinguished}/${KARHUTLA_TARGET}`;
+                    if (bEl) bEl.style.width = `${Math.min(100, (pk.extinguished / KARHUTLA_TARGET) * 100)}%`;
+
+                    if (pk.extinguished >= KARHUTLA_TARGET) {
+                        pk.done = true;
+                        if (!state.karhutla.firstBonusAwarded) {
+                            state.karhutla.firstBonusAwarded = true;
+                            pts += 25;
+                            txt = '+40 ★';
+                        }
+                        const badge = document.getElementById(`${p}-kar-done-badge`);
+                        if (badge) badge.classList.remove('hidden');
+                        playTone('chime');
+                        if (state.karhutla.p1.done && state.karhutla.p2.done) state.timers.push(setTimeout(finishGame, 750));
+                        else state.timers.push(setTimeout(finishGame, 2500));
+                    }
+                    state.scores[p] += pts;
+                    updateScoreUI(p);
+                    showFloatingScore(p, txt, '#0284C7');
+                }
+            } else {
+                const hint = document.getElementById(`${p}-kar-hint`);
+                if (hint) {
+                    hint.classList.remove('hidden');
+                    setTimeout(() => hint.classList.add('hidden'), 900);
+                }
+                applyPenalty(p, 5);
+            }
+        }
+
+        /* ---------- GAME 7: MITIGASI STRUKTURAL (SABO DAM, FLOOD BARRIER, BRONJONG) ---------- */
+        const MITIGASI_TOOLS = [
+            {
+                id: 'sabo',
+                name: 'Sabo Dam',
+                sub: 'Celah Lereng',
+                sound: 'dam_drop',
+                hint: 'Sabo Dam untuk celah lereng alur sungai!',
+                bg: 'bg-slate-100 border-slate-300',
+                svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 19l4-10h10l4 10H3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 19v-5m4 5v-5m4 5v-5"/></svg>`
+            },
+            {
+                id: 'floodbarrier',
+                name: 'Flood Barrier',
+                sub: 'Pinggir Sungai',
+                sound: 'barrier_click',
+                hint: 'Flood Barrier untuk pinggir sungai meluap!',
+                bg: 'bg-cyan-50 border-cyan-300',
+                svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="#0E7490" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17h16M4 13h16M6 9l2 4m4-4l2 4m4-4l2 4"/></svg>`
+            },
+            {
+                id: 'bronjong',
+                name: 'Bronjong',
+                sub: 'Kaki Tebing',
+                sound: 'rock_clack',
+                hint: 'Bronjong untuk kaki tebing tanah retak!',
+                bg: 'bg-stone-100 border-stone-300',
+                svg: `<svg class="w-7 h-7 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="#57534E" stroke-width="2"><rect x="3" y="13" width="8" height="6" rx="1"/><rect x="13" y="13" width="8" height="6" rx="1"/><rect x="8" y="6" width="8" height="6" rx="1"/></svg>`
+            }
+        ];
+
+        function startMitigasiGame() {
+            state.mitigasi = {
+                timer: 45,
+                interval: null,
+                firstBonusAwarded: false,
+                p1: { selectedTool: null, placed: { sabo: false, floodbarrier: false, bronjong: false }, done: false },
+                p2: { selectedTool: null, placed: { sabo: false, floodbarrier: false, bronjong: false }, done: false }
+            };
+
+            ['p1', 'p2'].forEach(p => {
+                document.getElementById(`${p}-arena`).innerHTML = `
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1 shrink-0">
+                        <span class="text-navy font-extrabold truncate">PILIH ALAT ➜ PASANG DI ZONA TEPAT!</span>
+                        <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-full font-arcade text-safety-orange-dark shadow-sm shrink-0">⏱ <span id="${p}-mit-timer">${state.mitigasi.timer}</span>s</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 mb-1.5 flex items-center gap-2.5 shrink-0 shadow-sm">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between text-[9px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">
+                                <span>Struktur Terpasang</span>
+                                <span id="${p}-mit-count" class="text-navy font-extrabold">0/3</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="${p}-mit-bar" class="h-full bg-safe-green transition-all duration-200" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <span class="text-lg pointer-events-none">🛠️</span>
+                    </div>
+                    <div class="flex-1 min-h-0 bg-white rounded-2xl border-2 border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative mb-2">
+                        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" class="w-full h-full touch-manipulation">
+                            <!-- Sky & background (wrong click area) -->
+                            <rect width="400" height="220" fill="#BAE6FD" onclick="tapMitigasiWrong('${p}', 'Pilih zona bergaris putus-putus!')" style="cursor:pointer;"/>
+                            <circle cx="348" cy="40" r="20" fill="#FDE047" class="pointer-events-none"/>
+
+                            <!-- Mountain / slope on left (Sabo Dam & Bronjong backdrop) -->
+                            <polygon points="0,220 0,38 148,70 198,142 152,220" fill="#15803D" onclick="tapMitigasiWrong('${p}', 'Pilih zona bergaris putus-putus!')" style="cursor:pointer;"/>
+                            <!-- Steep gully / river chute in upper-left slope (Sabo Dam zone) -->
+                            <polygon points="48,48 92,56 126,136 74,142" fill="#78350F" class="pointer-events-none"/>
+                            <polygon points="58,50 84,56 112,136 86,140" fill="#0284C7" opacity="0.85" class="pointer-events-none"/>
+
+                            <!-- Cracked cliff face at bottom-left slope toe (Bronjong zone) -->
+                            <polygon points="0,132 104,132 146,204 0,204" fill="#92400E" class="pointer-events-none"/>
+                            <path id="${p}-mit-cracks" d="M36,148 L50,170 L40,192 M72,146 L86,168 L76,190" fill="none" stroke="#FACC15" stroke-width="3" stroke-linecap="round" class="pointer-events-none"/>
+
+                            <!-- Green village ground on right -->
+                            <path d="M148,220 L198,142 L262,130 L400,130 L400,220 Z" fill="#86EFAC" onclick="tapMitigasiWrong('${p}', 'Pilih zona bergaris putus-putus!')" style="cursor:pointer;"/>
+
+                            <!-- Overflowing river running right-center -->
+                            <path d="M225,130 L292,130 Q312,175 292,220 L214,220 Q236,175 225,130 Z" fill="#0284C7" onclick="tapMitigasiWrong('${p}', 'Pilih zona bergaris putus-putus!')" style="cursor:pointer;"/>
+                            <path d="M292,130 Q312,175 292,220" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-dasharray="7 5" class="pointer-events-none"/>
+
+                            <!-- Small village house near riverbank -->
+                            <g transform="translate(332, 146)" class="pointer-events-none">
+                                <rect x="4" y="18" width="38" height="28" fill="#FEF3C7" stroke="#92400E" stroke-width="1.8"/>
+                                <polygon points="0,20 23,2 46,20" fill="#DC2626"/>
+                            </g>
+
+                            <!-- Ground road strip -->
+                            <rect y="204" width="400" height="16" fill="#64748B" class="pointer-events-none"/>
+
+                            <!-- ZONE 1: SABO DAM (celah lereng / alur sungai curam) -->
+                            <g transform="translate(92, 98)" onclick="event.stopPropagation(); tapMitigasiSlot('${p}', 'sabo')" style="cursor:pointer;">
+                                <g id="${p}-mit-empty-sabo">
+                                    <rect x="-28" y="-14" width="56" height="28" rx="6" fill="rgba(255,255,255,0.88)" stroke="#F97316" stroke-width="2.5" stroke-dasharray="5 4"/>
+                                    <text x="0" y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#0A2E5C" font-family="sans-serif">Celah Lereng</text>
+                                </g>
+                                <g id="${p}-mit-filled-sabo" class="hidden pointer-events-none">
+                                    <rect x="-30" y="-13" width="60" height="26" rx="4" fill="#64748B" stroke="#1E293B" stroke-width="2.2"/>
+                                    <rect x="-12" y="-6" width="24" height="12" rx="2" fill="#38BDF8" stroke="#1E293B" stroke-width="1.5"/>
+                                    <text x="0" y="-18" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803D" font-family="sans-serif">✓ SABO DAM</text>
+                                </g>
+                            </g>
+
+                            <!-- ZONE 2: FLOOD BARRIER (pinggir sungai meluap) -->
+                            <g transform="translate(298, 174)" onclick="event.stopPropagation(); tapMitigasiSlot('${p}', 'floodbarrier')" style="cursor:pointer;">
+                                <g id="${p}-mit-empty-floodbarrier">
+                                    <rect x="-26" y="-22" width="52" height="44" rx="6" fill="rgba(255,255,255,0.88)" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="5 4"/>
+                                    <text x="0" y="-2" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0A2E5C" font-family="sans-serif">Tepi</text>
+                                    <text x="0" y="10" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0A2E5C" font-family="sans-serif">Sungai</text>
+                                </g>
+                                <g id="${p}-mit-filled-floodbarrier" class="hidden pointer-events-none">
+                                    <rect x="-10" y="-24" width="20" height="48" rx="4" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+                                    <line x1="-10" y1="-8" x2="10" y2="-8" stroke="#FFFFFF" stroke-width="1.8"/>
+                                    <line x1="-10" y1="8" x2="10" y2="8" stroke="#FFFFFF" stroke-width="1.8"/>
+                                    <text x="0" y="-29" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803D" font-family="sans-serif">✓ BARRIER</text>
+                                </g>
+                            </g>
+
+                            <!-- ZONE 3: BRONJONG (kaki tebing lereng retak) -->
+                            <g transform="translate(108, 184)" onclick="event.stopPropagation(); tapMitigasiSlot('${p}', 'bronjong')" style="cursor:pointer;">
+                                <g id="${p}-mit-empty-bronjong">
+                                    <rect x="-32" y="-16" width="64" height="32" rx="6" fill="rgba(255,255,255,0.88)" stroke="#78350F" stroke-width="2.5" stroke-dasharray="5 4"/>
+                                    <text x="0" y="4" text-anchor="middle" font-size="9" font-weight="800" fill="#0A2E5C" font-family="sans-serif">Kaki Tebing</text>
+                                </g>
+                                <g id="${p}-mit-filled-bronjong" class="hidden pointer-events-none">
+                                    <rect x="-32" y="-14" width="64" height="28" rx="4" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                                    <circle cx="-18" cy="-4" r="5" fill="#64748B"/><circle cx="-4" cy="-5" r="5.5" fill="#475569"/>
+                                    <circle cx="10" cy="-3" r="5" fill="#64748B"/><circle cx="22" cy="-4" r="4.5" fill="#475569"/>
+                                    <circle cx="-12" cy="6" r="5" fill="#475569"/><circle cx="4" cy="6" r="5.5" fill="#64748B"/><circle cx="18" cy="6" r="5" fill="#475569"/>
+                                    <path d="M-32,0 H32 M-10,-14 V14 M10,-14 V14" stroke="#E2E8F0" stroke-width="1.2" opacity="0.85"/>
+                                    <text x="0" y="-19" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803D" font-family="sans-serif">✓ BRONJONG</text>
+                                </g>
+                            </g>
+                        </svg>
+                        <div id="${p}-mit-hint" class="hidden absolute bottom-2 left-1/2 -translate-x-1/2 bg-alert-red text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md pointer-events-none whitespace-nowrap"></div>
+                        <div id="${p}-mit-done-badge" class="hidden absolute inset-0 bg-emerald-950/20 flex items-center justify-center pointer-events-none">
+                            <div class="bg-safe-green text-white font-arcade font-bold px-5 py-2 rounded-full text-sm shadow-xl animate-pop">✓ MITIGASI LENGKAP!</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 shrink-0">
+                        ${MITIGASI_TOOLS.map(t => `
+                            <button type="button" id="${p}-mit-tool-${t.id}" onclick="selectMitigasiTool('${p}', '${t.id}')" class="btn-arcade ${t.bg} border-2 rounded-xl p-1.5 flex flex-col items-center justify-center gap-0.5 shadow-sm">
+                                ${t.svg}
+                                <span class="text-[10px] sm:text-xs font-extrabold text-navy leading-tight text-center pointer-events-none">${t.name}</span>
+                                <span class="text-[8px] font-semibold text-slate-500 pointer-events-none">${t.sub}</span>
+                            </button>
+                        `).join('')}
+                    </div>`;
+            });
+
+            state.mitigasi.interval = setInterval(() => {
+                state.mitigasi.timer--;
+                ['p1', 'p2'].forEach(p => {
+                    const el = document.getElementById(`${p}-mit-timer`);
+                    if (el) el.textContent = state.mitigasi.timer;
+                });
+                if (state.mitigasi.timer <= 0) finishGame();
+            }, 1000);
+        }
+
+        function selectMitigasiTool(p, toolId) {
+            const pm = state.mitigasi[p];
+            if (state.locked[p] || pm.done) return;
+            playTone('click');
+            pm.selectedTool = toolId;
+            MITIGASI_TOOLS.forEach(t => {
+                const btn = document.getElementById(`${p}-mit-tool-${t.id}`);
+                if (btn) btn.classList.toggle('selected-item', t.id === toolId);
+            });
+        }
+
+        function showMitigasiHint(p, text) {
+            const hint = document.getElementById(`${p}-mit-hint`);
+            if (hint) {
+                hint.textContent = text;
+                hint.classList.remove('hidden');
+                setTimeout(() => hint.classList.add('hidden'), 1200);
+            }
+        }
+
+        function tapMitigasiWrong(p, msg) {
+            const pm = state.mitigasi[p];
+            if (state.locked[p] || pm.done) return;
+            showMitigasiHint(p, msg);
+            applyPenalty(p, 5);
+        }
+
+        function tapMitigasiSlot(p, zoneId) {
+            const pm = state.mitigasi[p];
+            if (state.locked[p] || pm.done || pm.placed[zoneId]) return;
+
+            if (!pm.selectedTool) {
+                showMitigasiHint(p, 'Pilih alat mitigasi di bawah terlebih dahulu!');
+                return;
+            }
+
+            const tool = MITIGASI_TOOLS.find(t => t.id === pm.selectedTool);
+            if (pm.selectedTool === zoneId) {
+                pm.placed[zoneId] = true;
+                pm.selectedTool = null;
+                MITIGASI_TOOLS.forEach(t => {
+                    const btn = document.getElementById(`${p}-mit-tool-${t.id}`);
+                    if (btn) btn.classList.remove('selected-item');
+                });
+
+                const emptyEl = document.getElementById(`${p}-mit-empty-${zoneId}`);
+                const filledEl = document.getElementById(`${p}-mit-filled-${zoneId}`);
+                if (emptyEl) emptyEl.classList.add('hidden');
+                if (filledEl) {
+                    filledEl.classList.remove('hidden');
+                    filledEl.classList.add('animate-pop');
+                }
+                if (zoneId === 'bronjong') {
+                    const cracks = document.getElementById(`${p}-mit-cracks`);
+                    if (cracks) cracks.classList.add('opacity-20');
+                }
+
+                playTone(tool ? tool.sound : 'correct');
+                state.stats[p].correct++;
+
+                const placedCount = Object.values(pm.placed).filter(Boolean).length;
+                const countEl = document.getElementById(`${p}-mit-count`);
+                const barEl = document.getElementById(`${p}-mit-bar`);
+                if (countEl) countEl.textContent = `${placedCount}/3`;
+                if (barEl) barEl.style.width = `${(placedCount / 3) * 100}%`;
+
+                let pts = 20;
+                let txt = '+20';
+                if (placedCount === 3) {
+                    pm.done = true;
+                    if (!state.mitigasi.firstBonusAwarded) {
+                        state.mitigasi.firstBonusAwarded = true;
+                        pts += 25;
+                        txt = '+45 ★';
+                    }
+                    const badge = document.getElementById(`${p}-mit-done-badge`);
+                    if (badge) badge.classList.remove('hidden');
+                    playTone('chime');
+                    if (state.mitigasi.p1.done && state.mitigasi.p2.done) {
+                        state.timers.push(setTimeout(finishGame, 750));
+                    } else {
+                        state.timers.push(setTimeout(finishGame, 2500));
+                    }
+                }
+
+                state.scores[p] += pts;
+                updateScoreUI(p);
+                showFloatingScore(p, txt, '#16A34A');
+            } else {
+                showMitigasiHint(p, tool ? `Salah! ${tool.hint}` : 'Alat tidak sesuai dengan lokasi!');
+                applyPenalty(p, 5);
+            }
+        }
+
+        /* ---------- GAME 8: CARI KATA KEBENCANAAN (10x10 WORD SEARCH) ---------- */
+        const ISTILAH_BANK = [
+            'SIAGA', 'GEMPA', 'BANJIR', 'TSUNAMI', 'LONGSOR',
+            'EVAKUASI', 'MITIGASI', 'BRONJONG', 'KARHUTLA', 'TANGGAP',
+            'LOGISTIK', 'POSKO', 'BADAI', 'LAHAR', 'API',
+            'DAM', 'SIRENE', 'DARURAT', 'TENDA', 'ANGIN', 'RETAK', 'SABO'
+        ];
+
+        function generateWordSearchGrid(words, size = 10) {
+            const grid = Array.from({ length: size }, () => Array(size).fill(''));
+            const placedWords = [];
+            const sortedWords = [...words].sort((a, b) => b.length - a.length);
+
+            for (const word of sortedWords) {
+                let placed = false;
+                for (let attempt = 0; attempt < 200; attempt++) {
+                    const horizontal = Math.random() < 0.5;
+                    const row = Math.floor(Math.random() * (horizontal ? size : size - word.length + 1));
+                    const col = Math.floor(Math.random() * (horizontal ? size - word.length + 1 : size));
+
+                    let canPlace = true;
+                    for (let i = 0; i < word.length; i++) {
+                        const r = horizontal ? row : row + i;
+                        const c = horizontal ? col + i : col;
+                        if (grid[r][c] !== '' && grid[r][c] !== word[i]) {
+                            canPlace = false;
+                            break;
+                        }
+                    }
+
+                    if (canPlace) {
+                        for (let i = 0; i < word.length; i++) {
+                            const r = horizontal ? row : row + i;
+                            const c = horizontal ? col + i : col;
+                            grid[r][c] = word[i];
+                        }
+                        placedWords.push(word);
+                        placed = true;
+                        break;
+                    }
+                }
+                if (!placed) {
+                    // Fallback deterministic scan
+                    outer: for (let dir = 0; dir < 2; dir++) {
+                        const horizontal = dir === 0;
+                        for (let row = 0; row < (horizontal ? size : size - word.length + 1); row++) {
+                            for (let col = 0; col < (horizontal ? size - word.length + 1 : size); col++) {
+                                let ok = true;
+                                for (let i = 0; i < word.length; i++) {
+                                    const r = horizontal ? row : row + i;
+                                    const c = horizontal ? col + i : col;
+                                    if (grid[r][c] !== '' && grid[r][c] !== word[i]) { ok = false; break; }
+                                }
+                                if (ok) {
+                                    for (let i = 0; i < word.length; i++) {
+                                        const r = horizontal ? row : row + i;
+                                        const c = horizontal ? col + i : col;
+                                        grid[r][c] = word[i];
+                                    }
+                                    placedWords.push(word);
+                                    break outer;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (grid[r][c] === '') {
+                        grid[r][c] = alphabet[Math.floor(Math.random() * alphabet.length)];
+                    }
+                }
+            }
+
+            return { grid, words: placedWords };
+        }
+
+        function startIstilahGame() {
+            const candidatePool = shuffle(ISTILAH_BANK);
+            let result = { grid: [], words: [] };
+            for (let tries = 0; tries < 5; tries++) {
+                const picked = shuffle(candidatePool).slice(0, 10);
+                result = generateWordSearchGrid(picked, 10);
+                if (result.words.length === 10) break;
+            }
+
+            state.istilah = {
+                size: 10,
+                grid: result.grid,
+                words: result.words,
+                firstBonusAwarded: false,
+                p1: { found: [], foundCells: {}, selected: null, done: false },
+                p2: { found: [], foundCells: {}, selected: null, done: false }
+            };
+            ['p1', 'p2'].forEach(p => renderIstilahPlayer(p));
+        }
+
+        function renderIstilahPlayer(p) {
+            const arena = document.getElementById(`${p}-arena`);
+            const pi = state.istilah[p];
+            if (!arena) return;
+
+            const pct = (pi.found.length / Math.max(1, state.istilah.words.length)) * 100;
+
+            const badgesHtml = state.istilah.words.map(w => {
+                const isFound = pi.found.includes(w);
+                return `<span class="px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold border transition-colors ${isFound ? 'bg-emerald-100 border-safe-green text-safe-green line-through opacity-75' : 'bg-white border-slate-200 text-navy'}">${w}</span>`;
+            }).join('');
+
+            let cellsHtml = '';
+            for (let r = 0; r < state.istilah.size; r++) {
+                for (let c = 0; c < state.istilah.size; c++) {
+                    const key = `${r},${c}`;
+                    const isFound = !!pi.foundCells[key];
+                    const isSel = pi.selected && pi.selected.r === r && pi.selected.c === c;
+                    let cls = 'bg-white border-slate-200 text-navy hover:bg-orange-50';
+                    if (isSel) {
+                        cls = 'bg-edu-orange border-safety-orange-dark text-white ring-2 ring-edu-orange/50 scale-105 z-10';
+                    } else if (isFound) {
+                        cls = 'bg-emerald-100 border-safe-green text-safe-green';
+                    }
+                    cellsHtml += `<button type="button" onclick="tapIstilahCell('${p}', ${r}, ${c})" class="aspect-square w-full flex items-center justify-center rounded border text-[11px] sm:text-sm font-arcade font-bold leading-none transition-all cursor-pointer select-none ${cls}">${state.istilah.grid[r][c]}</button>`;
+                }
+            }
+
+            arena.innerHTML = `
+                <div class="mb-1 shrink-0">
+                    <div class="flex justify-between text-[10px] sm:text-[11px] font-bold text-slate-600 mb-0.5">
+                        <span>DITEMUKAN: <span class="text-indigo-600 font-extrabold">${pi.found.length}/${state.istilah.words.length}</span></span>
+                        <span class="text-slate-500">Ketuk Huruf Awal ➜ Akhir</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-500 transition-all duration-300" style="width:${pct}%"></div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-1 justify-center bg-slate-50 border border-slate-200 rounded-xl p-1.5 mb-1.5 shrink-0">
+                    ${badgesHtml}
+                </div>
+                <div class="flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+                    <div class="w-full h-full max-w-[340px] max-h-[340px] aspect-square grid grid-cols-10 gap-[2px] bg-slate-200/80 p-1 rounded-xl border-2 border-slate-200 shadow-inner">
+                        ${cellsHtml}
+                    </div>
+                </div>`;
+        }
+
+        function tapIstilahCell(p, r, c) {
+            const pi = state.istilah[p];
+            if (state.locked[p] || pi.done) return;
+
+            if (!pi.selected) {
+                pi.selected = { r, c };
+                playTone('click');
+                renderIstilahPlayer(p);
+                return;
+            }
+
+            // Deselect if tapping the exact same cell
+            if (pi.selected.r === r && pi.selected.c === c) {
+                pi.selected = null;
+                playTone('click');
+                renderIstilahPlayer(p);
+                return;
+            }
+
+            const sr = pi.selected.r;
+            const sc = pi.selected.c;
+            const isHoriz = (sr === r);
+            const isVert = (sc === c);
+
+            if (!isHoriz && !isVert) {
+                pi.selected = null;
+                renderIstilahPlayer(p);
+                applyPenalty(p, 5);
+                return;
+            }
+
+            const cells = [];
+            let wordFwd = '';
+            if (isHoriz) {
+                const step = c >= sc ? 1 : -1;
+                for (let col = sc; col !== c + step; col += step) {
+                    cells.push({ r, c: col });
+                    wordFwd += state.istilah.grid[r][col];
+                }
+            } else {
+                const step = r >= sr ? 1 : -1;
+                for (let row = sr; row !== r + step; row += step) {
+                    cells.push({ r: row, c });
+                    wordFwd += state.istilah.grid[row][c];
+                }
+            }
+            const wordRev = wordFwd.split('').reverse().join('');
+
+            const matchedWord = state.istilah.words.find(
+                w => !pi.found.includes(w) && (w === wordFwd || w === wordRev)
+            );
+
+            if (matchedWord) {
+                pi.found.push(matchedWord);
+                cells.forEach(pt => { pi.foundCells[`${pt.r},${pt.c}`] = true; });
+                pi.selected = null;
+                state.stats[p].correct++;
+
+                let pts = 15;
+                let txt = '+15';
+                if (pi.found.length >= state.istilah.words.length) {
+                    pi.done = true;
+                    if (!state.istilah.firstBonusAwarded) {
+                        state.istilah.firstBonusAwarded = true;
+                        pts += 25;
+                        txt = '+40 ★';
+                    }
+                    playTone('chime');
+                    state.timers.push(setTimeout(finishGame, 650));
+                } else {
+                    playTone('correct');
+                }
+
+                state.scores[p] += pts;
+                updateScoreUI(p);
+                showFloatingScore(p, txt, '#16A34A');
+                renderIstilahPlayer(p);
+            } else {
+                pi.selected = null;
+                renderIstilahPlayer(p);
+                applyPenalty(p, 5);
+            }
+        }
+
+        /* ---------- FINISH GAME & RESULTS ---------- */
+        function finishGame() {
+            clearAllTimers();
+            playTone('fanfare');
+
+            const p1 = state.scores.p1;
+            const p2 = state.scores.p2;
+            if (state.mode === 'tournament') {
+                state.tourTotals.p1 += p1;
+                state.tourTotals.p2 += p2;
+            }
+
+            const isTourEnd = state.mode === 'tournament' && state.tourQueue.length === 0;
+            const cmp1 = isTourEnd ? state.tourTotals.p1 : p1;
+            const cmp2 = isTourEnd ? state.tourTotals.p2 : p2;
+
+            let winnerText = 'SERI!';
+            if (cmp1 > cmp2) {
+                winnerText = isTourEnd ? '🏆 P1 JUARA TURNAMEN!' : 'PEMAIN 1 MENANG!';
+                if (isTourEnd || state.mode !== 'tournament') state.globalWins.p1++;
+            } else if (cmp2 > cmp1) {
+                winnerText = isTourEnd ? '🏆 P2 JUARA TURNAMEN!' : 'PEMAIN 2 MENANG!';
+                if (isTourEnd || state.mode !== 'tournament') state.globalWins.p2++;
+            }
+
+            try { localStorage.setItem('edubencana_duel_wins', JSON.stringify(state.globalWins)); } catch (e) {}
+            updateGlobalWinsUI();
+
+            document.getElementById('res-winner').textContent = winnerText;
+            document.getElementById('res-score-p1').textContent = p1;
+            document.getElementById('res-score-p2').textContent = p2;
+
+            const statText = (p) => {
+                const acc = Math.round((state.stats[p].correct / Math.max(1, state.stats[p].correct + state.stats[p].wrong)) * 100);
+                if (state.currentGame === 'logistik') return `Terkirim: ${state.stats[p].correct}`;
+                if (state.currentGame === 'sar') return `Ditemukan: ${state.sarFound[p].length}/${state.sarTargets.length}`;
+                if (state.currentGame === 'cpr') return `Denyut: ${Math.round(state.cpr[p].progress)}%`;
+                if (state.currentGame === 'karhutla') return `Padam: ${state.karhutla[p].extinguished}/${KARHUTLA_TARGET}`;
+                if (state.currentGame === 'mitigasi') return `Mitigasi: ${Object.values(state.mitigasi[p].placed).filter(Boolean).length}/3`;
+                if (state.currentGame === 'istilah') return `Kata: ${state.istilah[p].found.length}/${state.istilah.words.length}`;
+                return `Akurasi: ${acc}%`;
+            };
+
+            document.getElementById('res-stat-p1').textContent = statText('p1');
+            document.getElementById('res-stat-p2').textContent = statText('p2');
+
+            const tourInfo = document.getElementById('res-tournament-info');
+            const nextBtn = document.getElementById('btn-next-tour');
+            if (state.mode === 'tournament') {
+                tourInfo.classList.remove('hidden');
+                document.getElementById('tour-total-p1').textContent = state.tourTotals.p1;
+                document.getElementById('tour-total-p2').textContent = state.tourTotals.p2;
+                if (state.tourQueue.length > 0) {
+                    nextBtn.classList.remove('hidden');
+                    nextBtn.textContent = `Lanjut Ronde Berikutnya (${8 - state.tourQueue.length + 1}/8) ➜`;
+                } else {
+                    nextBtn.classList.add('hidden');
+                }
+            } else {
+                tourInfo.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+            }
+
+            document.getElementById('view-game').classList.add('hidden');
+            document.getElementById('view-result').classList.remove('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            updateGlobalWinsUI();
+        });
+    </script>
+</body>
+</html>
